@@ -7,7 +7,7 @@ For fire-and-forget pipelines (`quash run --async`, a [Fire URL](/ci/fire-url) P
 
 ## Subscribe
 
-Subscribing is authoring, so the key needs the `author` scope (a Pipeline key deliberately cannot create hooks — use an author-scoped key for this one-time setup, or subscribe in the dashboard under **Webhooks**):
+Subscribing is authoring, so the key needs the `author` scope (a CI key deliberately cannot create hooks — use an author-scoped key for this one-time setup, or subscribe in the dashboard under **Webhooks**):
 
 ```bash
 curl -sS -X POST \

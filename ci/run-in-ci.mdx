@@ -5,7 +5,7 @@ description: "Gate any pipeline on a real-device verdict: GitHub Actions, GitLab
 
 Fire a runbook on real devices from any pipeline and gate the build on its verdict. The pattern is always the same: store `QUASH_API_KEY` as a masked secret, run `quash run`, let the [exit code](/ci/exit-codes) gate the build.
 
-Mint a **CI key** first (the dashboard preset that mints a leashed Pipeline credential) — it can run tests but not change your workspace.
+Mint a **CI key** first — it can run tests but not change your workspace.
 
 ## GitHub Actions
 

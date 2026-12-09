@@ -36,7 +36,7 @@ The single-file build needs nothing but a Python 3.9+ interpreter — no network
 
 ## Credential handling
 
-- **Least privilege.** Give CI a **Pipeline** key: it can run tests but cannot create, delete, or mint — enforced on the server, not just in the client.
+- **Least privilege.** Give CI a **CI key**: it can run tests but cannot create, delete, or mint — enforced on the server, not just in the client.
 - **Never commit a key.** Store it as a masked secret in your CI's secret manager and reference it as `QUASH_API_KEY`. The CLI reads it only from the environment, `--api-key`, or a stored login — never from a file it writes.
 - **Rotation.** Mint a new key, roll the secret, then revoke the old one in the dashboard. Revocation takes effect immediately (the next call gets exit `3`).
 - **Browser login tokens** live in `~/.quash` with owner-only (`0600`) permissions, are short-lived, and refresh automatically. `quash logout` removes them.
