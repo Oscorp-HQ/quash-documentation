@@ -65,48 +65,6 @@
             ]
           },
           {
-            "group": "Test Studio",
-            "icon": "flask-conical",
-            "pages": [
-              "test-studio/overview",
-              {
-                "group": "Recipe",
-                "root": "test-studio/recipe/index",
-                "pages": [
-                  "test-studio/recipe/attaching-context"
-                ]
-              },
-              "test-studio/configuration-in-test-studio",
-              "test-studio/token-management",
-              "test-studio/saving-generated-tests",
-              "test-studio/collaboration-as-a-team"
-            ]
-          },
-          {
-            "group": "Test Management",
-            "icon": "clipboard-list",
-            "pages": [
-              {
-                "group": "Test Cases",
-                "root": "test-management/test-case/index",
-                "pages": [
-                  "test-management/test-case/about-the-test-cases-library",
-                  "test-management/test-case/creating-a-test-case",
-                  "test-management/test-case/managing-test-cases",
-                  "test-management/test-case/best-practices"
-                ]
-              },
-              {
-                "group": "Test Data",
-                "root": "test-management/test-data-overview/index",
-                "pages": [
-                  "test-management/test-data-overview/creating-datasets",
-                  "test-management/test-data-overview/importing-from-file"
-                ]
-              }
-            ]
-          },
-          {
             "group": "Prompting Fundamentals",
             "icon": "message-square-text",
             "pages": [
@@ -133,11 +91,10 @@
                 ]
               },
               {
-                "group": "Suites",
-                "root": "running-tests/suites-overview/index",
+                "group": "Runbooks",
+                "root": "runbooks/overview",
                 "pages": [
-                  "running-tests/suites-overview/creating-a-suite",
-                  "running-tests/suites-overview/sequential-vs.-isolated"
+                  "runbooks/plans"
                 ]
               },
               {
@@ -256,5 +213,19 @@
       "apiKey": "phc_m7XePD1UdhbMtShD7HAbnPdkwKxS7cJ9lrkG9Aw68b8",
       "sessionRecording": true
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/running-tests/suites-overview",
+      "destination": "/runbooks/overview"
+    },
+    {
+      "source": "/running-tests/suites-overview/creating-a-suite",
+      "destination": "/runbooks/overview"
+    },
+    {
+      "source": "/running-tests/suites-overview/sequential-vs.-isolated",
+      "destination": "/runbooks/plans"
+    }
+  ]
 }

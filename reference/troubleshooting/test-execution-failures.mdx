@@ -63,7 +63,7 @@ A test that passes sometimes and fails other times without any code changes is a
 
 **2. Add explicit waits for slow elements.** If a specific step is flaky, the element being interacted with is probably not ready when Mahoraga tries to tap it. Add a wait instruction: _"Wait for the \[element] to be visible before tapping."_
 
-**3. Check for shared state between tests.** If you are running a Sequential suite and an earlier case leaves the app in an unexpected state, later cases will fail unpredictably. Add a step to the beginning of flaky cases to navigate to a known starting point.
+**3. Check for shared state between tests.** If you are running a runbook and an earlier case leaves the app in an unexpected state, later cases will fail unpredictably. Add a step to the beginning of flaky cases to navigate to a known starting point.
 
 **4. Check network stability.** Physical devices on Wi-Fi can experience brief connection drops during a run. Use a wired connection where possible, or use cloud devices which have stable managed connections.
 

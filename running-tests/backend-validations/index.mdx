@@ -21,11 +21,11 @@ Backend Validations close that gap. They run API calls against your backend duri
 
 ## Two ways to use validations
 
-**Saved Validation** Create a validation once and reuse it across any number of tasks and suites. Saved validations live in the Validations section and can be attached to tasks from task settings — set to run before execution, after execution, or both.
+**Saved Validation** Create a validation once and reuse it across any number of tasks and runbooks. Saved validations live in the Validations section and can be attached to tasks from task settings — set to run before execution, after execution, or both.
 
 **Prompt Action (`@slug`)** Reference a validation inline inside any task prompt by typing `@`. The validation runs at exactly the point in the sequence where you place it. Order matters — a validation placed after a "tap checkout" instruction runs after that tap, not before.
 
-Most teams use both: saved validations for systematic checks attached to suites, and `@slug` prompt actions for precise moment-specific checks inside complex task flows.
+Most teams use both: saved validations for systematic checks attached to runbooks, and `@slug` prompt actions for precise moment-specific checks inside complex task flows.
 
 ## The structure of a validation
 

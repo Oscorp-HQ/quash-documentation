@@ -1,0 +1,142 @@
+---
+title: "Runbooks"
+description: "A runbook is a saved check that fires on a schedule, on an event or on demand, runs ordered steps on your devices, and reports back with evidence."
+---
+
+A **runbook** is a saved check your fleet runs — on demand, on a schedule, or when something happens. It answers three questions:
+
+- **When?** A trigger — a schedule, an event, or a call from you or your CI.
+- **Do what?** An ordered list of steps, run on the devices you attach.
+- **Then what?** Branches on the result, error handling, and a notification carrying the evidence.
+
+You draft one in the builder, or ask Mahoraga to draft it for you. Either way **you arm it** — nothing starts firing because an agent wrote it.
+
+When your app changes, Quash proposes a fix, and your team approves it before it is used.
+
+## The builder
+
+Open **Runbooks → New runbook**. The builder is three blocks, top to bottom.
+
+### What starts this runbook
+
+Pick one of three activations:
+
+- **On demand** — you, the API, an agent, or your CI. This is the one CI uses; see Fire URL.
+- **On a schedule** — at times you choose. Pick days and times in plain controls and choose a timezone; you never write a cron string. Quash computes the next fire time in your timezone and handles daylight saving.
+- **On an event** — when something happens: a device event, a task failing, an inbound webhook. Optionally narrow it with conditions, so a task failure only fires for the app you care about.
+
+### Which devices
+
+Attach one or more devices, then choose the fan-out:
+
+- **Each selected device** — one run per device.
+- **First available** — a single run, on the first attached device (in the order you added them) that is online when the runbook fires. If none is online, the fire is refused with that reason — it never waits on, or falls back to, an offline device.
+
+A line under the choice states the arithmetic back to you — *"2 devices → 2 runs"* — so a fan-out is never a surprise. Where device conditions narrow the set, the number becomes a ceiling and says so (*"2 devices → up to 2 runs"*), with a second line naming what decides the rest and a third naming where that was authored.
+
+**This is the one control that sets a runbook's devices.** The runbook's settings dialog *reports* the same fleet under **Run on** and links you back here to change it, and a step's own device control is a different thing again: on a Web agent step it is the **Browser** the step really runs on, and on every other kind it is **Preview on** — a phone to try the step against while you author, badged *Overrides runbook default* when it departs from the runbook's set, with *Use runbook default* beside it.
+
+Every attached device shows here, whatever its state. One that is offline says for how long — it stays attached; offline is not gone. Retiring a device removes it from every runbook that uses it (the retire confirm tells you how many), and a device's own page can move all of its runbooks onto another device in one step. A device that was retired or can no longer be found before that existed is shown with a warning and a remove control.
+
+A runbook built only from steps that need no device — Notify, for one — saves and runs device-less. Otherwise a runbook with no devices is blocked and never runs.
+
+### Steps
+
+The work, in order. **Add a step** offers six kinds, plus Branch at the top level:
+
+| Kind | What it does |
+| --- | --- |
+| **Agent** | Tell the app what to do in plain English. An agent drives a mobile device toward the goal you describe. |
+| **Web agent** | Tell the browser what to do in plain English — the browser peer of Agent. |
+| **Script** | Run a task's script, step for step, with no agent reasoning: a phone task's Maestro script, as it was written, or a browser task's Playwright file. It runs on the kind of device it was recorded on — see [Scripts](#scripts). |
+| **Check** | Assert something is true — pass or fail, no interpretation. |
+| **Install** | Put a build on the device. See [Apps](/apps/apps-manager/overview). |
+| **Notify** | Message someone, with proof — screenshots, step outputs, links to the run. |
+| **Branch** | Not work — a fork. Covered below. Offered at the top level only, not inside a lane. |
+
+Agent, Web agent and Script steps spawn a real background task and the run waits for it. Everything else completes inline. The picker only offers kinds your instance can actually dispatch, so a row you do not see is a capability your instance does not have.
+
+Two more kinds the engine runs but the picker does not offer yet: a step that drives a connected third-party app (see [Integrations](/integrations/overview)) and a guarded outbound HTTP request. Ask Mahoraga to add one, or add it through the API; in the builder it then reads as a plain **Step**.
+
+> **Web agent steps need a browser device.** The builder blocks the save and says so, rather than letting the run fail at dispatch.
+
+> **Script steps are checked when you save.** A save never refuses the runbook, but it asks each phone Script step, on each of the runbook's devices, what its run would refuse — and says so: the step is marked on the canvas and named under the header, and its panel says why. If they can't be checked just then, the save says that instead — the runbook is saved, its Script steps unchecked. A **Test run** lists the same steps under *Would fail*. Each step is asked again when it runs, so a device or a script that changes in between is caught then.
+
+## Pointing at evidence
+
+The useful part of a runbook is usually a value one step found and the next step needs.
+
+On an Agent or Web agent step, declare what it should capture under **What to capture** — a name, a plain-English description, and a type (`text`, `number` or `boolean`). You are describing what you want, not writing a schema; each one becomes a value a later step, or a branch, can point at.
+
+Downstream steps can then point at that value. In any text field, insert a reference and it renders as a labelled chip, not as syntax. Available sources include:
+
+- Any **earlier step's** declared outputs, and its screenshot.
+- The **previous step's** output.
+- The **event payload** that fired the run.
+- Run facts — the device, the current time, the scheduled time and timezone.
+
+The picker only offers references that will actually resolve. A step in a sibling branch lane, or a step that runs later, is not offered — because on some paths it will not have run. If a reference somehow cannot resolve at run time it comes back empty rather than leaking raw text into your app.
+
+Renaming a step never breaks a reference. References are bound to the step's identity, not its display name.
+
+### Run one step
+
+Every step has **Run this step**. It runs that one step for real — same dispatch, same device — without advancing the runbook. What comes back is the actual typed value and a screenshot. This is how you confirm a reference points at what you think it does before you ever fire the whole thing.
+
+## Branches and error lanes
+
+A **Branch** step forks the run. You author each case as one sentence: a value you point at, a plain-word operator (`is`, `is not`, `contains`, `is greater than`, `is less than`, `exists`), and a value. Cases are checked in order, first match wins, and there is always a mandatory "otherwise" lane so the run can never fall off the end.
+
+Values are compared by their real type, so a status code of `200` matches `200` rather than failing on a string comparison.
+
+**Error handling uses the same machinery.** Every step has an **On failure** choice:
+
+- **Stop the run** — the default. The runbook stops at that step.
+- **Keep going** — tolerate the failure and run the next step anyway.
+- **Take a branch →** — run handler steps in an error lane, then continue.
+
+Beside it, **Retry before failing**: retry up to a number of times, waiting a number of seconds between tries.
+
+Only the selected lane runs. The others are recorded as skipped, so a run's history shows the path it actually took.
+
+## Apps
+
+A runbook can name the builds it runs on. Open **Apps** from the builder's tool rail — *Apps — installed before step 1*. Add an app from the project's library and choose its build with the one picker: **Latest** (the default — the newest build when each run starts), the latest build carrying a **label** such as `nightly` or `rc`, or one **specific build**, found by its version. Each row says what it is now, for example *Latest — now 1.5.0*. The block is saved with the runbook.
+
+Every run then installs those builds on its device before step 1. A build that cannot be installed (the device refuses an older version, or the device cannot install apps at all) stops the run right there: it reads **Build didn't install**, with the device's reason, and no step runs. A runbook that names no apps installs nothing and runs on whatever the device has, as before.
+
+An **Install** step still installs at the point it sits. By default it installs **The run's build** for its app (the one the Apps block names), else the latest; choose another build on the step to install that one instead, or point it at a value the trigger brings.
+
+## Firing, and what comes back
+
+- **Run now** in the builder fires it immediately. When the runbook names apps, the dialog lists them as saved (*As saved: Latest labelled rc — on 1.5.0*); **Change…** picks another build for this run only — the runbook keeps its own, and only the apps you changed are sent.
+- **Test run** does *not* fire it: it is a dry run, and it reports what would fire, on which devices, and what would block it, without touching a device.
+- A **schedule** or **event** trigger fires it unattended.
+- Your CI fires it with `quash run` or a Fire URL.
+
+**Cooldown** is a debounce, in the runbook's settings: **Don't run again within** a window — 30 seconds up to an hour — scoped **Per runbook** or **Per device**. It does not change how many devices run.
+
+Each firing produces a **run**, under the runbook's **Runs** tab, with per-step status, captured outputs, screenshots and the verdict. That view has its own address, and so does an individual run, so either can be linked to. A run's own page carries **Steps** and **Network**. Runs are newest-first and live-update while anything is in flight. See [Tasks](/running-tests/task-overview) for what an individual agent run records.
+
+## Runs by build
+
+Each run says which builds it ran on: the **Runs** tab shows a chip per app (*Shop 1.5.0*), and the run's own page has a **Build** field — the build, how it was chosen, and *as requested* (the run asked for that build and installed it; the device has not reported the version it holds, and Quash never claims a check it did not make). When the runbook names apps, the Runs tab gains a **Build** filter: pick one build to see only the runs that ran on it.
+
+## Health
+
+A runbook reads **Healthy**, **Failing** or **Blocked**, and a firing that did not happen says why in a sentence rather than a token:
+
+- *is turned off — enable it to fire*
+- *has no devices attached — attach a device first*
+- *has no usable device attached — every attached device has been retired or replaced; attach a current device*
+- *has no attached device matching this trigger's rule — check that the device its 'Runs on' conditions name is still attached to this runbook*
+- *just ran and is still in its cooldown window — try again shortly*
+- *is blocked after repeated configuration failures — fix its configuration, then unblock it*
+
+That last one is the only automatic stop: **three consecutive configuration failures** mark a runbook Blocked, and it stays that way until the configuration is valid again and you unblock it. Failures that are ours — a device dropping, our infrastructure faulting — never count toward it, so a blocked runbook is always something in the runbook.
+
+## Where to next
+
+- Checklists — assert what your app may and may not do on the network during a run.
+- Fire URL — fire a runbook with a plain POST.
+- Webhooks — get the verdict pushed to you, signed.

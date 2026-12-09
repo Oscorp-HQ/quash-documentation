@@ -5,7 +5,7 @@ description: "Answers to common questions about Quash: how it works, devices and
 
 #### **What is Quash?**
 
-Quash is an AI-powered mobile testing platform. Describe what you want to test in plain English — Quash generates the test cases, runs them on real or virtual devices, and returns detailed reports with screen recordings and AI-written summaries. No test scripts, no selectors, no automation framework to configure.
+Quash is an AI-powered testing platform for mobile and web. Describe what you want to test in plain English, in one central chat — Quash generates the test cases, runs them on real or virtual devices, and returns detailed reports with screen recordings and AI-written summaries. No test scripts, no selectors, no automation framework to configure.
 
 [→ Platform Overview](/getting-started/platform-overview)
 
@@ -21,7 +21,7 @@ Not at all. Quash is built to be no-code and beginner-friendly. You can create, 
 
 #### **Does Quash support testing apps written in any programming language?**
 
-Yes. Quash is language-agnostic. You can test mobile apps regardless of the programming language they are built in — React Native, Flutter, Kotlin, Swift, or others. Quash interacts with your app through the UI and accessibility layer, not the code.
+Yes. Quash is language-agnostic. You can test mobile and web apps regardless of the programming language they are built in — React Native, Flutter, Kotlin, Swift, or others. Quash interacts with your app through the UI and accessibility layer, not the code.
 
 #### **Can I test my app before it's launched?**
 
@@ -67,11 +67,11 @@ If a result looks wrong, review the steps, screenshots and reasoning in the repo
 
 Quash does not publish an accuracy measurement. The quality of generated tests depends on the context you provide. Attaching a PRD, a Figma design, and a connected GitHub branch before prompting gives Recipe much more to work from. Review and refine generated tests before saving them.
 
-#### **What is the difference between a Task, a Test Case, and a Suite?**
+#### **What is the difference between a Task and a Runbook?**
 
-A **Task** is a single ad-hoc instruction you run immediately — no library, no setup. A **Test Case** is a saved, reusable instruction in your library. A **Suite** is a collection of test cases that run together as a unit. Use tasks for quick checks, test cases for repeatable coverage, and suites for systematic execution.
+A **Task** is a single ad-hoc instruction you run immediately — no library, no setup. A **Runbook** is a saved check that fires on a schedule, on an event or on demand, runs ordered steps on the devices you attach, and reports back with evidence. Generating, running and managing tests all happen in the central chat with Mahoraga.
 
-→ [Tasks ](/running-tests/task-overview)· [Test Cases ](/test-management/test-case)· [Suites](/running-tests/suites-overview)
+→ [Tasks](/running-tests/task-overview) · [Runbooks](/runbooks/overview)
 
 #### **Can I import Maestro or Appium tests?**
 
@@ -93,7 +93,7 @@ Quash uses the product data you provide — Figma files, PRDs, app builds, and G
 
 #### **Can multiple team members use the same workspace?**
 
-Yes. Quash workspaces are shared. All team members with appropriate access can see and contribute to the same test cases, suites, recipes, reports, and apps. Teams can collaborate on test generation across roles — PM, designer, developer, and QA all working in the same recipe.
+Yes. Quash workspaces are shared. All team members with appropriate access can see and contribute to the same test cases, runbooks, recipes, reports, and apps. Teams can collaborate on test generation across roles — PM, designer, developer, and QA all working in the same recipe.
 
 [→ Collaborating as a team](/test-studio/collaboration-as-a-team)
 

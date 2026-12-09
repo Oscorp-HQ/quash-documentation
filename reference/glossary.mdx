@@ -108,7 +108,7 @@ A short reference identifier used to call a Dataset or Backend Validation inside
 
 ## Suite
 
-[See Test Suite.](/running-tests/suites-overview)
+Suites are now [Runbooks](/runbooks/overview).
 
 ## **Stored path**&#x20;
 
@@ -132,7 +132,7 @@ The syntax for referencing a Test Data dataset inside a task or recipe prompt. T
 
 ## Task
 
-A single plain English instruction you give to Mahoraga for ad-hoc execution. The fastest way to test something without setting up a full suite. Run immediately on any connected device. Every task run generates an Execution Report.
+A single plain English instruction you give to Mahoraga for ad-hoc execution. The fastest way to test something without setting up a runbook. Run immediately on any connected device. Every task run generates an Execution Report.
 
 [→ Tasks](/running-tests/task-overview)
 
@@ -166,11 +166,9 @@ The AI-powered test generation section in Quash. Where you work with the Recipe 
 
 [→ What is Test Studio?](/test-studio/overview)
 
-## Test Suite
+## Runbook
 
-A named collection of test cases grouped to run as a unit. Two execution modes: Sequential (cases share state, run in order) and Isolated (cases are independent, can run in parallel). Every suite run generates an Execution Report.
-
-[→ Suites](/running-tests/suites-overview)
+A saved check that fires on a schedule, on an event or on demand. It runs ordered steps on the devices you attach, branches on the result, and reports back with the evidence of every run. Runbooks replace test suites. [→ Runbooks](/runbooks/overview)
 
 ## Tests Panel
 
@@ -204,7 +202,7 @@ In Backend Validations: a separately configured API call that verifies backend s
 
 ## Workspace
 
-The top-level organisational unit in Quash, shared by a team. Contains all apps, devices, test cases, suites, reports, and settings. Every team member with access to the workspace can see and contribute to shared resources — recipes, test case libraries, credentials, and reports.
+The top-level organisational unit in Quash, shared by a team. Contains all apps, devices, test cases, runbooks, reports, and settings. Every team member with access to the workspace can see and contribute to shared resources — recipes, test case libraries, credentials, and reports.
 
 [→ Platform Overview](/getting-started/platform-overview)
 

@@ -14,11 +14,11 @@ description: "Connect Jira to auto-file failures and pull tickets into Test Stud
 
 ## Automatic issue creation on test failures
 
-When a test fails during a suite run, Quash creates a Jira issue automatically. Each issue is pre-populated with:
+When a test fails during a runbook run, Quash creates a Jira issue automatically. Each issue is pre-populated with:
 
 * **Summary** — the test case name and failure type
 * **Description** — what the agent was doing, what happened, and where it stopped
-* **Labels** — suite name and device used
+* **Labels** — runbook name and device used
 * **Attachment** — screenshot at the point of failure
 * **Link** — direct URL to the full execution report in Quash
 

@@ -31,9 +31,8 @@ Tasks are built for speed and flexibility. They are the right tool when you need
 
 **Do not use a task when:**
 
-* You need the test to run repeatedly on a schedule or in CI/CD — use a [Suite](/running-tests/suites-overview)
-* You want to build organised, reusable test coverage — use [Test Cases](/test-management/test-case)
-* You need to generate tests from a spec or PRD — use [Test Studio](/test-studio/recipe)
+* You need the test to run repeatedly on a schedule or in CI/CD — use a [Runbook](/runbooks/overview)
+* You want to generate tests from a spec or PRD, or build organised, reusable coverage — ask Mahoraga in the central chat
 
 ### How tasks fit into the bigger picture
 
@@ -48,12 +47,12 @@ Test Case
   └── A saved, reusable instruction in your library.
       The same task — formalised, named, and ready to repeat.
 
-Suite
-  └── A collection of test cases run together.
-      Your testing strategy, executed as a unit.
+Runbook
+  └── A saved check that fires on a schedule, on an event or on demand.
+      Your testing strategy, run on its own.
 ```
 
-A task often becomes a test case. You write a task to explore a flow, the run goes well, and you decide you want to run it regularly. At that point, you save the instruction as a test case in your library and add it to a suite. The task was the starting point — the test case is the permanence.
+A task often becomes a test case. You write a task to explore a flow, the run goes well, and you decide you want to run it regularly. At that point, you save it as a check in a runbook. The task was the starting point — the test case is the permanence.
 
 ### The task interface
 
@@ -103,6 +102,6 @@ For execution-specific patterns, examples, and mistakes, use [Prompting for Task
 * [Creating a task](/running-tests/task-overview/creating-and-running-a-task) — prompt structure, examples, running, and outcomes
 * [Prompting hub — Central guide + downloadable PDF](/prompting)
 * [Test Cases ](/test-management/test-case)— formalise a task into reusable coverage
-* [Suites](/running-tests/suites-overview) — run multiple test cases together
+* [Runbooks](/runbooks/overview) — saved checks that fire on a schedule, on an event or on demand
 * [Test Data](/test-management/test-data-overview)[ ](/apps/test-data-in-app)— run the same task with multiple input sets using `/slug`
 * [Backend Validations ](/running-tests/backend-validations)— verify API state during a task run using `@slug`
