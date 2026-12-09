@@ -121,14 +121,14 @@ Navigate to the checkout flow and complete a purchase.
 Verify the confirmation screen shows the correct order details.
 ```
 
-## Tasks vs. Test Cases vs. Suites
+## Tasks vs. Runbooks
 
-|                      | Task                    | Test Case                    | Suite                           |
-| -------------------- | ----------------------- | ---------------------------- | ------------------------------- |
-| **Best for**         | Ad-hoc, one-off testing | Reusable, organised coverage | Running multiple tests together |
-| **Setup required**   | None                    | Minimal                      | Moderate                        |
-| **Saved to library** | No                      | Yes                          | Yes                             |
-| **Runs in CI/CD**    | No                      | Via suite                    | Yes                             |
-| **Report generated** | Yes                     | Yes                          | Yes                             |
+|                      | Task                    | Runbook                                          |
+| -------------------- | ----------------------- | ------------------------------------------------ |
+| **Best for**         | Ad-hoc, one-off testing | Checks you repeat every release                  |
+| **Starts**           | When you run it         | On a schedule, on an event, or on demand         |
+| **Saved**            | No                      | Yes                                              |
+| **Runs in CI/CD**    | No                      | Yes                                              |
+| **Report generated** | Yes                     | Yes                                              |
 
-Use tasks for quick checks. Use test cases and suites for anything you plan to run more than once.
+Use tasks for quick checks. Use runbooks for anything you plan to run more than once.
