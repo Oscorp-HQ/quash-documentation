@@ -19,6 +19,7 @@
             "pages": [
               "index",
               "getting-started/quickstart-guide",
+              "getting-started/install",
               "getting-started/platform-overview",
               {
                 "group": "Core concepts",
@@ -111,9 +112,38 @@
             "group": "Execution Reports",
             "icon": "chart-bar",
             "pages": [
+              "runbooks/results",
+              "runbooks/reliability",
               "execution-reports/report-dashboard",
               "execution-reports/reading-an-execution-report",
               "execution-reports/sharing-and-downloading-reports"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "icon": "settings",
+            "pages": [
+              "configuration/skills",
+              "configuration/checklists",
+              "configuration/files"
+            ]
+          },
+          {
+            "group": "CLI",
+            "icon": "square-terminal",
+            "pages": [
+              "cli/chat-with-mahoraga",
+              "cli/command-reference",
+              "cli/authentication"
+            ]
+          },
+          {
+            "group": "Continuous integration",
+            "icon": "git-branch",
+            "pages": [
+              "ci/run-in-ci",
+              "ci/exit-codes",
+              "ci/fire-url"
             ]
           },
           {
@@ -134,10 +164,27 @@
             ]
           },
           {
+            "group": "Platform",
+            "icon": "layers",
+            "pages": [
+              "platform/api-keys",
+              "platform/webhooks",
+              "platform/usage"
+            ]
+          },
+          {
+            "group": "Enterprise",
+            "icon": "shield-check",
+            "pages": [
+              "enterprise/self-hosting-and-security"
+            ]
+          },
+          {
             "group": "Account & Organization",
             "icon": "users",
             "pages": [
               "reference/organization-and-members",
+              "platform/team-and-settings",
               "administration/how-quash-pricing-works"
             ]
           },
@@ -151,7 +198,8 @@
                 "pages": [
                   "reference/troubleshooting/device-and-connection-issues",
                   "reference/troubleshooting/test-execution-failures",
-                  "reference/troubleshooting/test-studio-issues"
+                  "reference/troubleshooting/test-studio-issues",
+                  "reference/troubleshooting/cli-and-ci"
                 ]
               },
               "reference/glossary",

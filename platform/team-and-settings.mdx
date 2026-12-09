@@ -1,0 +1,94 @@
+---
+title: "Team and settings"
+description: "Invite members, roles, the assistant model and workspace settings."
+---
+
+Workspace administration lives in **Settings** — one page, reached from the menu behind your name at the bottom of the sidebar. **Activity** is the one manager-facing surface with a page of its own.
+
+## Team
+
+**Settings → Team** is the roster: active members, people who have been invited but not yet joined, and people awaiting approval, in one list.
+
+There are two roles:
+
+- **Workspace owner** — invites and removes people, approves joins, sets roles, sets the workspace-wide policies below, and sees the owner-only surfaces.
+- **Member** — everything else: run tests, author runbooks, read the roster.
+
+Owners invite by email. Every member can read the roster; only owners can change it. Where a surface is owner-only, a member is refused with one sentence naming the role: *"Only a workspace owner can …"*.
+
+Remove people when they leave. A workspace's real access surface is its roster plus its [API keys](/platform/api-keys) — and the keys are the half people forget, because they belong to no one.
+
+## Activity
+
+**Activity** in the sidebar is the manager's view: who has been using the workspace, and for what. It is **owner-only**, and the gate sits above the data — a member's browser never requests it in the first place. Open a member to see their activity specifically.
+
+Use it to answer the questions that come up at renewal and in planning: which parts of the team have adopted this, whether the quota is being spent by people or by automation, and whether a scheduled runbook is quietly doing most of the work.
+
+Two switches govern it, in **Settings → Activity** (owners only):
+
+- **Activity analytics** — whether the workspace records who fires runs, launches tasks, chats with Mahoraga, calls MCP tools, and changes the workspace. With it on, owners can view per-member activity; with it off, there is nothing to view.
+- **Chat visibility** — **Whole org** or **Own only**. On *Whole org*, members can read every conversation in the workspace; on *Own only*, members see just their own and owners still see all.
+
+## Signed-in devices
+
+**One device at a time, by default.** A workspace allows **one signed-in device per account** unless an owner raises the limit, so an account that is already signed in somewhere does not quietly accumulate live sessions on shared laptops and old phones.
+
+Three screens carry that:
+
+- **Already signed in** — what you get when you sign in on a second device while the account is at its limit. It names the device that is holding the session and offers **Sign out there and continue here**, or **Cancel**. Nothing is ended until you choose: the session you were working in stays untouched while the question is open.
+- **Signed out** — what the older device gets once you take the session: *"You were signed out because this account signed in somewhere else."* It offers **Sign in again**, and **This wasn't me** for the case that matters.
+- A sign-in left waiting on that choice does not wait forever. It expires with the browser's own credential — about an hour — and then says so: *"This sign-in expired before anyone chose whether to use this device. Sign in again to continue."*
+
+Signing in again **on the same device** never asks. Quash recognises the device and ends that device's earlier sign-in silently, before the limit is consulted.
+
+**Settings → Signed-in devices** is the list: every device this account is signed in on, which one you are reading it on, and anything still **Waiting to sign in**. You can **Sign out** one row, **Deny** a waiting one, or **Sign out all other devices** in one action.
+
+**Settings → Device limit** is the workspace policy — *Signed-in devices per account*. Owners set it; members see the number read-only. Raising or lowering it binds the *next* sign-in: nobody is signed out because the limit changed.
+
+A session nobody uses for a week expires on its own — so the list answers *where am I signed in right now*, not *where have I ever signed in* — and the device that comes back to it is told why, rather than failing silently.
+
+## Models
+
+**Settings → Agent core** holds the model defaults, and they are workspace-wide:
+
+- **Assistant model** — which model Mahoraga uses in conversation. The choices are **Sonnet 5**, the default, and **Opus 5.5** for the heavier work. *Opus 4.8 has been retired*; a workspace that was pointing at it now resolves to Opus 5.5, and the picker no longer offers it.
+- **Default task model** — which model a new task runs on. The picker offers the agent models your workspace may run.
+- **Backup assistant model** — what the conversation falls back to.
+- **Thinking effort** — how much deliberation to spend by default.
+
+Two owner-only rows decide what everyone else sees:
+
+- **Who can choose a model** — **Owners only** (the default) or **Everyone**. On *Owners only*, a member sees the workspace's model read-only and no picker.
+- **Allowed models** — narrow the catalogue to the models your workspace is willing to run. A member's picker only ever shows what is on that list.
+
+A retired model is never offered anywhere, on either picker.
+
+## The rest of Settings
+
+In the order you meet them:
+
+- **Agent core** — the model rows above.
+- **Budgets** — spend caps, on plans where Quash shows you what your work costs. Workspaces that do not show spend never see this card, or any other figure in currency.
+- **Status** — whether Quash's own services are healthy, with a **Providers** view for the model providers behind your runs. Check here before assuming a failing run is your app.
+- **Account** — your email, your name, and your role.
+- **Organization** — the workspace's logo, name, status and id.
+- **Team** — the roster above.
+- **Activity** — the two switches above.
+- **Connected applications** — OAuth clients authorized against your workspace, and the revoke control. This is the same set the [MCP](/quash-mcp/overview) page lists connections for.
+- **Signed-in devices** and **Device limit** — the session surfaces above.
+- **Appearance** — theme and interface scale.
+- **Danger zone** — owners only, and last for a reason: it permanently deletes all of the workspace's data — tasks, runs, devices, files, chats, runbooks, credentials, API keys and uploaded apps — across the database and object storage. Your account and organization remain so you can start fresh. It asks you to type the workspace name, and it cannot be undone.
+
+## If your workspace is blocked
+
+A blocked workspace stops: the console, API keys, MCP, tasks, runbook runs, schedules, device connections and webhooks. Anyone signing in lands on one screen headed **Workspace blocked**, carrying the workspace's name and a sentence:
+
+> This workspace has been blocked. Please get in touch with the Quash support team at *support address*.
+
+The address is a live link, and there is an **Email support** button beside it. It is the Quash support team you want here, not an administrator on your side — a block is lifted by us, not from inside the workspace. The screen re-checks on its own every half-minute, so once the block is lifted it moves you into the console without a reload.
+
+## Where to next
+
+- [API keys](/platform/api-keys) — the other half of your access surface.
+- [Usage](/platform/usage) — what the workspace is consuming.
+- [Self-hosting & security](/enterprise/self-hosting-and-security) — private instances, proxies, telemetry.

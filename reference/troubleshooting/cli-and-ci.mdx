@@ -1,0 +1,50 @@
+---
+title: "Troubleshooting the CLI and CI"
+description: "Fixes for the errors you are most likely to see, keyed to the message and exit code."
+---
+
+The failure modes people actually hit, with the real messages and the fix.
+
+## `No credential` (exit 3)
+
+```text
+quash: No credential. Run `quash login` … or set the QUASH_API_KEY environment variable …
+```
+
+Nothing is authenticated. On a laptop, run `quash login`. In CI, make sure the secret is exported into the job's environment as `QUASH_API_KEY` (defining a secret isn't enough — many CIs require you to map it into `env`).
+
+## `The platform refused the credential` (exit 3)
+
+The key is set but invalid, revoked, or lacks the scope. Mint a fresh key, confirm you copied it whole (it starts `qsh_`), and check it isn't a read-only key being asked to fire a run.
+
+## `requires the '<scope>' scope` (exit 3)
+
+Your key is scope-restricted and this command needs more. A **Pipeline** key can run tests but not author or delete; if you truly need those, mint a key without those restrictions. The message names the exact scope.
+
+## Inputs rejected (exit 5)
+
+```text
+missing required field: build
+```
+
+The runbook declares inputs you didn't supply, or a type doesn't match. Run `quash runbooks list` and open the runbook in the dashboard to see its contract, then pass each with `--input key=value`.
+
+## Nothing fired (exit 6)
+
+The runbook is disabled or blocked, has no devices attached, is in cooldown, or an idempotency key collided. The message says which. Check the runbook is enabled and has an online device of the right platform.
+
+## It timed out (exit 14)
+
+`--timeout` elapsed before every run finished. The runs are still going on the platform (the dashboard links were printed). Wait and check the dashboard, raise `--timeout`, or add `--cancel-on-timeout` to stop them.
+
+## `command not found: quash`
+
+The binary isn't on your `PATH`. Re-open your terminal after installing, or check where the [installer](/getting-started/install) put it (`which quash`) — it installs to `/usr/local/bin` or `~/.local/bin`; make sure that directory is on your `PATH`.
+
+## Behind a proxy / TLS errors
+
+Set `HTTPS_PROXY` (see [Self-hosting & security](#corporate-proxies)). TLS is verified against the system trust store — a corporate MITM proxy must have its root CA installed in that store.
+
+## Still stuck
+
+Re-run with `QUASH_DEBUG=1` for a full traceback (exit `1` is a CLI defect, not a verdict — please report it), and reach us through your account contact.

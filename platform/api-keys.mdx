@@ -1,0 +1,52 @@
+---
+title: "API keys"
+description: "Create, scope and revoke the keys the CLI, CI and MCP use."
+---
+
+An **API key** is how something that is not a person authenticates to Quash — a CI pipeline, an MCP client, a script. Keys start `qsh_`, are **hashed at rest**, and are **shown exactly once**, right after you create one.
+
+A [connected device](/devices/overview) carries one too — that is what the Connect a device flow mints for it.
+
+For a laptop, use [`quash login`](/cli/authentication) instead. Browser login attributes everything to you; a key does not.
+
+## Creating one
+
+**API keys → New key** opens **Create API key**. Give it a name that says where it will live — `github-actions`, `nightly-cron`, `alex-cursor` — because that name is what you will be reading when you decide whether a key is still needed.
+
+Then choose its **Access**:
+
+- **Full access** — an unscoped, whole-workspace key. Always a deliberate click, never a default.
+- **CI key** *(the default)* — the observe + operate pair. It fires runbooks and runs tasks, but cannot create, edit or delete runbooks, triggers or actions, cannot mint fire-URLs, cannot write to connected apps, and never blocks on a question. Enforced on the server, not by convention. This is the right answer for a pipeline and for most MCP clients, and the key it mints wears a **Pipeline** marker in the list, so which of your keys are leashed is visible without opening one.
+- **Custom** — pick scopes yourself. Add authoring, management or device scopes deliberately.
+
+Copy the secret when it is shown. If you lose it, revoke the key and mint another — there is no way to read it back.
+
+## Using it
+
+```bash
+export QUASH_API_KEY=qsh_…
+quash run "Checkout smoke"
+```
+
+In CI, store it as a **masked secret** named `QUASH_API_KEY`. See [Run in CI](/ci/run-in-ci) for per-provider setup, and [Authentication](/cli/authentication) for how the CLI resolves credentials.
+
+For an MCP client, send it as a bearer token — see [MCP](/quash-mcp/overview).
+
+## Managing keys
+
+Each row shows the key's name, its masked prefix, its access — and either when it was **last used** or, if it never has been, when it was **created**.
+
+**That last column is the useful one.** A key that shows only a creation date is usually a config that never worked. A key that stopped being used months ago is one you can revoke.
+
+**Revoke** asks you to click again to confirm, and then it is immediate and cannot be undone. Anything using that key starts failing on its next call — which, for a pipeline, is the honest outcome you want.
+
+> Revoking a key kills its **whole** API access, not just one integration. A key that both your CI and an MCP client share is a key you cannot revoke for one of them — which is a reason to mint one per consumer.
+
+On plans where Quash shows you what your work costs, each row also carries a spend cap you can set per key. Workspaces that are not shown costs do not see that control at all.
+
+## Where to next
+
+- [Authentication](/cli/authentication) — keys versus browser login.
+- [Run in CI](/ci/run-in-ci) — where most keys end up.
+- [MCP](/quash-mcp/overview) — connecting an AI agent with a scoped key.
+- [Connect a device](/devices/overview) — the key a phone or Mac bridge carries.

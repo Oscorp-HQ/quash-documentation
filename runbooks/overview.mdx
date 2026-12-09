@@ -21,7 +21,7 @@ Open **Runbooks → New runbook**. The builder is three blocks, top to bottom.
 
 Pick one of three activations:
 
-- **On demand** — you, the API, an agent, or your CI. This is the one CI uses; see Fire URL.
+- **On demand** — you, the API, an agent, or your CI. This is the one CI uses; see [Fire URL](/ci/fire-url).
 - **On a schedule** — at times you choose. Pick days and times in plain controls and choose a timezone; you never write a cron string. Quash computes the next fire time in your timezone and handles daylight saving.
 - **On an event** — when something happens: a device event, a task failing, an inbound webhook. Optionally narrow it with conditions, so a task failure only fires for the app you care about.
 
@@ -112,11 +112,11 @@ An **Install** step still installs at the point it sits. By default it installs 
 - **Run now** in the builder fires it immediately. When the runbook names apps, the dialog lists them as saved (*As saved: Latest labelled rc — on 1.5.0*); **Change…** picks another build for this run only — the runbook keeps its own, and only the apps you changed are sent.
 - **Test run** does *not* fire it: it is a dry run, and it reports what would fire, on which devices, and what would block it, without touching a device.
 - A **schedule** or **event** trigger fires it unattended.
-- Your CI fires it with `quash run` or a Fire URL.
+- Your CI fires it with [`quash run`](/ci/run-in-ci) or a [Fire URL](/ci/fire-url).
 
 **Cooldown** is a debounce, in the runbook's settings: **Don't run again within** a window — 30 seconds up to an hour — scoped **Per runbook** or **Per device**. It does not change how many devices run.
 
-Each firing produces a **run**, under the runbook's **Runs** tab, with per-step status, captured outputs, screenshots and the verdict. That view has its own address, and so does an individual run, so either can be linked to. A run's own page carries **Steps** and **Network**. Runs are newest-first and live-update while anything is in flight. See [Tasks](/running-tests/task-overview) for what an individual agent run records.
+Each firing produces a **run**, under the runbook's **Runs** tab, with per-step status, captured outputs, screenshots and the verdict. That view has its own address, and so does an individual run, so either can be linked to. A run's own page carries **Steps** and **Network**. Runs are newest-first and live-update while anything is in flight. See Tasks for what an individual agent run records.
 
 ## Runs by build
 
@@ -137,6 +137,6 @@ That last one is the only automatic stop: **three consecutive configuration fail
 
 ## Where to next
 
-- Checklists — assert what your app may and may not do on the network during a run.
-- Fire URL — fire a runbook with a plain POST.
-- Webhooks — get the verdict pushed to you, signed.
+- [Checklists](/configuration/checklists) — assert what your app may and may not do on the network during a run.
+- [Fire URL](/ci/fire-url) — fire a runbook with a plain POST.
+- [Webhooks](/platform/webhooks) — get the verdict pushed to you, signed.

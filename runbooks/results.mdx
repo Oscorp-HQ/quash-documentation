@@ -1,0 +1,56 @@
+---
+title: "Results: every run and how it ended"
+description: "One list of everything that was started: tasks, runbook runs and plan runs, with the evidence behind each."
+---
+
+**Results** is the record of everything that was started in a project, newest first: a task someone started, a runbook run, a plan run. It is where the Tasks list used to be.
+
+## One list, three kinds of row
+
+- A **task** shows its goal, then how it ended and the model that ran it. A run of a task's script says **Script run**.
+- A **runbook run** shows the runbook's name, then a strip with one square for each step, and the step it is on or the step it failed at.
+- A **plan run** shows the plan's name, then one strip for each device, with one square for each runbook run.
+
+Every row also says who or what started it, the device, when it started and how long it took.
+
+The steps of a runbook run are not rows of their own. They are inside their run.
+
+## Opening a row
+
+Click a row, or the arrow at its left edge, and it opens in place:
+
+- A runbook run opens to its steps, in order, each with its own result. A step that drove a device leads to that step's task.
+- A plan run opens to its runbook runs, grouped by device. Each of those opens to its own steps.
+
+The arrow at the right edge of a row goes to the page of that run or plan run. A task has nothing inside it, so its whole row goes to the task's page.
+
+While a runbook run is running, its row names the step it is on, and **Open live task** goes straight to it.
+
+Coming back from a task or a run returns you to the same place in the list, with the same rows open.
+
+## What the results say
+
+**Passed**, **Failed**, **Running**, **Queued**, **Cancelled**, **Timed out**. A run that finished with some steps failed says how many failed.
+
+Some failures read as what actually happened — **Out of steps**, **Device stopped responding**, **Workspace blocked**. These are shown in amber, not red: nothing about your app was found.
+
+> A failed task is not automatically your app's fault. Open it — the verdict distinguishes a real finding from an entitlement stop or a defect in our automation.
+
+## Narrowing the list
+
+Narrow by status, by kind, by who or what started it, by device, and by when it started; or search by name — a task's goal or script name, a runbook's name, a plan's name. A filter appears only when the project has more than one answer to it.
+
+The filters, the search and the rows you have open are in the page's address, so a narrowed list can be bookmarked or sent to someone.
+
+The list is in pages of twenty. Under it, the count of results is on the left and the page you are on, with the arrows to the previous and the next page, on the right. The page number is part of the address, so a link to page 3 opens page 3. Changing a filter starts again from the first page. Where a list is too long to count exactly, the count and the number of pages end in a plus sign ("1,000+ results", "Page 2 of 50+"), and the next arrow works for as long as there is a next page. Pages can be opened by their number through page 50 (the newest thousand results). Past that the list is read on one page at a time with the next arrow; to reach older results directly, narrow the filters or the dates.
+
+## Reading it over time
+
+Results is the record. To read it — what passes reliably, what broke, what keeps failing — open [Reliability](/runbooks/reliability). The Analytics view that was here is part of that tab now.
+
+## Where to next
+
+- [Reliability](/runbooks/reliability) — what these results add up to.
+- [Tasks](/running-tests/task-overview) — what is inside one task, and its scripts.
+- [Runbooks](/runbooks/overview) — the runs a runbook produces.
+- [Plans](/runbooks/plans) — runbooks in order, on several devices.

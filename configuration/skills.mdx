@@ -1,0 +1,58 @@
+---
+title: "Skills: teach agents how your product behaves"
+description: "App context, web context and general skills that teach the agent what it cannot work out from a screen."
+---
+
+**Skills** is how you teach agents things they cannot work out by looking at a screen: that your onboarding has a step that must be skipped, that a particular button is a trap, that "Continue" on one screen means something different from "Continue" on another.
+
+Quash learns your app on its own from earlier runs. Skills is how you add what it cannot work out from a screen. With it, the agent starts already knowing how your product behaves, from what you write and what Mahoraga drafts for you to approve.
+
+The surface has three categories.
+
+## App context
+
+Per-app guidance for **mobile** runs. Each entry is attached to an app's package, and the agent **loads it automatically** when that app is in the foreground — you never attach it to a run by hand.
+
+Use it for the things a newcomer to your app would have to be told:
+
+- The path through onboarding, and which parts to skip.
+- Where the thing under test actually lives in your navigation.
+- Screens that look like failures but are not — a deliberate interstitial, a slow splash.
+- Anything destructive the agent must never touch.
+
+A card opens as a **rendered view, not a form**. The markdown underneath is there to read, marked *Read-only*: if the entry needs changing you ask Mahoraga for the change — **Chat with Mahoraga to edit**, or **Let Mahoraga extend** to add to it — rather than editing markdown by hand.
+
+**Browse library** offers ready-made context for common apps. **New context** composes the request and drops you into Mahoraga with it written out and unsent, so you read the exact words before anything happens.
+
+## Web context
+
+The same idea for **browser** runs, keyed by site origin instead of package. The browser agent loads an entry when the page it is on matches that origin.
+
+Matching is www-insensitive, and subdomains are distinct — `app.example.com` and `example.com` are two different entries.
+
+**A web guide is yours to write.** Unlike app context, it is authored and edited in place: **New context** takes an origin, an optional name and the guide itself, and an existing entry opens as its own page where **View markdown → Edit → Save** changes the body. There is no Mahoraga hand-off on this tab, because the assistant can read a web guide but not rewrite one — a button that opened a chat which could only explain that would be worse than no button.
+
+> The tab appears once your fleet has a browser device, and a mobile-only workspace sees the two tabs it has always seen. Entries outlive devices, though: a link straight to the tab is honoured whatever your fleet holds, so a workspace that retired its last browser can still read and edit the guides it owns.
+
+## General skills
+
+Playbooks that are not tied to one app or one site — a procedure the assistant loads **on demand** when it is relevant to what you asked, rather than automatically.
+
+Use these for house conventions that span products: how your team words a bug report, which environment to prefer, what evidence to always capture. You can draft one with Mahoraga or upload a `.md` file you already have.
+
+## Enabling and parking
+
+Every entry has its own **Enabled** toggle, on its card and on its page, so you can park one without deleting it. Only enabled entries are staged into a run. An entry that arrived as a draft is not live until you **Approve & enable** it.
+
+## Writing context that works
+
+- **Say what is not obvious from the screen.** The agent can read labels. It cannot know that your staging OTP is always `000000`.
+- **Be specific about traps.** "Do not tap *Delete account* while exploring" is worth more than three paragraphs of description.
+- **Keep it current.** Stale context is worse than none — it confidently sends the agent the wrong way. Entries you no longer trust should be toggled off.
+- **Let Mahoraga draft it.** After a run that went sideways, ask it to write the context entry that would have prevented that. It saw the screens.
+
+## Where to next
+
+- [Apps](/apps/apps-manager/overview) — the builds app context attaches to.
+- [Credentials](/apps/credentials) — for logins; never put a password in a context entry.
+- [Runbooks](/runbooks/overview) — where context pays off on every scheduled run.
