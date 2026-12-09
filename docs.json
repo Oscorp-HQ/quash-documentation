@@ -18,7 +18,6 @@
             "icon": "rocket",
             "pages": [
               "index",
-              "getting-started/quickstart-guide",
               "getting-started/install",
               "getting-started/platform-overview",
               {
@@ -39,11 +38,7 @@
             "icon": "smartphone",
             "pages": [
               "devices/overview",
-              "devices/physical-android-devices",
-              "devices/physical-ios-devices",
-              "devices/local-emulators",
-              "devices/ios-simulators-mac-only",
-              "devices/cloud-device",
+              "devices/connect-a-device",
               "devices/device-configuration"
             ]
           },
@@ -196,7 +191,6 @@
                 "group": "Troubleshooting",
                 "root": "reference/troubleshooting/index",
                 "pages": [
-                  "reference/troubleshooting/device-and-connection-issues",
                   "reference/troubleshooting/test-execution-failures",
                   "reference/troubleshooting/test-studio-issues",
                   "reference/troubleshooting/cli-and-ci"
@@ -278,6 +272,34 @@
     {
       "source": "/getting-started/core-concepts/megumi-and-mahoraga",
       "destination": "/getting-started/core-concepts/mahoraga"
+    },
+    {
+      "source": "/devices/physical-android-devices",
+      "destination": "/devices/connect-a-device"
+    },
+    {
+      "source": "/devices/physical-ios-devices",
+      "destination": "/devices/connect-a-device"
+    },
+    {
+      "source": "/devices/local-emulators",
+      "destination": "/devices/connect-a-device"
+    },
+    {
+      "source": "/devices/ios-simulators-mac-only",
+      "destination": "/devices/connect-a-device"
+    },
+    {
+      "source": "/devices/cloud-device",
+      "destination": "/devices/connect-a-device"
+    },
+    {
+      "source": "/getting-started/quickstart-guide",
+      "destination": "/getting-started/platform-overview"
+    },
+    {
+      "source": "/reference/troubleshooting/device-and-connection-issues",
+      "destination": "/devices/connect-a-device"
     }
   ]
 }
