@@ -1,0 +1,65 @@
+---
+title: "CLI command reference"
+description: "Every quash command, flag and what it returns."
+---
+
+Every command reads `QUASH_API_KEY` (or a stored [login](/cli/authentication)) and talks to `QUASH_API_URL` (default `https://zap.quashbugs.com`). Run `quash <command> --help` for the full flag list.
+
+## `quash chat`
+
+Talk to Mahoraga. See [Chat with Mahoraga](/cli/chat-with-mahoraga).
+
+| Flag | Meaning |
+|---|---|
+| `-p, --prompt <text>` | Run one prompt and exit (headless). Omit for an interactive REPL. |
+| `--file <path>` | Attach a build or file (repeatable, up to 20). |
+| `--resume <id>` | Continue an existing conversation. |
+| `--json` | Emit a machine-readable envelope instead of prose. |
+
+## `quash run`
+
+Fire a stored runbook on real devices and gate the build on its verdict.
+
+```bash
+quash run "Checkout smoke" --input build=1234 --input env=staging --junit out.xml
+```
+
+| Flag | Meaning |
+|---|---|
+| `--input k=v` | Supply a declared runbook input (repeatable). Validated against the runbook's contract. |
+| `--junit <path>` | Write a JUnit report for your CI's test tab. |
+| `--json` | Emit the run result as JSON. |
+| `--async` | Fire and return immediately (exit `0` on accept); pair with a [webhook](/ci/run-in-ci) for the verdict. |
+| `--timeout <secs>` | Give up waiting after N seconds (exit `14`); runs continue on the platform. |
+| `--cancel-on-timeout` | Also cancel the runs when the timeout elapses. |
+
+## `quash upload`
+
+Upload an app build and print a handle to run against.
+
+```bash
+quash upload ./app-release.apk
+```
+
+## `quash sessions list`
+
+List this workspace's chats — id, last-updated, title. Add `--json` for scripting.
+
+## `quash runbooks list`
+
+List the workspace's runbooks and their ids. Add `--json` for scripting.
+
+## `quash login` / `quash logout`
+
+Sign in through your browser and store a token for this host (`login`), or remove it (`logout`). See [Authentication](/cli/authentication).
+
+## Global
+
+| Flag | Meaning |
+|---|---|
+| `--api-key <key>` | Use this key instead of the environment or a stored login. |
+| `--api-url <url>` | Point at a specific instance (self-hosted). |
+| `--version` | Print the CLI version. |
+| `--help` | Show help for any command. |
+
+Set `QUASH_DEBUG=1` to get a full traceback on an internal error.

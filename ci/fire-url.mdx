@@ -1,0 +1,97 @@
+---
+title: "Fire URL"
+description: "Start a runbook with a signed HTTP call and read the receipt."
+---
+
+A Fire URL lets any system that can POST JSON fire one specific runbook — no API key, no CLI. The minted token IS the credential, and it only ever grants "fire exactly this": the door for pipelines where installing a tool is impossible, or where you want a narrowly-scoped standing credential.
+
+## Mint one
+
+In the dashboard: the runbook's trigger → **Fire URL**. Or over the API (needs the `manage` scope — minting hands out a standing credential):
+
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer $QUASH_API_KEY" \
+  "$QUASH_API_URL/v1/triggers/$TRIGGER_ID/fire-url?signed=true"
+```
+
+The response carries `url`, `token`, and (with `?signed=true`) a `signingSecret` — shown **exactly once**; the platform stores only a hash. Store both as masked CI secrets. Omit `?signed=true` and the URL accepts unsigned POSTs — signing is defense-in-depth for "what if the URL leaks from a log".
+
+## Fire it
+
+The request body is the fire payload, validated against the runbook's declared input contract (honest 422 naming the field otherwise):
+
+```bash
+curl -sS -X POST "$QUASH_FIRE_URL" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $GITHUB_REPOSITORY-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+  -d '{"build": "1234", "channel": "beta"}'
+```
+
+Success is a **202 with the real receipt** — `invocationId`, `enqueuedCount`, `runIds`, dashboard `links`, `replayed`. A fire that enqueued nothing is never a 202; you get the honest refusal instead.
+
+**A 202 does not always mean your whole suite ran.** Runbooks that did *not* start are itemised in a `skipped` array (present only when non-empty), each naming the runbook and the reason (`disabled`, `blocked`, `no_devices`, `cooldown`, …). If your gate must run the whole trigger:
+
+```bash
+jq -e '(.skipped // []) | length == 0' <<<"$RESPONSE" \
+  || { echo "some runbooks did not start"; exit 1; }
+```
+
+## Choosing the builds
+
+When the runbook names [Apps](#apps), the body may carry ONE reserved top-level key, `"apps"` — the builds this fire installs before step 1, replacing the runbook's choice per app (the others keep theirs). It is lifted out before the input contract sees the payload, so a contract cannot declare a field named `apps`.
+
+```bash
+curl -sS -X POST "$QUASH_FIRE_URL" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $GITHUB_REPOSITORY-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+  -d '{"channel": "beta", "apps": [{"bundleId": "com.acme.shop", "build": "latest", "label": "nightly"}]}'
+```
+
+`"build"` is `"latest"` (with an optional `"label"`) or the build id your upload returned — pin the id when CI must test exactly what it just uploaded. Leave `apps` out to use the runbook's Apps as saved. The builder's example request shows the key with the runbook's saved choices.
+
+## Idempotency — derive the key from the attempt, not the build
+
+The same trigger + `Idempotency-Key` within 24 h replays the original receipt (`"replayed": true`) instead of firing again. Build the key so it's stable across an accidental double-invocation but **different when a human presses "re-run"** — on GitHub only `run_attempt` changes on a re-run, so a key built from the build number makes "Re-run failed jobs" a no-op for 24 h:
+
+| CI | Idempotency-Key |
+|---|---|
+| GitHub Actions | `$GITHUB_REPOSITORY-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT` |
+| GitLab CI | `$CI_PROJECT_PATH-$CI_PIPELINE_ID-$CI_JOB_ID` |
+| CircleCI | `$CIRCLE_PROJECT_REPONAME-$CIRCLE_WORKFLOW_JOB_ID` |
+| Jenkins | `$BUILD_TAG` |
+| Bitrise | `$BITRISE_APP_SLUG-$BITRISE_BUILD_SLUG` |
+
+Optional: `X-Quash-Metadata` — a JSON object of string values with your build facts (`{"ci.commit":"…","ci.buildUrl":"…"}`), stored on the runs and echoed on run reads and the [`run.finished` webhook](/platform/webhooks).
+
+## Signed URLs
+
+When minted with `?signed=true`, every POST carries two extra headers — the moment it was signed and the signature over `"<Idempotency-Key>\n<timestamp>\n<X-Quash-Metadata>\n<raw body>"` (absent headers sign as the empty string; the key is the base64-decode of the secret after `whsec_`):
+
+```bash
+BODY='{"build": "1234"}'
+IDEMPOTENCY_KEY="my-pipeline-1"
+TS=$(date +%s)
+KEY_HEX=$(printf '%s' "${SIGNING_SECRET#whsec_}" | base64 -d | xxd -p -c 256)
+SIG="v2,$(printf '%s\n%s\n%s\n%s' "$IDEMPOTENCY_KEY" "$TS" "" "$BODY" | openssl dgst -sha256 -mac HMAC -macopt "hexkey:$KEY_HEX" -binary | base64)"
+curl -sS -X POST "$QUASH_FIRE_URL" \
+  -H "Content-Type: application/json" \
+  -H "X-Quash-Timestamp: $TS" -H "X-Signature: $SIG" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" -d "$BODY"
+```
+
+What it gives your security review: the request was written by the secret's holder, unaltered, signed within the last **±300 s**, and **never delivered before** — the first delivery spends the signature; a captured request replays as `401 signature_replayed`. To retry safely, re-sign with a fresh timestamp and keep the same `Idempotency-Key` (so no `curl --retry` on a signed URL). Sign the exact bytes you send — and use `--data-binary` for file payloads, never `-d @file` (curl strips newlines and the signature stops matching).
+
+## Refusals worth knowing
+
+| Status | `error.code` | Meaning |
+|---|---|---|
+| 404 | `not_found` | Unknown **or revoked** token — deliberately indistinguishable. |
+| 401 | `invalid_signature` / `invalid_timestamp` / `signature_replayed` | The signature contract above; timestamp errors are almost always a runner clock off NTP. |
+| 422 | `validation_error` | The payload fails the runbook's declared contract — the detail names the field. |
+| 409 | `not_fired` | Nothing started (disabled / blocked / no devices / cooldown) — each gate named. |
+| 429 | `rate_limited` | A window was exceeded; `Retry-After` is exact. |
+
+## Lifecycle
+
+`GET /v1/fire-urls` lists them (never the token) · `DELETE /v1/fire-urls/{id}` revokes (the token then answers the same opaque 404) · deleting the trigger, retyping it away from `custom`, or deleting its last runbook auto-revokes.

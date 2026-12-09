@@ -1,0 +1,64 @@
+---
+title: "The Quash console"
+description: "A tour of the Quash web app and a sensible first hour: dashboard, Mahoraga, builds, runbooks and results."
+---
+
+The console is the web half of Quash. The CLI is for firing things and gating pipelines; the console is where you set up what gets fired, watch it happen, and read the evidence afterwards.
+
+## Dashboard
+
+The front door. It shows what the workspace has been doing recently — tasks, devices, and Mahoraga sessions — and updates on its own while you have it open. It is a status board, not a place you configure anything.
+
+## Mahoraga in the console
+
+The same agent as [`quash chat`](/cli/chat-with-mahoraga), in a browser. Describe what you want checked and it picks a device and does it, streaming the screen and its reasoning as it goes.
+
+The console conversation is the better one when you want to *watch* — you can see the device, attach a file from [Files](/configuration/files) straight into the conversation, and ask for a [runbook](/runbooks/overview) or a [context entry](/configuration/skills) to be drafted from what just happened. That last move is the one worth learning: after a run goes sideways, ask Mahoraga to write the thing that would have prevented it.
+
+## Finding your way around
+
+The sidebar is three groups, arranged by what you are doing.
+
+The first group is the work itself, unlabelled:
+
+- **Dashboard** — the front door above.
+- **Mahoraga** — the conversation.
+- **[Devices](/devices/overview)** — the fleet, and live screens while runs are in progress. [Connecting one](/devices/connect-a-device) takes a few minutes.
+- **[Runbooks](/runbooks/overview)** — saved checks, and the builder.
+- **[Results](/runbooks/results)** — everything that was started: tasks, runbook runs and plan runs, and how each ended. A [task](/tasks/overview) opens to its evidence.
+
+**Configuration** — what your agents use:
+
+- **[Apps](/apps/overview)** — the builds installed during runs.
+- **[Skills](/configuration/skills)** — what the agent knows about your product.
+- **[Checklists](/configuration/checklists)** — network rules a run is checked against. This row appears only for a workspace whose plan includes network recording; without recording there is nothing for a checklist to assert against, so the surface is not there at all.
+- **[Files](/configuration/files)** — data runs read, and files runs produced.
+- **[Integrations](/integrations/overview)** — connected third-party apps.
+- **[Credentials](/configuration/credentials)** — app logins, encrypted at rest.
+
+**Platform** — what connects Quash to the rest of your setup, and what the workspace is consuming:
+
+- **[API Keys](/platform/api-keys)** — credentials for CI and MCP clients.
+- **[MCP](/quash-mcp/overview)** — connect an AI coding agent to your fleet.
+- **[Webhooks](/platform/webhooks)** — verdicts pushed to your endpoint, signed, plus every Fire URL.
+- **[Usage](/platform/usage)** — quota and parallel runs.
+- **Activity** — who has been using the workspace. Owners only; see [Team & settings](/platform/team-and-settings).
+- **Billing** — marked *Soon*. The row is a placeholder; there is no billing page yet.
+
+**Docs** sits at the bottom of the sidebar — these pages. **Settings** is in the menu behind your name, next to **Sign out**; [Team & settings](/platform/team-and-settings) walks through what is in it.
+
+Press `⌘K` (`Ctrl-K` on Windows and Linux) to jump to anything without the sidebar.
+
+## A sensible first hour
+
+1. **[Connect a device](/devices/connect-a-device)** — your own phone is the fastest start, and it doesn't count against your plan.
+2. Upload a build in **[Apps](/apps/overview)**, and add its login in **[Credentials](/configuration/credentials)**.
+3. Ask Mahoraga to exercise the flow you care about most. Watch it.
+4. Where it got confused, write a **[Skills](/configuration/skills)** entry — or ask Mahoraga to write it.
+5. Once a run is doing the right thing, turn it into a **[runbook](/runbooks/overview)** and arm it.
+6. Point your pipeline at it with **[`quash run`](/ci/run-in-ci)**.
+
+## Where to next
+
+- [Quickstart](/getting-started/quickstart-guide) — a working result in about a minute.
+- [Runbooks](/runbooks/overview) — the thing most of the console exists to build.

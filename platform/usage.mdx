@@ -1,0 +1,46 @@
+---
+title: "Usage and parallel runs"
+description: "What counts as a run, your plan quota, parallel runs, and how limits behave."
+---
+
+**Usage** answers two questions: how much of this month's allowance you have spent, and whether you are hitting your concurrency ceiling right now. On plans where Quash shows you what your work costs, it answers a third — see *Spend* below.
+
+## Runs
+
+Runs consumed this billing month against your plan's quota, with how many are left, and a **Quota exceeded** marker if you are over.
+
+A run is **one task that actually started**. Whatever created it counts the same — a chat with Mahoraga, a runbook step, a CI-triggered fire, an MCP call — and counts once. A run counts once it starts, including when it then fails or is cancelled. A task that never started, because it was cancelled while queued or no device was available, is not counted. For the terms of your agreement, see [How Quash pricing works](/administration/how-quash-pricing-works).
+
+Watch the number against the point in the month, not in isolation. Sixty percent on the 10th is a different story from sixty percent on the 28th.
+
+If you are burning quota faster than expected, the usual causes are a schedule that is tighter than it needs to be, or a runbook fanning out across **each selected device** when **first available** would answer the same question. Both are one edit in the [builder](/runbooks/overview).
+
+## Parallel runs
+
+How many runs are executing right now against the maximum your plan allows, with an **At limit** marker when you are there.
+
+This is the number that explains "why is my pipeline slow" better than anything else — but it does not slow anything down silently. **At the ceiling, a new run is refused rather than queued**, immediately, with the real numbers in the message:
+
+> Your plan allows 3 parallel runs; 3 are currently running. Upgrade your plan, or start this run when one finishes.
+
+That is deliberate. A run parked in a queue you cannot see is a build that hangs for reasons nobody can explain; a refusal with a number in it is something you can act on. So a CI job that fires ten runbooks at a plan limit of three is not waiting on itself — it is being told, ten times, what the ceiling is.
+
+The CLI reports that as a **configuration or plan** stop, distinct from a test failure, so your pipeline can tell "the fix is in your workspace" apart from "your build is broken". See [Exit codes](/ci/exit-codes).
+
+(Waiting for *our* capacity is a different thing, and that does queue. Your plan's limit does not.)
+
+## Spend
+
+Workspaces that are shown costs get a third figure — month-to-date spend, against a cap where one is set — and a breakdown beneath, with the period it covers and when it resets. Caps are managed in **Settings → Budgets**.
+
+Workspaces that are not shown costs see none of it: no cell, no rows, no placeholder. The page is the page it would be if the feature did not exist.
+
+## Devices
+
+Your plan also caps how many cloud devices can be attached. That cap and its current usage live on the [Devices](/devices/overview) page, where the fleet is — not here.
+
+## Where to next
+
+- [Devices](/devices/overview) — the fleet and its cap.
+- [Exit codes](/ci/exit-codes) — how a limit stop is reported to your pipeline, distinctly from a test failure.
+- [Team & settings](/platform/team-and-settings) — Activity: who has been spending the quota.
