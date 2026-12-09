@@ -12,7 +12,7 @@ description: "Avoid the usual prompt pitfalls that yield shallow or unexecutable
 Test login
 ```
 
-**The problem:** Megumi generates a single generic happy-path test — open the app, enter email and password, tap login, verify success. No edge cases, no error scenarios, no specific UI elements named.
+**The problem:** Mahoraga generates a single generic happy-path test — open the app, enter email and password, tap login, verify success. No edge cases, no error scenarios, no specific UI elements named.
 
 **The fix:** describe the scenarios, the expected outcomes, and the edge cases.
 
@@ -37,7 +37,7 @@ button label "Sign In".
 Test the entire app
 ```
 
-**The problem:** Megumi tries to cover everything and produces shallow, generic tests that skim the surface of every feature without covering any of them thoroughly.
+**The problem:** Mahoraga tries to cover everything and produces shallow, generic tests that skim the surface of every feature without covering any of them thoroughly.
 
 **The fix:** break it into focused prompts per feature or flow. One recipe per feature area is the right default.
 
@@ -51,7 +51,7 @@ Then in a follow-up or new recipe:
 Generate tests for the user profile and settings screens.
 ```
 
-Megumi produces better output when the scope is clear. If you need full app coverage, create separate recipes for each major feature and run them independently.
+Mahoraga produces better output when the scope is clear. If you need full app coverage, create separate recipes for each major feature and run them independently.
 
 ## No expected outcomes
 
@@ -61,7 +61,7 @@ Megumi produces better output when the scope is clear. If you need full app cove
 Test the payment flow
 ```
 
-**The problem:** Megumi generates steps that navigate through the payment flow but does not include assertions about what should happen. The test confirms that steps ran — not that payment actually worked.
+**The problem:** Mahoraga generates steps that navigate through the payment flow but does not include assertions about what should happen. The test confirms that steps ran — not that payment actually worked.
 
 **The fix:** always say what should be true at the end.
 
@@ -90,7 +90,7 @@ Test the payment flow with an expired credit card and verify:
 Test the usual checkout
 ```
 
-**The problem:** Megumi does not know what "usual" means for your app. It does not know whether your checkout has a guest option, how many steps it involves, or which payment methods are supported — even if you have context attached.
+**The problem:** Mahoraga does not know what "usual" means for your app. It does not know whether your checkout has a guest option, how many steps it involves, or which payment methods are supported — even if you have context attached.
 
 **The fix:** be explicit about the flow. Attached documents provide background knowledge, but your prompt should still describe the key scenarios.
 
@@ -104,7 +104,7 @@ Test the standard checkout flow for a logged-in user with items in cart:
 6. Verify order confirmation screen with correct total after discount
 ```
 
-Do not assume the PRD or Figma file is self-explanatory. Megumi reads them, but your prompt directs how it uses that information.
+Do not assume the PRD or Figma file is self-explanatory. Mahoraga reads them, but your prompt directs how it uses that information.
 
 ## Not specifying error messages
 
@@ -114,7 +114,7 @@ Do not assume the PRD or Figma file is self-explanatory. Megumi reads them, but 
 Test validation on the signup form
 ```
 
-**The problem:** Megumi generates tests that check for "an error message" without specifying which one. During execution, Mahoraga cannot verify a vague assertion — it does not know what text to look for.
+**The problem:** Mahoraga generates tests that check for "an error message" without specifying which one. During execution, Mahoraga cannot verify a vague assertion — it does not know what text to look for.
 
 **The fix:** include the exact error message text when you know it.
 
@@ -125,7 +125,7 @@ Test validation on the signup form:
 - Short password → verify "Password must be at least 8 characters" appears
 ```
 
-If you do not know the exact messages, say so and ask Megumi to infer from context:
+If you do not know the exact messages, say so and ask Mahoraga to infer from context:
 
 ```
 Test validation on the signup form. Use the error messages shown in the
@@ -141,22 +141,22 @@ use a reasonable placeholder and flag it for review.
 Generate tests for checkout and run them on my Pixel 6
 ```
 
-**The problem:** Megumi generates tests. It does not run them. Running happens when you add tests to a suite and trigger execution, or when you write a task prompt. Mixing both in one prompt confuses the intent.
+**The problem:** Generating tests and running them are two different requests. Mixing both in one prompt confuses the intent.
 
-**The fix:** use Test Studio for generation, then save and run separately.
+**The fix:** generate first, then save and run separately.
 
 ```
 Generate comprehensive tests for the checkout flow including happy path,
 payment failures, and promo code edge cases.
 ```
 
-After generation, save the tests to your library, add them to a suite, and run the suite on your Pixel 6.
+After generation, save the tests, turn them into a runbook, and run it on your Pixel 6.
 
 ## Not using follow-up prompts
 
 **The problem:** a user generates tests, finds them too generic, discards everything, and starts a new recipe with a more detailed prompt.
 
-**The fix:** stay in the session and refine. Megumi remembers the full conversation — you do not need to start over.
+**The fix:** stay in the session and refine. Mahoraga remembers the full conversation — you do not need to start over.
 
 ```
 Make test 3 more specific — name the UI elements and include the exact
@@ -172,7 +172,7 @@ Change all tests to Critical priority and add setup steps that assume
 the user is already logged in.
 ```
 
-Iterating in the same session is faster and produces better results than starting over, because Megumi has the full conversation context to build on.
+Iterating in the same session is faster and produces better results than starting over, because Mahoraga has the full conversation context to build on.
 
 ## Checklist before prompting
 

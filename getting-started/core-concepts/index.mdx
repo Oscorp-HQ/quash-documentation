@@ -5,17 +5,17 @@ description: "How context compounds in Quash and which core concept page to read
 
 It feels simple in daily use, and it is. But getting consistently good output — tests that are specific to your app, that cover edge cases you didn't think of, that reference your actual screen names and API contracts — requires understanding how the system thinks.
 
-Everything in Quash comes down to one idea: **context determines quality.** The more the agents know about your app, the better the output. That knowledge builds across three layers — what you configure, what happens in a session, and what the agent learns through experience. Each layer compounds on the others, and none of them ever resets.
+Everything in Quash comes down to one idea: **context determines quality.** The more Mahoraga knows about your app, the better the output. That knowledge builds across three layers — what you configure, what happens in a session, and what the agent learns through experience. Each layer compounds on the others, and none of them ever resets.
 
 The four pages below explain the system. Read them once before your first serious Test Studio session. You will use Quash more effectively from day one, and you will know exactly what to adjust when the output is not what you expected.
 
-## Megumi & Mahoraga
+## Mahoraga
 
-Quash has two agents with distinct roles. Megumi is the test generation agent — it reads your context and produces structured test cases. Mahoraga is the execution agent — it runs on your device and carries out the instructions. They never operate at the same time. Understanding where one ends and the other begins is the foundation for using Quash effectively.
+Quash has one agent, Mahoraga. It reads your context, writes the tests, runs them on your device or in a browser, and reports back. Understanding what it does with your prompt, and what it does during a run, is the foundation for using Quash effectively.
 
 **Read this if:** you are new to Quash and want to understand what happens when you write a prompt versus when you run a test.
 
-[→ Megumi & Mahoraga](/getting-started/core-concepts/megumi-and-mahoraga)
+[→ Mahoraga](/getting-started/core-concepts/mahoraga)
 
 ## Memory
 
@@ -27,7 +27,7 @@ Memory is how Quash builds and maintains context across sessions. It operates in
 
 ## Guidance
 
-Guidance is the knowledge the Megumi agent builds for itself through repeated testing. You do not write it — it accumulates automatically as Mahoraga runs tests on your app. It starts empty and grows every session, mapping screens, learning flows, and recording edge cases. It is also editable, which matters when your app changes between releases.
+Guidance is the knowledge the Mahoraga agent builds for itself through repeated testing. You do not write it — it accumulates automatically as Mahoraga runs tests on your app. It starts empty and grows every session, mapping screens, learning flows, and recording edge cases. It is also editable, which matters when your app changes between releases.
 
 **Read this if:** you have been using Quash for a few sessions and want to understand what the agent has learned, how to review it, and when to correct it.
 

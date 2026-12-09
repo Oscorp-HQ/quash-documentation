@@ -27,7 +27,7 @@
                 "pages": [
                   "getting-started/core-concepts/memory",
                   "getting-started/core-concepts/guidance",
-                  "getting-started/core-concepts/megumi-and-mahoraga",
+                  "getting-started/core-concepts/mahoraga",
                   "getting-started/core-concepts/tokens-and-compact"
                 ]
               },
@@ -274,6 +274,10 @@
     {
       "source": "/running-tests/suites-overview/sequential-vs.-isolated",
       "destination": "/runbooks/plans"
+    },
+    {
+      "source": "/getting-started/core-concepts/megumi-and-mahoraga",
+      "destination": "/getting-started/core-concepts/mahoraga"
     }
   ]
 }

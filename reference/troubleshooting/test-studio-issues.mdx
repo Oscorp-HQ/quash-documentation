@@ -3,15 +3,15 @@ title: "Test Studio Issues"
 description: "Fix generic tests, lost recipe context, panel updates, and duplicate cases in Test Studio."
 ---
 
-## Megumi generating generic tests with no app-specific detail
+## Mahoraga generating generic tests with no app-specific detail
 
-The most common Test Studio complaint. It is always a context problem — Megumi generates specific tests when it has specific context, and generic tests when it does not.
+The most common Test Studio complaint. It is always a context problem — Mahoraga generates specific tests when it has specific context, and generic tests when it does not.
 
-**1. Select your app before prompting.** Click the **+** button at the bottom of the prompt area and select your connected app from the dropdown. Without an app selected, Megumi has no knowledge of your screen names, navigation structure, or UI element names. This single step has the biggest impact on output specificity.
+**1. Select your app before prompting.** Click the **+** button at the bottom of the prompt area and select your connected app from the dropdown. Without an app selected, Mahoraga has no knowledge of your screen names, navigation structure, or UI element names. This single step has the biggest impact on output specificity.
 
-**2. Attach context before your first prompt.** Do not prompt first and attach documents after. Megumi uses the context available at the time of the prompt. Attach your PRD, Figma file, GitHub branch, or Jira issue before sending anything.
+**2. Attach context before your first prompt.** Do not prompt first and attach documents after. Mahoraga uses the context available at the time of the prompt. Attach your PRD, Figma file, GitHub branch, or Jira issue before sending anything.
 
-**3. Connect your GitHub repository.** Go to Apps → Knowledge and connect your codebase. With a repository connected, Megumi can reference real API endpoints, real field names, and real validation logic — instead of guessing from the UI.
+**3. Connect your GitHub repository.** Go to Apps → Knowledge and connect your codebase. With a repository connected, Mahoraga can reference real API endpoints, real field names, and real validation logic — instead of guessing from the UI.
 
 **4. Be explicit in your prompt.** Generic prompts produce generic tests. _"Test login"_ produces a generic login test. _"Test the login flow including valid credentials, invalid password (should show error below the password field), empty email (should show 'Email is required'), and account locked after 5 failed attempts"_ produces something useful. →[ Writing Prompts](/test-studio/prompting-guide-test-generation)
 
@@ -39,7 +39,7 @@ Recipe defaults to Critical and High. If you are seeing too many High tests and 
 
 1. Open the **CONFIG panel** (click CONFIG on the right edge of the screen).
 2. Adjust the **Priority Levels** settings — enable or disable tiers as needed.
-3. Re-prompt or ask Megumi to adjust: _"Change all the payment-related tests to Critical priority."_
+3. Re-prompt or ask Mahoraga to adjust: _"Change all the payment-related tests to Critical priority."_
 
 Recipe responds to follow-up priority adjustments without regenerating everything. You can bulk-adjust in a single prompt: _"Change tests 1, 3, and 5 to High. Change tests 2 and 4 to Medium."_
 
@@ -67,10 +67,10 @@ If attaching a Figma link does not seem to improve test specificity:
 2. Ensure the Figma file has a **Published** or shared link — Recipe needs read access to the file content. Private files that require login will not load.
 3. In your prompt, explicitly tell Recipe to use the designs: _"Read the attached Figma designs carefully and use the component names and interaction states shown when generating test cases."_
 
-## Megumi producing duplicate test cases
+## Mahoraga producing duplicate test cases
 
-If Megumi generates tests that are very similar to tests already in your session:
+If Mahoraga generates tests that are very similar to tests already in your session:
 
 1. Tell Recipe explicitly: _"Review the existing tests and do not generate anything that duplicates what is already there."_
-2. Use `/compact` if the session is long — Megumi may have lost track of what it already generated.
+2. Use `/compact` if the session is long — Mahoraga may have lost track of what it already generated.
 3. Check if you have run similar prompts back to back. Each prompt generates new tests without automatically removing duplicates from previous prompts. Use: _"Remove any tests that are duplicates of tests 1 through 8."_

@@ -1,13 +1,13 @@
 ---
 title: "Glossary"
-description: "An AI-powered automation module that performs a specific role in the testing workflow. Quash has two agents: Megumi (test generation) and Mahoraga (test execution). They operate sequentially — Reci..."
+description: "An AI-powered automation module that performs a specific role in the testing workflow. Quash has one agent, Mahoraga, which generates tests, runs them and reports the results."
 ---
 
 ## Agent
 
-An AI-powered automation module that performs a specific role in the testing workflow. Quash has two agents: Megumi (test generation) and Mahoraga (test execution). They operate sequentially — Recipe produces the plan, Mahoraga carries it out.
+An AI-powered automation module that performs a specific role in the testing workflow. Quash has one agent, Mahoraga, which generates tests, runs them and reports the results.
 
-[Megumi & Mahoraga](/getting-started/core-concepts/megumi-and-mahoraga)
+[Mahoraga](/getting-started/core-concepts/mahoraga)
 
 ## APK
 
@@ -62,7 +62,7 @@ The tab inside an App that houses two things: the connected GitHub repository an
 
 The execution agent. Runs tests on your device (an Android device or emulator, an iPhone or iOS simulator, or a Quash cloud device), interacts with the UI, executes test case instructions, captures screenshots, records the session, and reports results back to Quash. On Android, it installs automatically on connected devices and uses Android's accessibility APIs to detect and interact with UI elements. Decides each run's Pass or Fail verdict. Mahoraga can also draft Runbooks from a process you describe.
 
-[Megumi & Mahoraga](/getting-started/core-concepts/megumi-and-mahoraga)
+[Mahoraga](/getting-started/core-concepts/mahoraga)
 
 ## Memory
 
@@ -70,17 +70,11 @@ The system that manages context across all Quash sessions. Operates in three lay
 
 [→ Memory](/getting-started/core-concepts/memory)
 
-## **Megumi**&#x20;
-
-The test generation agent inside Test Studio. Takes context — your app, your GitHub branch, a Figma file, a PRD, a Jira ticket, or a plain English prompt — and generates structured, executable test cases. Purpose-built for QA test generation. Works conversationally inside a Recipe session — follow-up prompts build on the previous context within the same Recipe.&#x20;
-
-[→ Megumi & Mahoraga](/getting-started/core-concepts/megumi-and-mahoraga)
-
 ## Recipe
 
-A test generation session inside Test Studio. Each Recipe is a named, persistent workspace where you prompt Megumi to generate test cases. Recipes retain their full conversation history and generated tests indefinitely — reopening a Recipe picks up exactly where you left off. → Test Studio
+A test generation session inside Test Studio. Each Recipe is a named, persistent workspace where you prompt Mahoraga to generate test cases. Recipes retain their full conversation history and generated tests indefinitely — reopening a Recipe picks up exactly where you left off. → Test Studio
 
-[→ Megumi & Mahoraga](/getting-started/core-concepts/megumi-and-mahoraga)
+[→ Mahoraga](/getting-started/core-concepts/mahoraga)
 
 ## Recipe Memory
 
