@@ -61,6 +61,16 @@
             ]
           },
           {
+            "group": "Backend validation",
+            "icon": "server",
+            "pages": [
+              "running-tests/backend-validations/index",
+              "running-tests/backend-validations/connections",
+              "running-tests/backend-validations/creating-a-validation",
+              "running-tests/backend-validations/using-slug-in-prompts"
+            ]
+          },
+          {
             "group": "Integrations",
             "icon": "plug",
             "pages": [
@@ -289,22 +299,6 @@
     {
       "source": "/reference/troubleshooting/test-studio-issues",
       "destination": "/reference/troubleshooting/index"
-    },
-    {
-      "source": "/running-tests/backend-validations/connections",
-      "destination": "/configuration/checklists"
-    },
-    {
-      "source": "/running-tests/backend-validations/creating-a-validation",
-      "destination": "/configuration/checklists"
-    },
-    {
-      "source": "/running-tests/backend-validations/index",
-      "destination": "/configuration/checklists"
-    },
-    {
-      "source": "/running-tests/backend-validations/using-slug-in-prompts",
-      "destination": "/configuration/checklists"
     },
     {
       "source": "/running-tests/suites-overview/creating-a-suite",
