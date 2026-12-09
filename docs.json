@@ -373,10 +373,6 @@
       "destination": "/tasks/overview"
     },
     {
-      "source": "/running-tests/task-overview/prompting-guide-task-execution",
-      "destination": "/tasks/overview"
-    },
-    {
       "source": "/running-tests/task-overview/rerun",
       "destination": "/tasks/overview"
     }
