@@ -16,7 +16,7 @@ For a laptop, use [`quash login`](/cli/authentication) instead. Browser login at
 Then choose its **Access**:
 
 - **Full access** — an unscoped, whole-workspace key. Always a deliberate click, never a default.
-- **CI key** *(the default)* — the observe + operate pair. It fires runbooks and runs tasks, but cannot create, edit or delete runbooks, triggers or actions, cannot mint fire-URLs, cannot write to connected apps, and never blocks on a question. Enforced on the server, not by convention. This is the right answer for a pipeline and for most MCP clients, and the key it mints wears a **Pipeline** marker in the list, so which of your keys are leashed is visible without opening one.
+- **CI key** *(the default)* — the observe + operate pair. It fires runbooks and runs tasks, but cannot create, edit or delete runbooks, triggers or actions, cannot mint fire-URLs, cannot write to connected apps, and never blocks on a question. Enforced on the server, not by convention. This is the right answer for a pipeline and for most MCP clients, and CI keys are marked in the list, so which of your keys are restricted is visible without opening one.
 - **Custom** — pick scopes yourself. Add authoring, management or device scopes deliberately.
 
 Copy the secret when it is shown. If you lose it, revoke the key and mint another — there is no way to read it back.
@@ -42,7 +42,7 @@ Each row shows the key's name, its masked prefix, its access — and either when
 
 > Revoking a key kills its **whole** API access, not just one integration. A key that both your CI and an MCP client share is a key you cannot revoke for one of them — which is a reason to mint one per consumer.
 
-On plans where Quash shows you what your work costs, each row also carries a spend cap you can set per key. Workspaces that are not shown costs do not see that control at all.
+On plans where Quash shows you what your work costs, each row also carries a spend cap you can set per key.
 
 ## Where to next
 

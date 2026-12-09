@@ -16,7 +16,7 @@ quash run "Checkout smoke" --input build=1234
 
 Keys are **person-less** — actions are attributed to the key, not an individual — which is exactly right for a pipeline.
 
-**Use the CI key preset** (it mints a leashed Pipeline credential). It grants what a pipeline needs and nothing more: it can *run* tests but cannot create, delete, or mint anything, enforced on the server. A leaked pipeline key can't reshape your workspace.
+**Use a CI key.** It grants what a pipeline needs and nothing more: it can *run* tests but cannot create, delete, or mint anything, enforced on the server. A leaked CI key can't reshape your workspace.
 
 ## Browser login — for laptops
 
