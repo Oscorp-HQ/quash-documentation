@@ -18,6 +18,7 @@
             "icon": "rocket",
             "pages": [
               "index",
+              "getting-started/access",
               "getting-started/platform-overview",
               {
                 "group": "Core concepts",
@@ -57,6 +58,42 @@
               },
               "apps/credentials",
               "apps/test-data-in-app"
+            ]
+          },
+          {
+            "group": "Test creation and data",
+            "icon": "list-checks",
+            "pages": [
+              {
+                "group": "Generating tests",
+                "root": "test-studio/overview",
+                "pages": [
+                  "test-studio/recipe/index",
+                  "test-studio/recipe/attaching-context",
+                  "test-studio/configuration-in-test-studio",
+                  "test-studio/saving-generated-tests",
+                  "test-studio/collaboration-as-a-team",
+                  "test-studio/token-management"
+                ]
+              },
+              {
+                "group": "Test cases",
+                "root": "test-management/test-case/index",
+                "pages": [
+                  "test-management/test-case/about-the-test-cases-library",
+                  "test-management/test-case/creating-a-test-case",
+                  "test-management/test-case/managing-test-cases",
+                  "test-management/test-case/best-practices"
+                ]
+              },
+              {
+                "group": "Test data",
+                "root": "test-management/test-data-overview/index",
+                "pages": [
+                  "test-management/test-data-overview/creating-datasets",
+                  "test-management/test-data-overview/importing-from-file"
+                ]
+              }
             ]
           },
           {
@@ -110,7 +147,8 @@
               "runbooks/reliability",
               "execution-reports/report-dashboard",
               "execution-reports/reading-an-execution-report",
-              "execution-reports/sharing-and-downloading-reports"
+              "execution-reports/sharing-and-downloading-reports",
+              "execution-reports/exporting-your-work"
             ]
           },
           {
@@ -130,6 +168,13 @@
               "cli/chat-with-mahoraga",
               "cli/command-reference",
               "cli/authentication"
+            ]
+          },
+          {
+            "group": "API testing",
+            "icon": "network",
+            "pages": [
+              "api-testing/overview"
             ]
           },
           {
@@ -171,7 +216,8 @@
             "group": "Enterprise",
             "icon": "shield-check",
             "pages": [
-              "enterprise/self-hosting-and-security"
+              "enterprise/self-hosting-and-security",
+              "enterprise/data-and-privacy"
             ]
           },
           {

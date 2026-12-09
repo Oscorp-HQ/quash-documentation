@@ -1,65 +1,46 @@
 ---
-title: "Mahoraga"
-description: "Mahoraga is Quash's single QA agent. It reads your context, writes tests, runs them on devices and in browsers, and reports back with the evidence."
+title: "Mahoraga and test generation"
+description: "Work with Mahoraga across Quash; Megumi generates tests from your app context and requirements."
 ---
 
-## Mahoraga — The QA Agent
+## Mahoraga
 
-Mahoraga is the one agent you work with in Quash. You talk to it in the central chat: describe what you want tested in plain language, and Mahoraga reads your context, writes the tests, runs them on a device or in a browser, and hands you a result with the evidence.
+Mahoraga is the Quash agent you work with in the central chat. It orchestrates work across the platform: ask it to run tests on real devices or browsers, organize Runbooks, investigate results or export your work. It shows the steps it takes and the evidence behind the result.
 
-The closest human equivalent is a senior QA engineer who has thoroughly read everything about your product before writing a single test. They know the PRD. They have looked at the designs. They understand what the app is supposed to do, what can go wrong, and which edge cases matter. When they write a test, it is specific, it is complete, and it includes things you might not have thought to ask for.
+You can give it an objective and continue the conversation as the work progresses:
 
-Mahoraga works the same way, and it gets that knowledge from what you give it and from what it learns across runs. A prompt with no context produces generic steps. A prompt backed by your GitHub branch, a Figma file, a PRD, and a Jira ticket produces tests that reference your actual screen names, your real API endpoints, and your documented acceptance criteria.
-
-**What Mahoraga accepts:**
-
-* Plain English prompts describing a feature or flow
-* Attached documents — PRDs, specs, feature briefs (.pdf, .doc)
-* Figma designs — screen layouts, interaction states, error states
-* GitHub repository — API contracts, data models, business logic
-* Jira issues — user stories, acceptance criteria, bug reports
-* Follow-up prompts that refine, adjust, or extend what was already generated
-
-**What Mahoraga produces:**
-
-* Named tests with step-by-step instructions
-* Expected results — the pass condition for each test
-* Priority levels — Critical, High, Medium, Low
-* Edge cases and error scenarios you did not explicitly ask for
-* Tests you can save or turn into a runbook
-
-Mahoraga is conversational. If the first output is not right, keep prompting in the same session. Mahoraga remembers everything discussed and builds on it — you are not starting over each time.
-
-## What Mahoraga does during a run
-
-Mahoraga runs tests on an Android device or emulator, an iPhone or iOS simulator, a Quash cloud device, or a browser. It installs automatically on connected devices and emulators. On emulators it comes pre-configured. On physical devices you enable accessibility permissions once after first install. From that point it works silently in the background — you do not interact with it directly.
-
-* Launches your app on the connected device, or opens your site in a browser
-* Reads UI elements using Android's accessibility APIs
-* Executes each step — taps, swipes, scrolls, text input, navigation
-* Captures screenshots at each step
-* Records the full session as a video
-* Evaluates whether the expected result was met
-* Reports the outcome back to Quash
-
-Mahoraga is also what makes bounding box calibration necessary on physical devices. Because screen densities vary across hardware, Mahoraga uses a yellow overlay to show where it detects UI elements. If the overlay is misaligned, taps land in the wrong place. Calibrating the X/Y offset in the Mahoraga app fixes this.
-
-## How it fits together
-
-```
-You write a prompt in the central chat
-      ↓
-Mahoraga reads your context and generates tests
-      ↓
-You review, save, and turn them into a runbook
-      ↓
-You trigger a run, or a runbook fires
-      ↓
-Mahoraga executes each test on your device or browser
-      ↓
-Quash generates an execution report
+```text
+Run our checkout checks on the latest staging build. Show me any failed
+steps and the backend validation results.
 ```
 
-## Supported platforms
+Your team decides what to test, what the expected result means and whether a release is ready to ship.
 
-Mahoraga works on Android, on iOS, and in the browser. Which devices it can run on depends on the device type. See [Devices](/devices/overview) for the full breakdown.
+## Megumi and test generation
+
+Megumi handles test generation. Quash uses your app context, requirements, designs and other attached sources to draft scenarios, instructions and expected results. Mahoraga coordinates the broader workflow; the test-writing role is distinct from execution.
+
+Provide the sources that explain the feature, then describe the coverage you need. Review the generated cases, correct assumptions and save the checks you want to reuse.
+
+Useful context includes:
+
+- Your app and the build or environment under test.
+- A PRD, specification or feature brief.
+- Relevant Figma designs, Jira issues or a GitHub branch.
+- Saved app guidance and the expected outcomes for the feature.
+
+See [Generating tests](/test-studio/overview) and [Prompting for test generation](/test-studio/prompting-guide-test-generation).
+
+## Running and maintaining checks
+
+Quash runs app tests on connected Android devices, emulators, iPhones, iOS simulators, cloud devices and browsers. Reports show the steps, screenshots, reasoning and verdict so your team can inspect what happened.
+
+Save recurring work in [Runbooks](/runbooks/overview). Quash handles small UI-step changes automatically. When an app flow changes substantially, it flags the change for your team to review and decide what to do. Review results against the expected outcome; a passing check does not replace your release decision.
+
+Device installation and local prerequisites depend on the target. Follow [Connect a device](/devices/connect-a-device) for setup rather than installing the chat assistant on your phone.
+
+## API testing and exports
+
+For standalone REST APIs, Quash generates test drafts for human approval, then runs approved suites with an API runner that uses no AI during routine execution. See [API testing](/api-testing/overview).
+
+You can also ask Mahoraga to export test cases, Runbooks, reports and evidence. See [Exporting your work](/execution-reports/exporting-your-work).

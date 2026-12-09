@@ -1,0 +1,56 @@
+---
+title: "API testing"
+description: "Generate REST API tests from a spec, review and approve drafts, then run the same suites in CI or through MCP."
+---
+
+Quash can test REST APIs directly, without driving an app's user interface. Give it your API specification and a reachable test environment, describe what matters, and review the tests it generates before running them.
+
+For API checks at a particular step of a mobile or web journey, use [Backend Validations](/running-tests/backend-validations) instead.
+
+## Connect your API
+
+Start with an OpenAPI specification by file or URL, a Postman collection, a HAR, Insomnia or CSV export, or a pasted cURL command. Configure the environment's base URL and authentication. Supported authentication includes bearer tokens, basic authentication, API keys and OAuth2 client credentials.
+
+Source code is optional. Add requirements, relevant code or example requests when they help explain the expected behavior. Store secrets in the secrets vault rather than embedding them in test instructions.
+
+For a private or localhost API, use the Quash Connector so runs can reach the environment. Arrange the Connector setup with your Quash contact during onboarding.
+
+## Generate, review and run
+
+1. Describe the scenarios and expected results in plain language.
+2. Review the generated drafts. Check the requests, test data and assertions before approving them.
+3. Approve the tests and run them against the chosen environment.
+4. Inspect failures: each shows the request, expected result, actual result and an explanation.
+5. Ask Mahoraga to explain a failure or propose a fix. A proposed change takes effect only after you accept it.
+
+Test changes can be reviewed on branches before merging. You cannot approve your own branch.
+
+## What to check
+
+- **Status codes:** both successful requests and expected errors, such as bad input or missing credentials.
+- **Response payloads:** required fields, types and values the consuming app relies on.
+- **Response time:** the targets for endpoints such as sign-in, search or checkout.
+- **Authentication and error behavior:** missing, expired or incorrect credentials, and useful error responses.
+- **State changes:** for example, whether repeating a creation request leaves duplicate records.
+
+## Run approved suites in CI
+
+Generate a configuration for your CI provider with the app and environment selected, then use it to run the approved suite in your pipeline. The API runner contains no AI; AI generates tests and explains or proposes fixes outside routine execution.
+
+Use the exit codes supplied with the generated API-runner configuration to gate your release. A deploy URL can start a run from a system that sends a POST request, and webhooks report completion.
+
+The [device-run CI guide](/ci/run-in-ci) documents firing app-test Runbooks. Use the generated API configuration for standalone API suites.
+
+## Use API testing through MCP
+
+Connect Quash to your AI coding assistant using OAuth. You can generate and run API tests without leaving that tool. Access is read-only by default; generating tests or proposing fixes requires a higher permission level.
+
+Review the tools and permissions in your workspace before granting access. Approving tests and accepting proposed fixes remain human decisions. See [Quash MCP](/quash-mcp/overview) for connection setup.
+
+## Spend and access controls
+
+Generation jobs have spend caps, and the organization has a budget. Routine API execution uses no AI; explanations or proposed fixes use AI when you request them. Inspect the cost shown for the work you run.
+
+The API workflow includes a secrets vault with masked input and redacted history, role-based access, scoped API keys and an audit of sensitive actions.
+
+See the [API testing overview on the website](https://quashbugs.com/api-testing) and [Data and privacy](/enterprise/data-and-privacy) for further context.

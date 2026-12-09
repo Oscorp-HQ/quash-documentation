@@ -1,33 +1,24 @@
 ---
-title: "Report Dashboard"
-description: "Browse execution history, filter by task or runbook, and open any run from the Reports hub."
+title: "Finding results and reports"
+description: "Find task, Runbook and plan results, then inspect their evidence and reliability over time."
 ---
 
-Click **Reports** in the left navigation panel to open it.
+[Results](/runbooks/results) is the execution record: tasks, Runbook runs and plan runs, with status, device, timing and the work that started them. Filter by status, target, kind or period, or search for a named check.
 
-![](/images/image-14.png)
+## Open the evidence
 
-## Report Dashboard
+Open a result to inspect the run. Runbooks show their steps, and plans group their Runbook runs by device lane. A step that drives a device leads to its task evidence.
 
-When you open Execution Reports, you will see a summary of all test activity at the top. The dashboard displays:
+Read the summary, expected outcome and verdict, then inspect the actions, screenshots, reasoning, backend checks and recording where captured. See [Reading an execution report](/execution-reports/reading-an-execution-report).
 
-* **Total Runs** – The number of test runs executed.
-* **Completed** – The number of runs that finished successfully or with results.
-* **Failed** – The number of runs that encountered errors or did not pass.
-* **Success Rate** – The percentage of passed runs against total runs.
+## Read reliability over time
 
-This gives you a quick snapshot of overall test health before diving into individual reports.
+[Reliability](/runbooks/reliability) summarizes pass rates, repeated failures, flakiness and work that could not run. Its pass rate is passed runs divided by runs that tested the app: passed plus failed. Infrastructure and configuration stops are counted separately; cancelled runs are excluded from that rate.
 
-## The Reports List
+This reliability rate is not a billing calculation. Started app-test executions count toward usage even if they fail or are cancelled. See [Usage](/platform/usage).
 
-The main view lists all reports in reverse chronological order. Each entry shows the prompt that was run, the device it ran on, when it completed, and the final result. Runbook runs are listed alongside task runs.
+## Share or export
 
-The agent decides each run's verdict:
+Use [Sharing and downloading reports](/execution-reports/sharing-and-downloading-reports) for public links and PDF downloads, or [Exporting your work](/execution-reports/exporting-your-work) for cases, Runbooks, structured reports and screenshots.
 
-* **Pass** — The agent determined that the expected outcome was met.
-* **Fail** — The agent determined that the expected outcome was not met.
-* **Error** — The run hit an execution problem, such as a CAPTCHA or a mandatory manual step, rather than a failed product check.
-
-Some older reports show **Partial Success**, a legacy label. See [Reading an Execution Report](/execution-reports/reading-an-execution-report) for how to review a verdict.
-
-Use the filters at the top to switch between Tasks, Runbooks, or All, and to filter by result. The search bar finds specific runs by prompt text.
+Screenshots and recordings are not masked. Review the evidence before sharing it outside the team.

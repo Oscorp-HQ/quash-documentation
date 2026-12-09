@@ -1,80 +1,37 @@
 ---
-title: "Overview"
-description: "Turn plain-English feature descriptions into structured, runnable test cases without scripts, selectors, or framework setup."
+title: "Generating tests"
+description: "Generate test cases from app context and requirements in the central chat, then review and save the checks you need."
 ---
 
-<Note>
-Test generation, execution and test management now happen in the central chat with Mahoraga. You no longer need a separate section for each.
-</Note>
+Generate tests through the central chat. Megumi handles test generation; Mahoraga coordinates work across Quash. Describe what should be tested, provide relevant context and review the cases before using them.
 
-![](/images/image-1.png)
+## Provide context
 
-Every test case generated can be reviewed, refined, saved to your library, or pushed straight into a suite. If the first output isn't exactly right, keep prompting in the same session. Quash builds on what's already there.
+Give Quash the app or environment under test and the sources that explain the feature: a PRD, Figma designs, a Jira ticket or a GitHub branch. Saved app knowledge helps later work build on what your team already knows.
 
-**To open Test Studio:** Click **Test Studio** in the left navigation panel.
+See [Attaching context](/test-studio/recipe/attaching-context), [Memory](/getting-started/core-concepts/memory) and [Skills](/configuration/skills).
 
-## How it works
+## Describe the coverage
 
-Test Studio is powered by Mahoraga. Understanding what it does is the foundation for using the platform effectively.
+```text
+Generate checkout test cases using the attached requirements.
+Cover successful payment, a declined card, an expired promo code and
+an unavailable item. For each case, include the steps and expected result.
+```
 
-<iframe
-  className="w-full aspect-video rounded-xl"
-  src="https://www.youtube.com/embed/nuUuKJLiI8Q"
-  title="YouTube video player"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-></iframe>
+Specify depth, platform, priority and the outcomes that matter. See [Generation preferences](/test-studio/configuration-in-test-studio) and [Prompting for test generation](/test-studio/prompting-guide-test-generation).
 
-## Mahoraga — The QA Agent
+## Review and refine
 
-Mahoraga is the AI agent behind Test Studio. You give it context — your app, your designs, your requirements — and it generates structured, executable test cases. It works like a senior QA engineer who has read everything about your product before writing a single test.
+Check that the cases reflect the current app, cover the requested scenarios and contain clear expected outcomes. Continue in the same conversation to correct assumptions, remove duplicates or add missing cases.
 
-Mahoraga is not just a code generator. It understands intent. You can describe a user journey, paste a PRD, attach a Figma screen, or simply type what you want to validate — and Mahoraga figures out the scenarios, the edge cases, and the assertions that belong in the test. It then runs them on your device or in a browser.
+```text
+Add an interrupted-payment case. Keep the original order total unchanged
+until the backend confirms payment. Mark it Critical.
+```
 
-[Learn more about Mahoraga](/getting-started/core-concepts/mahoraga)
+## Save and run
 
-## The mental model
+Ask Quash to save the cases you want to keep. Group recurring checks into a [Runbook](/runbooks/overview), or run an individual check as a [Task](/running-tests/task-overview). Review the evidence and approve proposed fixes before use.
 
-Think of Quash like a new QA engineer joining your company.
-
-On their first day, they don't start writing test cases immediately. They gather information first. They read the PRD. They look at the designs. They understand how the app is structured, what flows exist, and what the expected behaviour is. Only once they have that context do they start testing effectively.
-
-Test Studio is built around this same idea. The more context you give Quash before generating tests — your app, your codebase, your designs, your requirements — the more accurate and specific the output. A test built from your actual spec needs far fewer corrections than one built from a two-line description.
-
-Context in Quash works in three layers: **Knowledge** (what you set up before testing), **Recipe Memory** (what happens inside a session), and **Guidance** (what the agent learns over time). Each layer is documented separately.
-
-## What Test Studio replaces
-
-| Traditional approach                   | Test Studio                                     |
-| -------------------------------------- | ----------------------------------------------- |
-| Write test scripts in code             | Describe what to test in plain English          |
-| Define element selectors manually      | Recipe identifies elements from context         |
-| Code assertions and validations        | Assertions generated from expected outcomes     |
-| Maintain scripts every time UI changes | Refine through conversation in the same session |
-| One engineer writes all tests          | Entire team contributes — PM, designer, dev, QA |
-| Requires automation expertise          | Works for anyone who can write a clear sentence |
-
-## When to use Test Studio
-
-Use Test Studio when you need to generate multiple test cases quickly, when you want comprehensive coverage including edge cases you might miss manually, when you have a spec or PRD you want to translate into tests, or when requirements are evolving and you need to iterate fast.
-
-Use manual test case creation when you need a single very specific test, or when you want to edit an existing test case — do that in the Test Cases library directly, not here.
-
-## Prompting in Test Studio
-
-Test Studio prompting guidance now lives in the central [Prompting Fundamentals](/prompting) section so best practices stay consistent across generation and execution workflows.
-
-For generation-specific guidance, start with [Prompting for Test Generation](/test-studio/prompting-guide-test-generation), then use [Prompt Playbooks](/test-studio/prompting-guide-test-generation/prompt-patterns-and-examples) and [Troubleshooting Prompts](/test-studio/prompting-guide-test-generation/common-mistakes).
-
-## Next steps
-
-* [Recipes — What a recipe is and how to create your first one](/test-studio/recipe)
-* [Prompting hub — Central guide + downloadable PDF](/prompting)
-* [Memory — How Quash builds and uses context](/getting-started/core-concepts/memory)
-* [Guidance — How the agent learns your app over time](/getting-started/core-concepts/guidance)
-* [Knowledge & Context — Setting up your app, GitHub, Figma, and Jira](/apps/apps-manager/knowledge)
-* [Writing Prompts — How to write prompts that produce great tests](/test-studio/prompting-guide-test-generation)
-* [Configuration — Coverage depth, scope, platform, and validation settings](/test-studio/configuration-in-test-studio)
-* [Saving Tests — Library vs. suite — what goes where](/test-studio/saving-generated-tests)
-* [Token Management — Sessions, context limits, and /compact](/test-studio/token-management)
-* [Collaboration — How teams work together in a single recipe](/test-studio/collaboration-as-a-team)
+Next: [Test-generation conversations](/test-studio/recipe) · [Saving generated tests](/test-studio/saving-generated-tests) · [Collaborating as a team](/test-studio/collaboration-as-a-team)

@@ -7,7 +7,7 @@ description: "Translate outcomes into assertions, direct multi-source context, a
 
 This is the most commonly missed element in prompts. Without expected outcomes, tests confirm that steps ran — not that anything worked correctly.
 
-When you include an expected outcome, Mahoraga turns it into the Expected Result field of the test case. Mahoraga uses this as the pass/fail criterion during execution.
+When you include an expected outcome, Quash turns it into the Expected Result field of the test case. Quash uses this as the pass/fail criterion during execution.
 
 | Weak prompt                        | Strong prompt                                                                                                                                                                 |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +23,7 @@ Include negative outcomes too. For error scenarios, say exactly what the error s
 
 Each source you attach before prompting fills a gap the others cannot:
 
-| Source         | What it gives Mahoraga                                                  |
+| Source         | What it gives Quash                                                  |
 | -------------- | --------------------------------------------------------------------- |
 | App            | Screen names, navigation structure, Guidance-built knowledge          |
 | GitHub branch  | Real API endpoints, field names, validation logic, business rules     |
@@ -33,7 +33,7 @@ Each source you attach before prompting fills a gap the others cannot:
 
 They are not redundant — they are complementary. A codebase tells you what the app does. A Figma file tells you what it should look like. A PRD tells you why it exists and what counts as success.
 
-When you have multiple sources attached, tell Mahoraga explicitly to use all of them:
+When you have multiple sources attached, tell Quash explicitly to use all of them:
 
 ```
 Read the attached PRD, the Figma designs for the checkout redesign, and
@@ -44,13 +44,13 @@ validate against the acceptance criteria in the PRD, and reference
 the API contracts in the codebase for backend state assertions.
 ```
 
-Without explicit direction, Recipe may lean on one source more than others.
+Without explicit direction, Quash may lean on one source more than others.
 
 [→ Attaching context](/test-studio/recipe/attaching-context)
 
-## Asking Mahoraga questions
+## Asking Quash questions
 
-Mahoraga is not only a test generator. You can ask it questions about your app and your testing strategy in plain English, and it will respond using the context it has available.
+Quash is not only a test generator. You can ask it questions about your app and your testing strategy in plain English, and it will respond using the context it has available.
 
 Examples of questions you can ask:
 
@@ -74,7 +74,7 @@ What scenarios should I prioritise for the smoke test suite?
 Given the Figma designs attached, are there any states I haven't tested yet?
 ```
 
-Mahoraga uses your attached context — the PRD, the Figma file, the existing test cases — to give answers specific to your situation, not generic advice. This is especially useful mid-session when you have already generated a batch of tests and want to assess completeness before saving.
+Quash uses your attached context — the PRD, the Figma file, the existing test cases — to give answers specific to your situation, not generic advice. This is especially useful mid-session when you have already generated a batch of tests and want to assess completeness before saving.
 
 ## Refining after generation
 
@@ -91,13 +91,13 @@ If the first output is not what you wanted, stay in the session and follow up. T
 | Request a different format      | "Rewrite all test instructions in verbose step-by-step format with explicit tap, scroll, and wait actions" |
 | Check completeness              | "Review the tests generated so far and tell me what critical scenarios are not covered"                    |
 
-The Tests panel updates as Mahoraga makes changes. Session memory means it always knows which test "test 3" refers to, even if you generated them twenty prompts ago.
+Quash updates the proposed cases in the conversation as you request changes. Session memory means it always knows which test "test 3" refers to, even if you generated them twenty prompts ago.
 
-Do not discard a session and start over when the output is not right. Iterating in the same session is faster and produces better results because Mahoraga has the full conversation context to build on.
+Do not discard a session and start over when the output is not right. Iterating in the same session is faster and produces better results because Quash can build on the relevant conversation context.
 
 ## Structuring long prompts
 
-For complex features, organise your prompt the way you would organise a brief. Mahoraga reads structure well.
+For complex features, organise your prompt the way you would organise a brief. Quash reads structure well.
 
 **Use sections for different areas:**
 
@@ -136,4 +136,4 @@ Generate tests for the search feature. Prioritise in this order:
 For scenarios 1-3, include at least two test cases each.
 ```
 
-Mahoraga interprets both formats well. The key is clarity about what you want, not how you format it.
+Quash interprets both formats well. The key is clarity about what you want, not how you format it.

@@ -1,6 +1,6 @@
 ---
 title: "Builds"
-description: "Ship binaries to devices with version labels and env tags, and reinstall any past build from history when needed."
+description: "Upload mobile builds, label their environments, and select retained versions for test runs."
 ---
 
 **Uploading a Build**
@@ -25,4 +25,4 @@ Only one build can be active on a device at a time. If you install a new build, 
 
 **Build history**
 
-Every uploaded build is stored in the build history list with its version number, environment tag, upload date, and uploader. You can reinstall any previous build at any time. Before running a test session, confirm the correct build is installed on your device. Running tests against the wrong build version is one of the most common causes of unexpected failures.
+Retained builds appear in history with their version number, environment tag, upload date and uploader. You can reinstall a build while it remains available. Builds are deleted when you delete them, or automatically once an app has more than 20 newer builds; labelled or pinned builds are kept. See [Data and privacy](/enterprise/data-and-privacy#retention). Before running a test session, confirm the correct build is installed on your device. Running tests against the wrong build version is one of the most common causes of unexpected failures.

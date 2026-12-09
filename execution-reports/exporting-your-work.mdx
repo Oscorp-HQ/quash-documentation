@@ -1,0 +1,42 @@
+---
+title: "Exporting your work"
+description: "Take test cases, Runbooks, reports, PNG screenshots and Maestro YAML with you."
+---
+
+Ask Mahoraga in the central chat for the work you want exported. Name the tests, Runbooks or runs, the period you need and your preferred format.
+
+```text
+Export our checkout test cases and Runbooks as JSON, and the results
+from this week's checkout runs as CSV.
+```
+
+## What you can export
+
+| Work | What to request |
+| --- | --- |
+| Test cases and Runbooks | Your saved testing instructions and workflows, in a format such as CSV, JSON or Markdown |
+| Run reports | What the agent did, what happened and the verdict; ask for the runs and format you need |
+| Screenshots | PNG files, individually or in bulk |
+| App-test flows | Maestro YAML generated after a Quash run |
+
+Reports also offer [PDF downloads and share links](/execution-reports/sharing-and-downloading-reports). Reports across runs can be downloaded as CSV from [Reliability](/runbooks/reliability).
+
+```text
+Export the screenshots from yesterday's checkout run as PNG files.
+```
+
+## Maestro YAML
+
+Quash can generate and export Maestro YAML from its own app-test runs. This gives you a script format you can use outside Quash. Check the exported flow in the environment where you intend to replay it and adapt it where needed; the export does not guarantee the same outcome on a different setup.
+
+Existing Appium, Maestro or Selenium scripts are not directly imported or converted into Quash tests. During evaluation, describe selected journeys in Quash and compare them alongside your existing suite.
+
+## Review before sharing
+
+Credential values are removed from shared run links, but screenshots and recordings are not masked. Review screen-visible information before sharing reports or exporting evidence. Use dedicated test accounts and suitable test data.
+
+## Retention and contract end
+
+Testing data is retained for 90 days by default, with longer retention by arrangement. Step logs and captured network traffic have a 30-day retention period. Export the evidence you need while it is available.
+
+When your contract ends, Quash returns your data in a commonly used format or deletes it as set out in the [Data Processing Agreement](https://quashbugs.com/dpa). See [Data and privacy](/enterprise/data-and-privacy) for storage, build-retention and credential details.

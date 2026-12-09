@@ -1,78 +1,52 @@
 ---
 title: "Platform Overview"
-description: "A tour of Quash's layout—sidebar, workspace, slide-in panels—and how teams typically move through it."
+description: "From a central conversation to reviewed tests, device and API runs, reusable Runbooks and evidence your team can inspect."
 ---
 
-![](/images/image.png)
+Quash brings app knowledge, test creation, execution and run history into one workspace. Use the central chat to describe the work, attach context and review the results with your team.
 
-## The Interface
+If you do not have a workspace yet, start with [Get access to Quash](/getting-started/access).
 
-When you open Quash, you see three areas:
+## Start in the central chat
 
-**Left navigation panel** — the vertical sidebar on the left. This is how you move between every major section of Quash. It stays visible at all times.
+Mahoraga coordinates work across Quash. Megumi handles test generation from your app context and requirements. You can discuss coverage, create and manage test cases, use test data, run checks, organize Runbooks and export results through the chat.
 
-**Central workspace** — the main area where you do your work. What appears here changes depending on which section you have open — a recipe conversation in Test Studio, a list of test cases in Test Cases, a report detail view in Reports.
+Test cases and test data are documented as separate topics so you can learn each concept. You do not need to find separate Test Studio, Test Cases or Test Data screens to perform those workflows.
 
-**Right-side panels** — slide-in panels that appear when you click controls on the right edge of the screen. In Test Studio, these include the TESTS panel (showing generated test cases) and the CONFIG panel (controlling how Recipe generates tests). In Reports, the Device View panel shows the screen recording.
+## The typical workflow
 
-The **profile button** in the top-right corner opens your account settings, organisation details, device management, and integrations.
+1. **Provide the app and context.** Use a mobile test build or a web test URL, test accounts and suitable data. Add relevant requirements, designs, tickets or a repository branch.
+2. **Describe what should be tested.** State the important journeys, failure cases and expected outcomes.
+3. **Review the generated cases.** Correct assumptions and save the checks you want to keep.
+4. **Run a check.** Use a suitable device or browser. For an ad-hoc question, ask for a [Task](/running-tests/task-overview).
+5. **Make recurring checks a Runbook.** Run them on demand, on a schedule, from CI or when an event occurs. Use a plan when several Runbooks need to run in order.
+6. **Read the evidence.** Inspect the steps, screenshots, reasoning, backend checks and verdict. Your team decides what needs fixing and whether to ship.
 
-## What Each Section Does
+Quash handles small UI-step changes automatically. Larger flow changes are flagged for your team to review and decide what to do.
 
-The left navigation panel contains every top-level section in Quash.
+## Find the right topic
 
-| Section         | Purpose                                                                                                                                                                                                                                                                                           |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Chat** | The central chat with Mahoraga, where you generate, run and manage tests. Describe what you want in plain language, attach context (your app, GitHub branch, Figma designs, Jira tickets, PRDs), and Mahoraga produces and runs the tests. Web and mobile are both supported. |
-| **Tasks**       | Ad-hoc test execution. Write a single plain English instruction, pick a device, and run it immediately. No runbook setup required. Best for quick checks and one-off exploration.                                                                                                                   |
-| **Runbooks** | Saved checks that fire on a schedule, on an event or on demand. A runbook runs ordered steps on the devices you attach, branches on the result, and reports back with the evidence. |
-| **Apps**        | Where you configure everything Quash needs to understand your application. Each app has five tabs: Overview, Builds, Knowledge, Credentials, and Test Data. The deeper you configure an app, the more specific and accurate your generated tests become.                                          |
-| **Validations** | Backend validations — API calls that run during test execution to verify backend state matches what the UI shows. Create connections to your API, define validations with expected responses, and reference them in prompts using @slug.                                                          |
-| **Test Data**   | Structured datasets of test inputs — credentials, form values, product details — stored as named tables. Reference a dataset in any prompt using /slug, and Quash runs the test once per row automatically.                                                                                       |
-| **Reports**     | Every task and runbook run generates an execution report. The Reports section shows a dashboard of all runs, with filters by type and result. Open any report to see the AI-written executive summary, observations, step-by-step breakdown with screenshots, and the full device screen recording. |
+| I want to… | Read |
+| --- | --- |
+| Draft cases from requirements or designs | [Generating tests](/test-studio/overview) |
+| Save, refine or reuse testing instructions | [Test cases](/test-management/test-case) |
+| Use several sets of inputs | [Test data](/test-management/test-data-overview) |
+| Run a quick one-off check | [Tasks](/running-tests/task-overview) |
+| Repeat checks on a schedule, event or from CI | [Runbooks](/runbooks/overview) |
+| Run several Runbooks in order | [Plans](/runbooks/plans) |
+| Check backend state inside an app journey | [Backend Validations](/running-tests/backend-validations) |
+| Test a REST API directly | [API testing](/api-testing/overview) |
+| Prepare builds and app knowledge | [Apps](/apps/adding-an-app) |
+| Connect personal hardware or use cloud targets | [Devices](/devices/overview) |
+| Review run history and pass rates | [Results](/runbooks/results) and [Reliability](/runbooks/reliability) |
+| Teach app-specific behavior or team procedures | [Skills](/configuration/skills) |
+| Find input files or agent-produced outputs | [Files](/configuration/files) |
+| Work from Claude Code, Cursor or another coding assistant | [Quash MCP](/quash-mcp/overview) |
+| Export testing work and evidence | [Exporting your work](/execution-reports/exporting-your-work) |
+| Manage people and workspace policies | [Team and settings](/platform/team-and-settings) |
 
-The profile menu in the top-right also gives access to:
+## Capacity and setup
 
-* **Devices** — connect and manage physical Android devices, local emulators, iOS simulators, and Quash cloud devices.
-* **Integrations** — connect Jira, GitHub, Figma, Slack, and other external tools.
-* **Organisation & Members** — manage your team, invite members, set roles and permissions.
-* **Settings** — organisation-level configuration for your workspace.
+Your plan sets run volume, apps, users, device allocation and parallel capacity. New tasks and Runbooks queue when parallel capacity is full; the agreed limit controls how many execute at once.
 
-## The Typical Workflow
-
-Most teams follow this path once they are set up:
-
-1. **Open the central chat** and describe the feature you are testing.
-2. **Attach context** — your app, a GitHub branch, Figma designs, a PRD, a Jira ticket. The more you attach, the better the output.
-3. **Write a prompt** describing what you want to test. Mahoraga generates the tests.
-4. **Review and save** the checks you want to keep.
-5. **Turn them into a runbook** and let it fire on a schedule, on an event or on demand on your connected devices.
-6. **Read the execution report** — executive summary, observations, step-by-step screenshots, and the device recording.
-
-For quick one-off checks, skip steps 1–5 and go straight to **Tasks** — write a prompt and run it immediately on any connected device.
-
-## Where to Find Things
-
-| I want to…                                | Go to                                     |
-| ----------------------------------------- | ----------------------------------------- |
-| Generate test cases from a prompt or spec | Chat                                      |
-| Run a quick one-off test                  | Tasks → + New Task                        |
-| Run checks on a schedule or from CI       | Runbooks                                  |
-| Upload an APK build                       | Apps → \[your app] → Builds               |
-| Connect my GitHub repository              | Apps → \[your app] → Knowledge            |
-| Store login credentials                   | Apps → \[your app] → Credentials          |
-| Create a test data dataset                | Test Data → + New Dataset                 |
-| Set up a backend API validation           | Validations → Create Connection           |
-| Connect a device                          | Devices → Connect a device                |
-| See all test results                      | Reports                                   |
-| Share a report externally                 | Reports → \[report] → Share               |
-| Connect Jira                              | Profile → Integrations → Jira             |
-| Manage team members                       | Profile → Organisation & Members          |
-| Review what the agent has learned         | Apps → \[your app] → Knowledge → Guidance |
-
-## Next steps
-
-If you are setting up Quash for the first time:
-
-1. [Devices ](/devices/overview)— connect a physical device, emulator, or cloud device
-2. [Apps ](/apps/adding-an-app)— configure your app, upload a build, and connect your codebase
+Hosted devices and browsers need no local device installation. Your own phones and simulators have platform-specific prerequisites; see [Connect a device](/devices/connect-a-device). The [CLI](/getting-started/install) is optional for terminal and pipeline workflows.

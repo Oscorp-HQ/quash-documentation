@@ -5,7 +5,7 @@ description: "Private instances, proxies, key handling and telemetry for the CLI
 
 The CLI is a thin, auditable client — pure Python standard library, zero third-party dependencies, one file. Private instances are scoped and set up with your Quash contact. This page covers the CLI side.
 
-Where your data is hosted, how long it is kept, and which certifications Quash holds are set out on the [Security page](https://quashbugs.com/security), which is the single source for those facts.
+Where your data is hosted, how long it is kept, and which certifications Quash holds are set out on the [Security page](https://quashbugs.com/security), which is the canonical source for those facts. See [Data and privacy](/enterprise/data-and-privacy) for how they apply to your tests, credentials and exports.
 
 ## Private / self-hosted instances
 
@@ -32,7 +32,7 @@ TLS is always verified against the system trust store.
 
 ## Air-gapped runners
 
-The single-file build needs nothing but a Python 3.9+ interpreter — no network at install time, no package index. Download the versioned `quash.pyz` and its `.sha256` once, verify, and park it in your artifact store. See [Install](#air-gapped--no-package-manager) for the air-gapped path.
+The single-file build needs nothing but a Python 3.9+ interpreter — no network at install time, no package index. Download the versioned `quash.pyz` and its `.sha256` once, verify, and park it in your artifact store. See [Install](/getting-started/install) for the air-gapped path.
 
 ## Credential handling
 

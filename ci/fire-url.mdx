@@ -39,7 +39,7 @@ jq -e '(.skipped // []) | length == 0' <<<"$RESPONSE" \
 
 ## Choosing the builds
 
-When the runbook names [Apps](#apps), the body may carry ONE reserved top-level key, `"apps"` — the builds this fire installs before step 1, replacing the runbook's choice per app (the others keep theirs). It is lifted out before the input contract sees the payload, so a contract cannot declare a field named `apps`.
+When the runbook names [Apps](/runbooks/overview#apps), the body may carry ONE reserved top-level key, `"apps"` — the builds this fire installs before step 1, replacing the runbook's choice per app (the others keep theirs). It is lifted out before the input contract sees the payload, so a contract cannot declare a field named `apps`.
 
 ```bash
 curl -sS -X POST "$QUASH_FIRE_URL" \

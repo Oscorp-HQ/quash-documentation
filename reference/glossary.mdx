@@ -1,213 +1,156 @@
 ---
 title: "Glossary"
-description: "An AI-powered automation module that performs a specific role in the testing workflow. Quash has one agent, Mahoraga, which generates tests, runs them and reports the results."
+description: "The agents, testing definitions, execution records and context used across Quash."
 ---
 
 ## Agent
 
-An AI-powered automation module that performs a specific role in the testing workflow. Quash has one agent, Mahoraga, which generates tests, runs them and reports the results.
+An AI component with a role in the testing workflow. Mahoraga coordinates work across Quash; Megumi handles test generation. See [Mahoraga and test generation](/getting-started/core-concepts/mahoraga).
 
-[Mahoraga](/getting-started/core-concepts/mahoraga)
+## API testing
+
+Testing REST APIs directly from a spec or supported request collection, with human-approved drafts and an API runner for routine execution. Available through the web interface and MCP. See [API testing](/api-testing/overview).
 
 ## APK
 
-The Android application package file format. In Quash, you upload an APK to the Builds tab of your App to define which version of your application Mahoraga runs tests against.
+An Android app package. Upload the build you want to test and select it for the run. See [Builds](/apps/apps-manager/builds).
 
-[→ Builds](/apps/apps-manager/builds)
+## Apps Manager
 
-## **Apps Manager**&#x20;
-
-The dashboard in Quash that displays all registered apps as cards. Used to switch between apps and access each app's Overview, Builds, and Knowledge configuration.\
-[Apps Manager](/apps/apps-manager)
+The place to find registered apps and configure identity, builds and app knowledge. See [Apps Manager](/apps/apps-manager).
 
 ## Backend Validation
 
-A configured API call that runs during a test to verify that backend state matches what you expect — not just what is visible on screen. Defined once in the Validations section, then referenced in task prompts using `@slug` syntax. Can be set to run before execution, after execution, or both.
-
-[ Backend Validation](/running-tests/backend-validations)
+An API request and assertions used inside a mobile or web journey to check backend state. A validation can run before or after execution, or at a point named by `@slug`. This differs from a standalone API suite. See [Backend Validations](/running-tests/backend-validations).
 
 ## Builds
 
-The tab inside an App where you upload APK versions of your application. Only one build is active at a time — the active build is what Mahoraga installs and tests against. Every uploaded build is stored in the history so you can switch between versions or compare test results across releases.
+Uploaded APK or IPA versions available for device installation. Runbooks and plans can select a specific build, a label or the latest build. Availability follows [build retention](/enterprise/data-and-privacy#retention).
 
-[→ Builds](/apps/apps-manager/builds)
+## Bundle ID
 
-## **Bundle ID**&#x20;
+The identifier for an iOS app, such as `com.example.app`.
 
-The equivalent unique identifier for an iOS application, in the same reverse domain format as a package name.
+## Environment tag
 
-## **Environment tag**&#x20;
-
-A label applied to an uploaded build in the Builds tab to indicate its testing context. Options are dev, stage, prod, or custom. Used to identify what environment a test report was generated against.
+A build label such as dev, stage or prod. It records context; labelling a build does not change the build's behavior.
 
 ## Execution
 
-An AI-driven test run on a device, also called a run. A run is usually one test case, and a Runbook can consume several runs. AI-driven device executions count even when they fail or are cancelled. How usage is counted for your team is set out in your agreement.
-
-[→ How Quash Pricing Works](/administration/how-quash-pricing-works)
+For app-test usage, a test case executed by AI on a device. Started executions count even when they fail or are cancelled. A Runbook can contain several executions; its workflow record is not a single billing unit. See [Pricing](/administration/how-quash-pricing-works#what-counts-as-an-app-test-run).
 
 ## Guidance
 
-The knowledge the Recipe agent builds for itself through repeated testing. Not configured by you — accumulated automatically as Mahoraga runs tests on your app. Starts empty. Grows with every session. Stores screen maps, learned flows, UI patterns, permanent vs temporary states, and edge cases encountered in previous runs. Editable from **Apps → Knowledge tab**.
+Knowledge Quash builds from testing an app, including observed screens, flows and interruptions. Review outdated assumptions and proposed corrections as the app changes. See [Guidance](/getting-started/core-concepts/guidance).
 
-[→ Guidance](/getting-started/core-concepts/guidance)
+## Knowledge
 
-## Knowledge Tab
-
-The tab inside an App that houses two things: the connected GitHub repository and the Guidance profile. Together these give Recipe the deepest possible understanding of how the app actually works — the codebase from GitHub, and the observed behaviour from Guidance.
-
-[→ Knowledge](/apps/apps-manager/knowledge)
+App context such as repository information and saved app guidance that helps Quash understand the product under test. See [Knowledge](/apps/apps-manager/knowledge).
 
 ## Mahoraga
 
-The execution agent. Runs tests on your device (an Android device or emulator, an iPhone or iOS simulator, or a Quash cloud device), interacts with the UI, executes test case instructions, captures screenshots, records the session, and reports results back to Quash. On Android, it installs automatically on connected devices and uses Android's accessibility APIs to detect and interact with UI elements. Decides each run's Pass or Fail verdict. Mahoraga can also draft Runbooks from a process you describe.
+The agent you work with in the central chat. It orchestrates testing work, runs tests, organizes Runbooks, investigates results and prepares exports. See [Mahoraga and test generation](/getting-started/core-concepts/mahoraga).
 
-[Mahoraga](/getting-started/core-concepts/mahoraga)
+## Megumi
+
+The test-generation agent, using app context and requirements to draft cases for your team to review. See [Generating tests](/test-studio/overview).
 
 ## Memory
 
-The system that manages context across all Quash sessions. Operates in three layers: Apps context (configured by you, workspace-wide), Recipe Memory (per-session conversation history), and Guidance (agent-built knowledge, per app). None of the three layers ever resets — they are cumulative.
-
-[→ Memory](/getting-started/core-concepts/memory)
+App context, conversation context and learned guidance that help testing build on earlier work. Active model context differs from stored records, and continuity does not promise indefinite retention. See [Memory](/getting-started/core-concepts/memory).
 
 ## Recipe
 
-A test generation session inside Test Studio. Each Recipe is a named, persistent workspace where you prompt Mahoraga to generate test cases. Recipes retain their full conversation history and generated tests indefinitely — reopening a Recipe picks up exactly where you left off. → Test Studio
-
-[→ Mahoraga](/getting-started/core-concepts/mahoraga)
+A test-generation conversation about a feature or flow in the central chat. See [Test-generation conversations](/test-studio/recipe).
 
 ## Recipe Memory
 
-The second layer of Memory. Everything discussed and generated inside a specific Recipe session — prompts, responses, generated tests, and refinements. Persists indefinitely. Loads automatically when you reopen a recipe. Scoped to its own recipe — does not carry over to other sessions.
+Context from a test-generation conversation: scope, decisions, drafts and refinements. Reference saved work when continuing a check, and follow the workspace's retention rules. See [Memory](/getting-started/core-concepts/memory).
 
-[→ Memory](/getting-started/core-concepts/memory)
+## Rerun
 
-## **Rerun**&#x20;
-
-A subsequent execution of a task that has already completed successfully at least once. On a rerun, Mahoraga follows the stored path from the previous successful run instead of reasoning through the flow from scratch, resulting in significantly faster execution.
-
-[→ Rerun](/running-tests/task-overview/rerun)
+Another execution of a check on the selected build and device. Quash can reuse learned context, but the new result still needs evidence and can fail or hit an execution Error. See [Rerun](/running-tests/task-overview/rerun).
 
 ## Runbook
 
-A reusable workflow that can contain several test cases, including flows that span multiple apps or devices. Mahoraga can draft a Runbook from a process you describe. A Runbook reuses your app context and can consume several runs.
+A saved workflow that runs ordered steps on demand, on a schedule or after an event, with devices, branches and follow-up actions. Mahoraga can draft it, and you review and enable it. See [Runbooks](/runbooks/overview).
 
-[→ How Quash Pricing Works](/administration/how-quash-pricing-works)
+## Plan
+
+Several Runbooks executed in order, with device lanes and a combined verdict. See [Plans](/runbooks/plans).
 
 ## Slug
 
-A short reference identifier used to call a Dataset or Backend Validation inside a task prompt. Dataset slugs start with `/` (e.g., `/login-credentials`). Validation slugs start with `@` (e.g., `@get_products`). Typing `/` or `@` in a prompt input opens a dropdown of available items.
-
-→ [Test Data](/test-management/test-data-overview) · [Backend Validations](/running-tests/backend-validations)
+A named reference in a prompt. `/slug` identifies test data; `@slug` identifies a backend validation.
 
 ## Suite
 
-Suites are now [Runbooks](/runbooks/overview).
+For recurring mobile and web app checks, use [Runbooks](/runbooks/overview). A standalone API suite is a separate group of approved API tests; see [API testing](/api-testing/overview).
 
-## **Stored path**&#x20;
+## Stored path
 
-A structured record of a completed task run — the screens navigated, decisions made, and actions taken. Mahoraga stores this after the first successful run and uses it to execute reruns faster. It is not a recording of coordinates or selectors; it is a description of the flow's intent and context at each step.
+Information learned from a successful app run that can help execute a later check. Reusing it does not guarantee a faster or successful run. See [Rerun](/running-tests/task-overview/rerun).
 
-## **Self-healing**
+## Self-healing
 
-The ability of Mahoraga to detect a mismatch between the current screen state and the stored path during a rerun, switch back into reasoning mode, and adapt the step while preserving the test's intended objective. Mahoraga then continues the test and updates the stored path with the new information. Healing helps with minor UI changes but is not a guarantee. If a result looks wrong, review the report, refine the test or context, and rerun.
+Adapting testing work as the app changes. Quash fixes small UI-step changes automatically while preserving the intended outcome. Larger changes are flagged for your team to decide what to do; review proposed changes to the saved test before use. See [Rerun](/running-tests/task-overview/rerun).
 
 ## @slug
 
-The syntax for referencing a Backend Validation inside a task or recipe prompt. Typing `@` in the prompt input opens a dropdown of available validations. The validation runs at exactly the point in the prompt sequence where you place it.
-
-[→ Backend Validations](/running-tests/backend-validations)
+A saved backend validation referenced at the point it should execute in an app-test prompt. See [Using Backend Validations in Prompts](/running-tests/backend-validations/using-slug-in-prompts).
 
 ## /slug
 
-The syntax for referencing a Test Data dataset inside a task or recipe prompt. Typing `/` in the prompt input opens a dropdown of available datasets with their slugs and sizes. The agent fetches the dataset and runs the task once per row.
-
-[→ Test Data](/test-management/test-data-overview)
+A saved dataset referenced in a prompt. The app check executes with each input row; multiple datasets can multiply the runs. See [Using Test Data in Prompts](/test-management/test-data-overview/using-slug-in-prompts).
 
 ## Task
 
-A single plain English instruction you give to Mahoraga for ad-hoc execution. The fastest way to test something without setting up a runbook. Run immediately on any connected device. Every task run generates an Execution Report.
-
-[→ Tasks](/running-tests/task-overview)
+An ad-hoc execution toward a described outcome. Its result and evidence are retained separately from reusable case definitions. A task can wait in the queue when capacity is full. See [Tasks](/running-tests/task-overview).
 
 ## Test Case
 
-The fundamental building block of testing in Quash. Defines a single test scenario with three core fields: a **Name** (what it tests), an **Instruction** (what Mahoraga should do), and an **Expected Result** (the pass condition). Stored in the Test Cases library and added to Suites for execution. Can be created manually, generated via Test Studio, or imported.
-
-[→ Test Cases](/test-management/test-case)
+A saved scenario with instructions and an expected result, plus useful context and metadata. Create and manage cases through the central chat. See [Test cases](/test-management/test-case).
 
 ## Test Cases Library
 
-The central repository where all test cases in a workspace are stored. Every test case created manually or saved from Test Studio lives here. Searchable and filterable by source, priority, type, and tag. Test cases in the library can be added to any number of suites and reused across projects and sprints.
-
-[→ About the Library](/test-management/test-case/about-the-test-cases-library)
+Your saved body of reusable testing instructions, managed through the central chat and organized into recurring Runbooks. See [About saved test cases](/test-management/test-case/about-the-test-cases-library).
 
 ## Test Data
 
-A section in Quash (and a tab within each App) where structured datasets are stored and managed. Datasets are tables of input values — credentials, form data, product details — referenced in task prompts via `/slug`. When a task references a dataset with multiple rows, Quash runs the task once per row automatically.
-
-[Test Data Overview](/test-management/test-data-overview)
+Named tables of inputs and expected outcomes referenced with `/slug`. Manage them in the central chat; store login secrets in Credentials. See [Test data](/test-management/test-data-overview).
 
 ## Test Scope
 
-A CONFIG panel setting that determines the type of tests Recipe generates. **Feature** targets one piece of functionality in isolation. **Flow** traces a user through a multi-step journey. **Integration** validates how different parts of the app work together.
-
-[→ Configuration](/test-studio/configuration-in-test-studio)
+The coverage you request: a feature, a multi-screen flow or an integration between components. State it in the chat along with depth, platforms and expected outcomes. See [Generation preferences](/test-studio/configuration-in-test-studio).
 
 ## Test Studio
 
-The AI-powered test generation section in Quash. Where you work with the Recipe agent to generate test cases from plain English, attached documents, Figma designs, GitHub branches, and Jira tickets. Organised into sessions called Recipes. Accessible from the left navigation panel.
-
-[→ What is Test Studio?](/test-studio/overview)
-
-## Runbook
-
-A saved check that fires on a schedule, on an event or on demand. It runs ordered steps on the devices you attach, branches on the result, and reports back with the evidence of every run. Runbooks replace test suites. [→ Runbooks](/runbooks/overview)
-
-## Tests Panel
-
-The right-side panel in Test Studio, opened by clicking **TESTS** on the screen edge. Shows all test cases generated in the current session as cards with priority indicators, names, and descriptions. From here you select tests and either save them to the Test Cases library or add them directly to a Suite.
-
-[→ Recipes](/test-studio/recipe)
+An older name for the test-generation workflow. Test creation and management now happen through the central chat. See [Generating tests](/test-studio/overview).
 
 ## Tokens
 
-The unit of measurement for how much context the Recipe agent is actively processing in a session. Every prompt, response, attached document, and generated test case consumes tokens. Quash retains only what is actively needed. In long sessions, use the `/compact` command to compress conversation history and free up token budget.
-
-[→ Tokens & /compact](/getting-started/core-concepts/tokens-and-compact)
+Units of content processed by a model. Active-context limits depend on the model and workspace configuration. See [Tokens & /compact](/getting-started/core-concepts/tokens-and-compact).
 
 ## Type (Test Case)
 
-A classification field on every Test Case describing what kind of test it is. Options: **Functional** (a specific feature works as intended), **Smoke** (core app is working), **Regression** (nothing previously working has broken), **E2E** (full user journey across multiple screens), **Custom** (anything that doesn't fit the above).
+A way to describe coverage such as Functional, Smoke, Regression or End-to-end. Use names, priorities and tags your team understands when organizing checks.
 
-[→ Test Cases](/test-management/test-case)
+## UDID
 
-## **UDID**
-
-Unique Device Identifier. A 25-character string that uniquely identifies an Apple device. Required when registering an iPhone with an Apple Developer account for testing.
+The identifier used to register an Apple device for local iPhone testing.
 
 ## Validations
 
-In Test Studio: a CONFIG panel setting that adds assertion steps to generated tests — verifying the expected outcome occurred, not just that the steps ran. Three types: Visual (what is on screen), Functional (did the feature behave correctly), Data (are the values correct).
-
-In Backend Validations: a separately configured API call that verifies backend state during a test run.
-
-→ [Configuration](/test-studio/configuration-in-test-studio) · [Backend Validations](/running-tests/backend-validations)
+Assertions check what should be true, including visible, functional and data outcomes. Backend validations are configured API calls inside app journeys. See [Generation preferences](/test-studio/configuration-in-test-studio) and [Backend Validations](/running-tests/backend-validations).
 
 ## Workspace
 
-The top-level organisational unit in Quash, shared by a team. Contains all apps, devices, test cases, runbooks, reports, and settings. Every team member with access to the workspace can see and contribute to shared resources — recipes, test case libraries, credentials, and reports.
+The team's apps, devices, cases, Runbooks, results and settings. Workspace owners manage access and policies; conversation visibility follows the configured policy. See [Team and settings](/platform/team-and-settings).
 
-[→ Platform Overview](/getting-started/platform-overview)
+## WDA (WebDriverAgent)
 
-## **WDA (WebDriverAgent)**&#x20;
-
-A framework used by Quash to communicate with and control a physical iPhone during test execution. Installed automatically on connection. A WDA install error indicates the framework could not be deployed to the device, usually due to a missing iOS component in Xcode or incorrect team access.
+Part of the local iOS testing setup that lets Quash drive iPhones and simulators through a Mac. See [Connect a device](/devices/connect-a-device#ios).
 
 ## /compact
 
-A command typed directly into the Recipe prompt input that compresses the full conversation history into a condensed form. Preserves essential context — what was tested, what tests were generated, what decisions were made — while freeing up significant token budget so a long session can continue without losing context.
-
-[→ Tokens & /compact](/getting-started/core-concepts/tokens-and-compact)
-
-###
+A chat command that summarizes a long conversation into shorter working context. It does not replace saving reviewed tests or arranging retention. See [Tokens & /compact](/getting-started/core-concepts/tokens-and-compact).

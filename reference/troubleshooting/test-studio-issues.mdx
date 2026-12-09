@@ -1,76 +1,40 @@
 ---
-title: "Test Studio Issues"
-description: "Fix generic tests, lost recipe context, panel updates, and duplicate cases in Test Studio."
+title: "Test-generation issues"
+description: "Troubleshoot generic cases, missing context, unclear priorities and duplicate coverage in the central chat."
 ---
 
-## Mahoraga generating generic tests with no app-specific detail
+## Generated tests are too generic
 
-The most common Test Studio complaint. It is always a context problem — Mahoraga generates specific tests when it has specific context, and generic tests when it does not.
+Check that Quash has the correct app or environment, current requirements and relevant designs or branch. State the flow, expected outcomes and requested edge cases explicitly.
 
-**1. Select your app before prompting.** Click the **+** button at the bottom of the prompt area and select your connected app from the dropdown. Without an app selected, Mahoraga has no knowledge of your screen names, navigation structure, or UI element names. This single step has the biggest impact on output specificity.
+```text
+Use the attached login requirements. Cover valid login, an invalid password,
+an empty email and a locked account. Use the specified error messages and
+flag any missing acceptance criteria before saving cases.
+```
 
-**2. Attach context before your first prompt.** Do not prompt first and attach documents after. Mahoraga uses the context available at the time of the prompt. Attach your PRD, Figma file, GitHub branch, or Jira issue before sending anything.
+If repeated assumptions are wrong, review the saved [Guidance](/getting-started/core-concepts/guidance) and request corrections. Missing context is one possible cause; inspect the generated cases rather than assuming it is the only one.
 
-**3. Connect your GitHub repository.** Go to Apps → Knowledge and connect your codebase. With a repository connected, Mahoraga can reference real API endpoints, real field names, and real validation logic — instead of guessing from the UI.
+## Earlier context seems missing
 
-**4. Be explicit in your prompt.** Generic prompts produce generic tests. _"Test login"_ produces a generic login test. _"Test the login flow including valid credentials, invalid password (should show error below the password field), empty email (should show 'Email is required'), and account locked after 5 failed attempts"_ produces something useful. →[ Writing Prompts](/test-studio/prompting-guide-test-generation)
+Confirm you are continuing the intended conversation and reference the saved case or original source. For a long chat, use [/compact](/getting-started/core-concepts/tokens-and-compact), then restate the key objective and unresolved points.
 
-**5. Check Guidance.** If you have run several sessions and the agent still seems unfamiliar with your app, open Apps → Knowledge → Guidance and check what is there. If Guidance is sparse or empty, the agent is starting each session without accumulated knowledge of your app. Run a few exploratory tasks first to let Mahoraga build Guidance before generating tests in Test Studio.
+Compaction preserves a summary, not every prior sentence. Use the source document or saved case when exact wording matters. Also check [retention](/enterprise/data-and-privacy#retention) before assuming old evidence is still available.
 
-## Recipe not remembering previous session context
+## Cases have the wrong priorities or scope
 
-**If you opened a NEW recipe:** This is expected behaviour. Recipe Memory is scoped to its recipe. A new recipe starts fresh — it only has your Apps context and Guidance. It does not remember other recipe sessions.
+State the intended priorities and coverage in a follow-up prompt. Name the affected cases and explain which behavior is release-critical. See [Generation preferences](/test-studio/configuration-in-test-studio).
 
-**If you are in the SAME recipe and context seems lost:**
+## Quash asks a question instead of generating cases
 
-* Check the token indicator. If the session is large, the token budget may be running low and the agent is losing early context. Use `/compact` to compress the conversation and restore context budget.
-* Scroll up in the conversation. Confirm you are in the correct recipe — it is easy to accidentally open a different one with a similar name.
-* Check that Memory is toggled ON (yellow toggle in the top right of the recipe). If it was toggled off, the session was not storing context.
+Answer the missing requirement or clarify the objective. If you need draft cases based on assumptions, ask Quash to flag those assumptions for your review before saving or running the tests.
 
-## /compact not working as expected
+## A linked design or ticket was not used
 
-**The agent seems to have forgotten key context after compacting:** `/compact` preserves the essential context — what feature you are testing, what tests exist, what decisions were made — but it summarises rather than retains verbatim history. If you need specific wording from an earlier exchange, copy it before compacting and paste it back in as a follow-up prompt.
+Confirm that the integration is connected, can access the source and is using the correct version. Point to a relevant frame or ticket, and say explicitly what it should contribute. See [Attaching context](/test-studio/recipe/attaching-context).
 
-**Token indicator still high after compacting:** Large attached documents contribute to the token count even after compacting. If you attached a very large PRD or connected a large repository, those still consume tokens. Try removing and re-attaching only the specific pages or sections you need for the current phase of work.
+## Cases are duplicated
 
-## Generated tests have the wrong priority levels
+Ask Quash to compare the drafts with the saved cases for that feature, identify overlap and propose which cases to keep. Review the result before removing work that is already used in a Runbook.
 
-Recipe defaults to Critical and High. If you are seeing too many High tests and not enough Critical, or the distribution does not match your expectations:
-
-1. Open the **CONFIG panel** (click CONFIG on the right edge of the screen).
-2. Adjust the **Priority Levels** settings — enable or disable tiers as needed.
-3. Re-prompt or ask Mahoraga to adjust: _"Change all the payment-related tests to Critical priority."_
-
-Recipe responds to follow-up priority adjustments without regenerating everything. You can bulk-adjust in a single prompt: _"Change tests 1, 3, and 5 to High. Change tests 2 and 4 to Medium."_
-
-## Tests panel not updating after a prompt
-
-If you send a prompt and the Tests panel does not update with new test cases:
-
-1. Check the conversation area — Recipe may have asked a clarifying question before generating. Answer it and the tests will appear.
-2. Check if Recipe responded with analysis or questions rather than test cases — this happens when the prompt is ambiguous. Be more specific and follow up.
-3. Scroll down in the Tests panel — new tests are added below existing ones, not at the top.
-4. Refresh the page. The session persists server-side — reloading will restore the current state of the recipe.
-
-## Can't find a previously created recipe
-
-1. Open Test Studio. The recipe list shows all recipes in the workspace as a grid of cards.
-2. Check if you are in the correct workspace — recipe lists are workspace-scoped. If you have access to multiple workspaces, confirm you are in the right one.
-3. Use the search bar at the top of the recipe list to search by name.
-4. If a teammate archived the recipe, it will not appear in the default view. Check if there is an **Archived** filter and look there.
-
-## Figma attachment not providing context
-
-If attaching a Figma link does not seem to improve test specificity:
-
-1. Confirm the Figma URL is a specific frame or page, not a root file URL. Recipe reads specific frames better than entire files — link directly to the screen or component you are testing.
-2. Ensure the Figma file has a **Published** or shared link — Recipe needs read access to the file content. Private files that require login will not load.
-3. In your prompt, explicitly tell Recipe to use the designs: _"Read the attached Figma designs carefully and use the component names and interaction states shown when generating test cases."_
-
-## Mahoraga producing duplicate test cases
-
-If Mahoraga generates tests that are very similar to tests already in your session:
-
-1. Tell Recipe explicitly: _"Review the existing tests and do not generate anything that duplicates what is already there."_
-2. Use `/compact` if the session is long — Mahoraga may have lost track of what it already generated.
-3. Check if you have run similar prompts back to back. Each prompt generates new tests without automatically removing duplicates from previous prompts. Use: _"Remove any tests that are duplicates of tests 1 through 8."_
+For execution failures rather than case generation, see [Test execution failures](/reference/troubleshooting/test-execution-failures).

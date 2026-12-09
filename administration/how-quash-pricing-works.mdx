@@ -1,80 +1,59 @@
 ---
 title: "How Quash Pricing Works"
-description: "Quash uses custom monthly or annual agreements. Start with a demo and a free guided trial, then choose a subscription or an optional paid POC."
+description: "One full product, quoted for your team on a monthly or annual plan after a free guided trial."
 ---
 
-Quash uses a custom monthly or annual agreement around your testing workload: runs, apps, people, devices and parallel capacity. There is no self-serve checkout or universal public price. Terms are agreed with your team.
+Quash uses a custom monthly or annual plan sized to your testing workload. There is no base price, public rate card, free plan or self-serve checkout.
 
 ## Start on your own workflow
 
-1. **Book a demo.** Walk the Quash team through your apps and the flows you want to test.
-2. **Free guided trial.** After the demo, Quash configures your workspace, users, agreed devices and initial Runbooks for a free guided trial, typically 3–7 days. Onboarding and hands-on guidance help the team get started.
-3. **Subscription or paid POC.** After the trial, choose a subscription, or discuss an optional paid month-long POC to validate more use cases and expected usage.
+You can [request access or book a demo](/getting-started/access). Get started uses Google sign-in followed by an access-request form; demo booking does not require Quash sign-in.
 
-Dates, scope and commercial terms are agreed for your team.
+1. **Demo.** Show the Quash team your app and the flows you need to test.
+2. **Free guided trial.** Quash sets up your workspace, users, agreed devices and first Runbooks, and guides your team hands-on. The trial usually lasts 3–7 days.
+3. **Plan or paid POC.** Choose a monthly or annual plan, or discuss an optional paid month-long proof of concept after the free trial.
 
-## Understand the quote
+Scope, dates and commercial terms are agreed with your team.
 
-Your proposal sets out:
+## What your plan includes
 
-* Run volume
-* App and user scope
-* Included device allocation
-* Parallel capacity
-* AI usage terms
-* Any additional infrastructure or services
+Every plan is the whole product. Your plan sets how much you test, rather than which standard features you get. AI test generation and execution, reports, real devices, setup and onboarding are included.
 
-A proposal is specific to one agreement. It is not a public rate card, and its allowances and support terms do not carry over to other agreements.
+Your quote is sized on:
 
-## What counts as a run
+- Runs per month.
+- The apps you test.
+- The people using Quash.
+- Devices from the Quash lab included in your plan.
+- How many tests run at once.
 
-* **A run is usually one test case.**
-* **A Runbook can consume several runs.** A Runbook can contain several test cases.
-* **Failed and cancelled runs count.** AI-driven device executions count even when they fail or are cancelled.
-* **The surface does not matter.** Runs started from a compatible MCP client count under the same usage terms as runs started from the web interface.
+The agreed device allocation and parallel limit are explicit in your plan. You can also connect your own devices. A dedicated fleet, private deployment, custom integrations or specific support and contractual requirements are scoped with your team. Existing customers keep their agreed terms unless both sides choose to change them.
 
-For anything else, use the usage terms agreed for your setup.
+## What counts as an app-test run
 
-## Devices and parallel capacity
+A run is counted when the AI executes a test case on a device. A Runbook containing five test cases uses five runs when each case runs once on one device. Executing the cases on additional devices or input rows creates additional executions.
 
-Device allocation and parallel capacity are scoped per subscription, and the Quash device fleet grows with demand. Supported targets include Android physical devices and emulators, physical iPhones and iOS simulators, Quash cloud Android and iOS devices, and browsers.
+- Failed and cancelled executions count once they have started.
+- A task cancelled before execution starts does not count.
+- Runs started through MCP count on the same basis as runs from the web interface.
+- A Runbook invocation or plan lane is a workflow container; it can contain several test-case executions.
 
-See [Devices](/devices/overview) for setup.
+Standalone [API testing](/api-testing/overview) uses a separate runner with no AI in routine execution. Agree its usage scope in your quote; do not infer its accounting from the AI-driven device-run definition.
 
-## AI usage and model keys
+See [Usage and parallel runs](/platform/usage) to monitor your allowance and capacity.
 
-Your quote states the AI usage terms for your agreement. Using your own model provider keys is scoped for larger enterprise arrangements.
+## Larger teams
 
-## Other requirements
-
-If you need a private deployment, specific identity controls, integrations, or support terms, raise them during the demo or trial. Quash assesses and scopes these requirements with your team, and what is included is set out in your agreement.
+Private deployment, higher parallel limits, security paperwork, custom integrations and support terms can be scoped during the demo or trial. Larger enterprise teams can also arrange to use their own AI model provider keys.
 
 ## Common questions
 
-**Is there a free plan?**
+**Is the trial free?** Yes. The guided trial after a demo is free and usually lasts 3–7 days. It is separate from the optional paid month-long POC.
 
-No. Quash does not offer a free plan or self-serve checkout. After a demo, the initial guided trial is free and typically lasts 3–7 days.
+**Are real devices and AI included?** Yes. The agreed allocation of real Android and iOS devices and Quash's AI test writing and runs are part of your plan. Capacity is set in the quote.
 
-**Is the POC free?**
+**Do failed runs count?** Yes. AI-driven device executions count once started, including executions that fail or are cancelled.
 
-No. The optional month-long POC is paid and scoped with your team. It comes after the free trial and is separate from it.
+**Can we use MCP?** Yes. Compatible clients can run mobile, web and API testing through Quash. Available actions depend on the credential's permissions. See [Quash MCP](/quash-mcp/overview).
 
-**Does a failed run count?**
-
-Yes. AI-driven device executions count even when they fail or are cancelled.
-
-**How does a Runbook count?**
-
-A Runbook can contain several test cases, so one Runbook can consume several runs.
-
-**Can I use the Quash MCP server?**
-
-Yes. Compatible MCP clients have the same Quash features and device coverage as the web interface. See [Quash MCP](/quash-mcp/overview).
-
-**Can I bring my own LLM API keys?**
-
-Customer-owned model keys are scoped for larger enterprise arrangements. Raise it during your demo or trial.
-
-## Get started
-
-[Book a demo](https://quashbugs.com/contact-form) or read the [website pricing overview](https://quashbugs.com/pricing).
+For a quote, [get started](https://quashbugs.com/get-started) or use the demo-booking option on the website. See the [website pricing overview](https://quashbugs.com/pricing) for the canonical commercial description.

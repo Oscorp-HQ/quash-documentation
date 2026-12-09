@@ -1,0 +1,50 @@
+---
+title: "Data and privacy"
+description: "Where testing data is processed, how credentials and evidence are handled, and the retention rules that apply."
+---
+
+Use UAT or test environments with dedicated test accounts and suitable test data. Quash processes the context and evidence needed to create and run your tests, including when you connect your own devices.
+
+## Storage and regions
+
+Workspace data, test runs, screenshots, recordings and uploaded builds are stored in AWS Mumbai, India. MongoDB Atlas and Supabase sign-in accounts are also hosted in Mumbai. iOS simulator execution uses a machine in AWS Oregon, USA; its results are stored in Mumbai.
+
+Data is encrypted in transit with TLS 1.2+ and at rest with AES-256. Raise specific residency or private-deployment requirements during your demo or trial so Quash can scope them with your team.
+
+## AI processing
+
+Google Gemini models, reached through OpenRouter, run app tests. The in-app assistant uses Anthropic Claude. Relevant testing data is processed through paid business APIs and is never used to train models. Larger enterprise teams can arrange to use their own model provider keys.
+
+Using a phone on your desk does not keep all testing data on that phone: relevant context and evidence are still processed by Quash and its AI providers.
+
+For the current provider list and contractual details, see the [Security page](https://quashbugs.com/security) and [Data Processing Agreement](https://quashbugs.com/dpa).
+
+## Credentials and captured screens
+
+Saved test credentials are encrypted with AES-256 using a separate key for each login, protected by AWS KMS. After saving, no API returns the credential values. During a run, the AI model sees a placeholder and the system enters the real value. Credential values are removed from shared run links.
+
+**Screenshots and recordings are not masked.** Information visible in the app, such as a username or account details, can appear in that evidence and in exports containing it. Review reports, screenshots and recordings before sharing a public link or downloaded file.
+
+Keep logins in [Credentials](/apps/credentials), rather than putting passwords into prompts, skills or plain-text datasets.
+
+## Retention
+
+| Data | Retention |
+| --- | --- |
+| Testing data | 90 days by default; longer retention can be arranged |
+| Step logs and captured network traffic | Deleted after 30 days |
+| Uploaded app builds | Deleted when you delete them, or automatically once the app has more than 20 newer builds; labelled or pinned builds are kept |
+
+Session continuity and learned context do not promise indefinite storage. Arrange retention requirements with Quash and [export the work you need](/execution-reports/exporting-your-work).
+
+## Device state between runs
+
+Each device is assigned to one workspace. Installed apps and their data remain between sessions until you remove them or install a newer build. Cloud browsers also retain logins between runs.
+
+Set the starting state your test needs explicitly. Do not assume each run begins on a wiped device or a signed-out browser.
+
+## Leaving Quash
+
+You can export test cases, Runbooks, reports, PNG screenshots and Maestro YAML. Ask Mahoraga for the export and format you need. At the end of a contract, data is returned in a commonly used format or deleted as set out in the Data Processing Agreement.
+
+See [Exporting your work](/execution-reports/exporting-your-work) for the available exports and [Help and Support](/reference/help-and-support) for questions about your workspace.

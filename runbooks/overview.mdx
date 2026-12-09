@@ -29,10 +29,10 @@ Pick one of three activations:
 
 Attach one or more devices, then choose the fan-out:
 
-- **Each selected device** — one run per device.
+- **Each selected device** — one Runbook workflow run per device. Each workflow can contain several test-case executions, which count separately toward usage.
 - **First available** — a single run, on the first attached device (in the order you added them) that is online when the runbook fires. If none is online, the fire is refused with that reason — it never waits on, or falls back to, an offline device.
 
-A line under the choice states the arithmetic back to you — *"2 devices → 2 runs"* — so a fan-out is never a surprise. Where device conditions narrow the set, the number becomes a ceiling and says so (*"2 devices → up to 2 runs"*), with a second line naming what decides the rest and a third naming where that was authored.
+The device fan-out describes workflow runs, not the number of billable test cases. See [Usage](/platform/usage). A line under the choice states the arithmetic back to you — *"2 devices → 2 runs"* — so a fan-out is never a surprise. Where device conditions narrow the set, the number becomes a ceiling and says so (*"2 devices → up to 2 runs"*), with a second line naming what decides the rest and a third naming where that was authored.
 
 **This is the one control that sets a runbook's devices.** The runbook's settings dialog *reports* the same fleet under **Run on** and links you back here to change it, and a step's own device control is a different thing again: on a Web agent step it is the **Browser** the step really runs on, and on every other kind it is **Preview on** — a phone to try the step against while you author, badged *Overrides runbook default* when it departs from the runbook's set, with *Use runbook default* beside it.
 
@@ -61,6 +61,16 @@ Two more kinds the engine runs but the picker does not offer yet: a step that dr
 > **Web agent steps need a browser device.** The builder blocks the save and says so, rather than letting the run fail at dispatch.
 
 > **Script steps are checked when you save.** A save never refuses the runbook, but it asks each phone Script step, on each of the runbook's devices, what its run would refuse — and says so: the step is marked on the canvas and named under the header, and its panel says why. If they can't be checked just then, the save says that instead — the runbook is saved, its Script steps unchecked. A **Test run** lists the same steps under *Would fail*. Each step is asked again when it runs, so a device or a script that changes in between is caught then.
+
+## Scripts
+
+A Script step replays the script produced by a task: Maestro for a phone task or Playwright for a browser task. Choose a script for the same target kind as the task that produced it. Script steps run without agent reasoning; app-agent steps use AI to carry out the described goal.
+
+Review the saved script and the builder’s compatibility messages before relying on it. A script can still fail after an app changes. For portable flow exports, see [Exporting your work](/execution-reports/exporting-your-work).
+
+## Capacity and queued runs
+
+New tasks and Runbooks queue when the workspace’s parallel-run limit is reached. They start when capacity is available. A queue wait is different from a refusal to fire because a Runbook is disabled, blocked or has no usable device. See [Usage and parallel runs](/platform/usage).
 
 ## Pointing at evidence
 
@@ -109,7 +119,7 @@ An **Install** step still installs at the point it sits. By default it installs 
 
 ## Firing, and what comes back
 
-- **Run now** in the builder fires it immediately. When the runbook names apps, the dialog lists them as saved (*As saved: Latest labelled rc — on 1.5.0*); **Change…** picks another build for this run only — the runbook keeps its own, and only the apps you changed are sent.
+- **Run now** in the builder submits it for execution; it can queue while parallel capacity is full. When the runbook names apps, the dialog lists them as saved (*As saved: Latest labelled rc — on 1.5.0*); **Change…** picks another build for this run only — the runbook keeps its own, and only the apps you changed are sent.
 - **Test run** does *not* fire it: it is a dry run, and it reports what would fire, on which devices, and what would block it, without touching a device.
 - A **schedule** or **event** trigger fires it unattended.
 - Your CI fires it with [`quash run`](/ci/run-in-ci) or a [Fire URL](/ci/fire-url).

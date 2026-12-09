@@ -1,43 +1,31 @@
 ---
-title: "Organization & Members"
-description: "Control profile, org details, concurrency limits, invites, and roles from Profile."
+title: "Organization and members"
+description: "Manage workspace owners, members, invitations and access from Settings."
 ---
 
-1. Click on your Profile Icon in the top-right corner.
-2. Select Profile.
+Open **Settings** from the menu behind your name at the bottom of the sidebar. **Organization** holds workspace details; **Team** holds the roster and invitations.
 
-Here, you’ll first see your User Information. Below that is the Organization Details section, where you can view:
+## Roles
 
-- Organization Name
-- All Members currently part of your organization
+| Role | Access |
+| --- | --- |
+| Workspace owner | Invite and remove people, approve joins, set roles and workspace policies, and access owner-only administration |
+| Member | Run tests, author Runbooks and use shared workspace resources within the workspace's policies |
 
-Under organization details, you’ll see Organization Settings.
+Workspace owner and Member are the current roles. Owners invite people by email and manage pending invitations and join approvals in **Settings → Team**. Members can read the roster; owners make changes.
 
-- Parallel runs
-- How many runs can go at once is set by your plan. See [Usage](/platform/usage).
-- If the limit is reached, a new run is refused straight away, with the limit in the message.
+Remove access when a teammate leaves and review the workspace's [API keys](/platform/api-keys), which are separate credentials rather than personal accounts.
 
-Quash works best when your whole team is collaborating in one place. To ensure everyone has access to the full testing workflow, you’ll need to invite them to your workspace. Only members invited to a workspace can view or participate in any part of the testing process. Access to tests, context sources, and results is workspace-specific and fully private.
+## Conversation visibility
 
-**Accessing Members & Invites**
+Owners set **Whole org** or **Own only** chat visibility in **Settings → Activity**. Under Own only, members see their own conversations and owners retain organization-wide visibility. Shared workspace membership does not override that policy.
 
-1. Click on your Profile Icon in the top-right corner.
-2. Navigate to Profile Settings.
-3. Go to the Organization Members section.
+See [Team and settings](/platform/team-and-settings) for activity controls, connected applications and signed-in devices.
 
-**Viewing Members**
+## Parallel capacity
 
-In this section, you can see all members of your organization, including the Owner.
+Your plan sets the maximum executions running at once. New tasks and Runbooks queue when capacity is full. See [Usage and parallel runs](/platform/usage).
 
-**Inviting Members**
+## Destructive actions
 
-1. Under Members & Invites, type the email address of the person you want to invite.
-2. From the dropdown beside the email field, select the role:
-3. Member
-4. Viewer
-5. Admin
-6. The invited member will be added to the workspace automatically.
-
-All your sent invites will appear in the list below the invite section, allowing you to track pending invitations.
-
-<mark style="color:$warning;">At the bottom of the page, you’ll find the Danger Zone.</mark><mark style="color:$warning;">**This action will:**</mark><mark style="color:$warning;">Warning: This action cannot be undone.</mark>
+The owner-only **Danger zone** in Settings explains the data an action deletes and asks you to confirm. Review that scope before proceeding; workspace-data deletion cannot be undone. See [Team and settings](/platform/team-and-settings#the-rest-of-settings) for the full description, and [export your work](/execution-reports/exporting-your-work) first if needed.

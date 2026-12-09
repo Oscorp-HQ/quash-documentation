@@ -6,7 +6,7 @@ description: "Insert slugs in task and recipe prompts so each dataset row drives
 
 ## How to insert a slug
 
-Type `/` in any task prompt or recipe prompt input. A dropdown appears listing all available datasets with their slugs and dimensions — e.g., `/login-credentials (3×4)`. Select the one you want. The slug is inserted at the cursor position.
+Reference a saved dataset by its `/slug` in the central chat or task prompt. Ask Quash to show the dataset and verify its columns and rows before executing the check.
 
 You can also type the slug directly if you know it — `/login-credentials` — without using the dropdown.
 
@@ -68,7 +68,7 @@ Use this sparingly. Two datasets with 5 rows each produce 25 runs. Three dataset
 
 ## Referencing dataset columns explicitly
 
-When your prompt needs to refer to a specific column value, you can name the column directly. Recipe understands column names and maps them to the right values.
+When your prompt needs to refer to a specific column value, you can name the column directly. Quash understands column names and maps them to the right values.
 
 ```
 Navigate to the search bar and enter the search_term from /search-queries.
@@ -77,12 +77,12 @@ Verify that the results page shows at least one result matching expected_categor
 
 Here, `search_term` and `expected_category` are column names in the `/search-queries` dataset. Mahoraga reads the column names and uses the correct value from each row.
 
-## Slugs in Test Studio recipes
+## Slugs during test generation
 
-Slugs work the same way in [Test Studio](/test-studio/overview) recipes. Type `/` in the recipe prompt area — the same dropdown appears. Recipe uses the dataset as context when generating test cases, and Mahoraga uses it during execution.
+Use the dataset as context when [generating tests](/test-studio/overview) in the central chat. Quash can consider the row types and expected outcomes when drafting cases, then use the data during execution.
 
-Using a dataset in a recipe is particularly powerful for data-driven test generation — Recipe can see the full table and generate test cases that cover the different scenarios implied by each row type (valid inputs, invalid inputs, edge cases) rather than treating all inputs as equivalent.
+Using a dataset in a recipe is particularly powerful for data-driven test generation — Quash can see the full table and generate test cases that cover the different scenarios implied by each row type (valid inputs, invalid inputs, edge cases) rather than treating all inputs as equivalent.
 
 ## Checking which tasks use a dataset
 
-Open the dataset in Test Data. The detail view shows a **Used in** section listing every task and recipe that references this slug. Check this before editing column names or deleting a dataset — any task referencing the old slug will fail on next run.
+Ask Quash which checks reference the dataset before editing column names or removing it. Update affected references before running those checks again.

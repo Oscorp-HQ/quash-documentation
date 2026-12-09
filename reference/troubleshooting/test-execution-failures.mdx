@@ -45,21 +45,21 @@ _Fix:_ Open the Device View recording and find exactly where navigation diverged
 
 This is almost always a configuration or environment issue, not a test issue.
 
-**1. Check that the correct device is selected in CI.** Confirm `--device cloud` or the specific device name is correctly specified in your CI configuration. A mismatch between the device name in your config and what Quash recognises will cause the run to fail before it starts.
+**1. Check the Runbook and its devices.** The device-run CLI fires the saved Runbook on its attached devices. Open the Runbook, check the selected devices and fan-out, and confirm the devices are online. See [Runbooks](/runbooks/overview).
 
 **2. Verify environment variables are set.** Confirm `QUASH_API_KEY` is set in your CI secrets and being passed correctly. Check that any other environment-specific variables (base URLs, credentials) are set for the CI environment.
 
 **3. Check network access.** CI runners may be behind a firewall that blocks Quash's IP range. Check if your CI provider needs to whitelist Quash's outbound connections. Contact your infrastructure team if you are unsure about network access from the CI environment.
 
-**4. Enable verbose logging.** Add `QB_LOG_LEVEL=debug` before the Quash CLI command to get detailed output. The verbose log will show exactly where the run is failing and why.
+**4. Enable verbose logging.** For a CLI internal error, set `QUASH_DEBUG=1` to get a traceback. For a failed test, inspect the run evidence and the [exit code](/ci/exit-codes).
 
-**5. Check the active build.** Confirm the build version set as active in Apps → Builds matches what is deployed in the environment you are testing against. Running tests against an old build when a new version is deployed is a common cause of unexpected failures.
+**5. Check the active build.** Confirm the build selected in the Runbook or its parent plan matches the build your pipeline should test. Running tests against an old build when a new version is deployed is a common cause of unexpected failures.
 
 ## Flaky tests — inconsistent pass/fail results
 
 A test that passes sometimes and fails other times without any code changes is a flaky test. Flakiness is usually caused by timing issues, animation interference, or unstable test environment state.
 
-**1. Disable animations on the test device.** Go to Developer Options on the device and set Window Animation Scale, Transition Animation Scale, and Animator Duration Scale all to **Off**. Animations are a major source of timing-related flakiness — disabling them makes test execution 20–30% faster and significantly more reliable.
+**1. Disable animations on the test device.** Go to Developer Options on the device and set Window Animation Scale, Transition Animation Scale, and Animator Duration Scale all to **Off**. Disabling animations can reduce timing interference. Leave them enabled when the animation or real user experience is part of the test.
 
 **2. Add explicit waits for slow elements.** If a specific step is flaky, the element being interacted with is probably not ready when Mahoraga tries to tap it. Add a wait instruction: _"Wait for the \[element] to be visible before tapping."_
 
@@ -101,8 +101,8 @@ _Fix:_ Run the task from scratch once. Mahoraga will reason through the updated 
 
 ## Run completes but report is empty or missing
 
-If a run finishes but no report appears in Reports:
+If a run finishes but its evidence is missing from Results:
 
-1. Wait 30 seconds and refresh — report generation has a brief processing delay
+1. Open the run in [Results](/runbooks/results) and refresh to check whether its evidence has finished loading
 2. Check that the run actually completed — look for it in the active runs list
 3. If the run shows as completed but no report exists, contact support with the run ID

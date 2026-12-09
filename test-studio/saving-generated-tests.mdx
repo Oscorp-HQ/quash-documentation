@@ -1,78 +1,44 @@
 ---
-title: "Saving Generated Tests"
-description: "Decide whether generated tests land in the central library or go straight into a suite, and when each path is the right call."
+title: "Saving generated tests"
+description: "Review generated cases, save the useful checks and organize repeat testing into Runbooks through the central chat."
 ---
 
-## The two options
+Generated cases are drafts for your team to review. Check names, instructions, expected results, priority and target platform before saving them.
 
-![](/images/image-4.png)
+## Review the cases
 
-## Save to Test Cases (recommended)
+- Does each case reflect the current app and requirements?
+- Are its actions and expected outcome clear?
+- Are important negative and boundary cases represented?
+- Does it need a test account, dataset or backend validation?
+- Does it duplicate a case your team already keeps?
 
-Saving to the Test Cases library adds your generated tests to a central repository at the workspace level. From there, they can be added to any number of suites, searched and filtered, edited, and reused across different projects and sprints.
+Ask for corrections in the same conversation before saving.
 
-**Use this when:**
+## Save selected cases
 
-* You are building a test library over time
-* The tests might be used in more than one suite
-* You want to organise, tag, and maintain tests centrally
-* You are working on a feature that will have ongoing test coverage
+Tell Quash which cases to keep. Use names so the selection is unambiguous.
 
-**How:**
+```text
+Save “Checkout with a valid card” and “Declined payment keeps the cart”.
+Keep the exploratory cases out of our recurring regression checks for now.
+```
 
-1. In the Tests panel, select the tests you want — individually or using **Select all**
-2. Click **Save to Test Cases**
-3. Tests appear in the Test Cases library immediately
+Saved cases are reusable testing instructions. Their run history is separate from the case definition.
 
-## Add to Suite (faster)
+## Organize recurring work
 
-Adding directly to a suite skips the library and places the tests straight into a specific suite, ready to run.
+Ask Mahoraga to draft a Runbook using the reviewed checks. Review its steps, devices, inputs and trigger before enabling it. A draft does not begin running on a schedule merely because the agent created it.
 
-**Use this when:**
+```text
+Draft a checkout Runbook from those saved cases for our staging build.
+Use the agreed Android device and run it on demand first.
+```
 
-* You know exactly which suite these tests belong to
-* The tests are for immediate, one-off execution
-* Speed matters more than long-term organisation
+Use [Plans](/runbooks/plans) when several Runbooks need to run in order. Use a [Task](/running-tests/task-overview) for a one-off check.
 
-**How:**
+## Later changes and exports
 
-1. In the Tests panel, select the tests you want
-2. Click **+ Add to Suite**
-3. Choose an existing suite or create a new one
-4. Tests are immediately added and ready to run
+Review proposed fixes before they change your saved testing work. If a change alters the expected outcome, check it against the product requirements and the other Runbooks using that case.
 
-## Which to choose
-
-If you are unsure, save to Test Cases. You can always add library tests to a suite later — it takes seconds. The reverse is harder: tests added directly to a suite without going through the library are harder to find, reuse, and maintain.
-
-| Situation                                  | Recommended        |
-| ------------------------------------------ | ------------------ |
-| Building comprehensive coverage over time  | Save to Test Cases |
-| Tests will be used in multiple suites      | Save to Test Cases |
-| Working on a long-running feature          | Save to Test Cases |
-| Running a quick one-off test immediately   | Add to Suite       |
-| Specific suite needs these tests right now | Add to Suite       |
-| Prototyping or exploring coverage          | Add to Suite       |
-
-## Selecting tests before saving
-
-You do not have to save everything Mahoraga generates. Review the Tests panel before saving.
-
-* Click the **checkbox** on individual cards to select specific tests
-* Click **Select all** at the top to grab everything
-* The selected count appears at the bottom — e.g., "3 selected"
-* Click **Clear** to deselect without saving
-
-Review names, priorities, and descriptions before saving. If something needs adjustment, use a follow-up prompt to fix it in the session first, then save.
-
-## After saving
-
-Once tests are in the library, you can:
-
-* Add them to any suite from the Test Cases list
-* Edit instructions, expected results, priority, or type
-* Tag them for filtering and organisation
-* View which suites currently include them before making changes
-* Export them for use in other tools
-
-Tests saved from a recipe carry the name, priority, and description assigned during generation. You can edit any of these fields directly in the Test Cases library.
+See [Managing test cases](/test-management/test-case/managing-test-cases) and [Exporting your work](/execution-reports/exporting-your-work).

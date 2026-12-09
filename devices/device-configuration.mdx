@@ -1,108 +1,40 @@
 ---
-title: "Device Configuration"
-description: "Mahoraga is the execution agent that runs on your Android device or emulator. It detects UI elements, executes test actions, captures screenshots, and reports results back to Quash. This page cover..."
+title: "Device configuration"
+description: "Prepare local Android phones, emulators and iOS targets for reliable testing."
 ---
 
-## Mahoraga setup & calibration
+Complete [Connect a device](/devices/connect-a-device) first. Android supports Quash Link with browser sign-in and USB from a Windows or Mac computer. Local iOS uses a Mac bridge; cloud targets are provisioned by Quash.
 
-Mahoraga is the execution agent that runs on your Android device or emulator. It detects UI elements, executes test actions, captures screenshots, and reports results back to Quash. This page covers how to set it up and calibrate it for accurate test execution.
+## Android permissions
 
-### Installation
+Follow the permission prompts for your selected connection path and installed Android client. Where accessibility is requested, enable the client's service in Android Settings so it can read and interact with the app.
 
-Mahoraga installs automatically when you connect a device to Quash:
+If a permission does not remain enabled, restart the phone, check manufacturer-specific restrictions and disable battery optimization for the installed client. Keep the device online and confirm the target is live in Quash before starting a run.
 
-* **Physical devices** — installed on first connection. You will be prompted to allow the installation on your phone.
-* **Emulators** — pre-installed with permissions granted. No setup needed.
-* **Cloud devices** — pre-configured. No setup needed.
+## USB and developer settings
 
-If Mahoraga does not appear after connecting, disconnect and reconnect the device. Quash will attempt installation again.
+For USB-connected Android phones, enable USB debugging and accept the computer's authorization prompt. Use **Stay Awake** during long sessions and keep the phone powered.
 
-### Accessibility setup (physical devices only)
+You can reduce animation scales for regression checks if animation is not part of the requirement. For UX or animation validation, keep the behavior representative of real users. Measure performance on your own journeys rather than assuming a fixed speed improvement.
 
-Emulators and cloud devices come pre-configured — skip this section if you are not using a physical device.
+## Incorrect tap positions
 
-Mahoraga needs Android's accessibility APIs to read UI elements, detect interactive components, perform actions, and capture screen hierarchy. Without accessibility enabled, Quash cannot identify where to tap or read text from the screen.
+If taps consistently land above or beside the intended element, inspect the live device and client configuration. If the installed Android client offers overlay calibration, compare its bounding boxes with the controls and adjust the offsets in small increments. Re-check after an OS update.
 
-**To enable:**
+If calibration controls are unavailable or the problem continues, contact Quash support with the device and affected run rather than changing the test's expected outcome to fit the incorrect tap.
 
-1. Open the Mahoraga app on your device.
-2. Tap **Accessibility Service**.
-3. You will be redirected to Settings → Accessibility.
-4. Find **Mahoraga** in the services list and toggle it **ON**.
-5. Read the permission warning and tap **Allow**.
+## Emulators
 
-**Verify it worked:** a green checkmark appears next to Accessibility Service in the Mahoraga app.
+Allocate enough RAM and CPU for each Android emulator, and avoid running more targets than the host can support. A slow host can cause timing failures that are unrelated to the app's correctness.
 
-**If the toggle will not stay on:**
+## Local iOS
 
-* Restart the device and try again.
-* Go to Settings → Apps → Mahoraga → Storage → Clear Cache, then retry.
-* Disconnect the device from Quash and reconnect — Quash reinstalls Mahoraga automatically. Redo the accessibility setup.
-* Some manufacturer launchers (particularly MIUI on Xiaomi) block accessibility services. Temporarily switch to the default Android launcher and retry.
+Physical iPhones and simulators connect through a Mac with the iOS bridge and full Xcode setup. Physical iPhone testing also requires the appropriate Apple Developer Program registration. Android accessibility and overlay instructions do not apply to iOS.
 
-### Bounding box calibration (physical devices only)
+Cloud iOS devices can be used from any computer through the web interface. See [Connect a device](/devices/connect-a-device#ios).
 
-Bounding boxes are yellow outlines that show where Mahoraga detects UI elements. On physical devices, screen density differences can cause these to be offset — meaning Mahoraga taps in the wrong location.
+## Starting state
 
-Emulators and cloud devices rarely need calibration.
+Use dedicated test accounts, resolve expected permission prompts and avoid unexpected app or OS updates during a run. Apps, their data and browser logins can persist between sessions, so establish the state your check requires explicitly.
 
-**When to calibrate:**
-
-* First time connecting a physical device
-* After a device software update
-* If tests are tapping wrong locations
-
-**How to calibrate:**
-
-1. Open the Mahoraga app on your device.
-2. Toggle **Overlay** to ON. Yellow bounding boxes appear around UI elements.
-3. Check whether the boxes align with the actual buttons, fields, and text on screen.
-4. If misaligned, use the **X/Y offset sliders** to adjust:
-   * X offset moves boxes left or right.
-   * Y offset moves boxes up or down.
-   * Start with small adjustments (±5 pixels).
-5. Test by running a simple task with a tap on a known button. If the tap lands correctly, calibration is done.
-6. Toggle **Overlay** to OFF.
-
-After a device software update, always re-check alignment. OS updates frequently shift the coordinate system, especially on devices with display notches or navigation bar changes.
-
-### Recommended device settings
-
-These settings improve test reliability and reduce flakiness. All are in Settings → Developer Options on your Android device.
-
-| Setting                    | Value       | Why                                                 |
-| -------------------------- | ----------- | --------------------------------------------------- |
-| USB Debugging              | ON          | Required for device connection                      |
-| Stay Awake                 | ON          | Prevents screen timeout during tests                |
-| Animator Duration Scale    | OFF or 0.5x | Faster test execution, less waiting for transitions |
-| Transition Animation Scale | OFF or 0.5x | Same as above                                       |
-| Window Animation Scale     | OFF or 0.5x | Same as above                                       |
-
-Disabling animations makes tests run 20–30% faster but means tests will not match real user experience. Use this for regression testing. For UX validation, leave animations on.
-
-**Battery:** disable battery optimisation for Mahoraga (Settings → Apps → Mahoraga → Battery → Don't optimise). This prevents Android from killing Mahoraga during long test runs. Keep physical devices plugged in during testing.
-
-### Emulator performance
-
-If your emulator is slow, check your AVD settings in Android Studio:
-
-* **RAM:** 4GB recommended (minimum 2GB). Do not exceed half your computer's total RAM.
-* **CPU Cores:** 4 recommended (minimum 2).
-* **Graphics:** Hardware (automatic).
-* **Boot:** Quick Boot saves 30–60 seconds per startup.
-
-For parallel emulators, allocate RAM proportionally: 2 emulators need roughly 8GB available, 4 emulators need 16GB.
-
-### iOS simulator notes
-
-iOS simulators require minimal configuration. Enable **Hardware → Keyboard → Connect Hardware Keyboard** for direct typing from your Mac. No accessibility setup, developer options, or calibration is needed.
-
-### Tips for reliable testing
-
-**Pre-grant app permissions.** Open your app manually before running tests and grant camera, location, and any other permissions it requests. This prevents permission dialogs from blocking Mahoraga during execution.
-
-**Disable notifications on the test device.** Popup notifications can cover UI elements and cause test failures. Use Do Not Disturb mode during test runs.
-
-**Disable auto-updates.** Unexpected app or OS updates mid-test can change behaviour or interrupt execution. Turn off auto-update in Play Store settings.
-
-**Label devices clearly in Quash.** When running parallel tests across multiple devices, rename them for easy identification — e.g., "Galaxy S21 - Android 13" or "Pixel 5 Emulator - API 33". This makes device selection and report reading much easier.
+See [Data and privacy](/enterprise/data-and-privacy#device-state-between-runs) and [Test execution failures](/reference/troubleshooting/test-execution-failures).

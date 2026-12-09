@@ -1,134 +1,53 @@
 ---
-title: "Creating and Running a Task"
-description: "Ship ad-hoc UI checks fast: plain-English prompt, model and device pick, execution report—no runbook or library setup."
+title: "Creating and running a task"
+description: "Run an ad-hoc check, inspect the steps and verdict, and save useful work for repeat testing."
 ---
 
-Tasks are best for ad-hoc testing — a quick sanity check before a release, a one-off exploration of a new flow, or verifying a specific bug fix. For repeatable, organised test coverage, use [Runbooks](/runbooks/overview).
+A task is useful for a quick check, one-off exploration or reproducing a bug. Describe the goal in the central chat and identify the app or URL, build, target and expected outcome.
 
-**To access Tasks:** Click **Tasks** in the left navigation panel.
-
-## Writing a task prompt
-
-A task prompt is a plain English description of what Mahoraga should do. It is not a test script — you do not define selectors, write assertions in code, or specify element IDs. You describe the interaction the way you would describe it to a person.
-
-**The structure that works:**
-
-```
-Open the app, navigate to [screen], do [action],
-and verify [expected outcome].
+```text
+On the latest staging Android build, open the profile screen, change the
+display name to “Test User” and verify the saved name appears after reopening
+the profile. Use our Standard User test credentials.
 ```
 
-**Examples:**
+## Prepare the check
 
-```
-Open the app, go to the login screen, enter a valid email and password,
-tap Sign In, and verify the home dashboard loads.
-```
+- **Context:** the app or web URL, build or environment and relevant requirements.
+- **Account and data:** saved Credentials and any `/dataset` references.
+- **Target:** the connected phone, emulator, simulator or provisioned cloud target.
+- **Expected result:** what must be true when the check finishes, including backend assertions where needed.
 
-```
-Navigate to the profile screen, tap Edit, change the display name to
-"Test User", tap Save, and verify the new name appears on the profile page.
-```
+For local device setup, see [Connect a device](/devices/connect-a-device). Cloud iOS targets are available from any computer; a Mac is required for locally attached iPhones and simulators.
 
-```
-Add three items to the cart, apply the promo code SAVE20, proceed to
-checkout, and verify the discount is reflected in the order summary.
-```
+## Model and limits
 
-## What makes a good prompt
+Use the defaults configured for your workspace. Available model choices and whether you can change them are controlled in [Team and settings](/platform/team-and-settings#models). The assistant and task model settings are separate.
 
-**Be specific about UI elements.** Name buttons, fields, and screens as they appear in the app. "Tap the Sign In button" is better than "tap the button." If credentials are configured in [Apps → Credentials,](/apps/credentials) you can reference them directly: _"Log in using the Standard User credentials."_
+Set an appropriate step limit or timeout for the journey where those controls are available. Describe how to handle relevant interruptions, such as permission prompts, in the test instruction.
 
-**Include the expected outcome.** Without a verification step, Mahoraga executes the actions but cannot determine if they succeeded. Always end with what should be true at the end of a successful run.
+## Execute and watch
 
-**Handle interruptions explicitly.** If your app shows permission dialogs, onboarding tooltips, or cookie banners, instruct Mahoraga to handle them: _"If a notification permission dialog appears, tap Allow."_
+Ask Quash to run the check. If parallel capacity is full, the task queues until a slot is available. Follow its status in [Results](/runbooks/results), then open the live task to watch execution and inspect the steps. You can stop a run if it should not continue.
 
-**Reference test data with `/slug`.** If your task requires multiple input combinations, attach a [Test Data ](/test-management/test-data-overview)dataset using `/slug` syntax. Mahoraga runs the full task once per row.
+A task runs on the platform. Closing the browser does not itself cancel it; return to the run to check its state.
 
-## Running a task
+## Read the outcome
 
-1. Click **+ New Task** in the Tasks section.
-2. Type your prompt in the task input field. The placeholder reads _"Describe what you'd like to automate on your device..."_
-3.  **Select a model.** Click the model dropdown in the bottom left of the prompt area — it defaults to **Claude Sonnet 4.5**. Choose from:
+| Outcome | Meaning |
+| --- | --- |
+| Pass | The expected outcome was met |
+| Fail | The expected outcome was not met: investigate the product finding |
+| Error | An execution problem prevented the check from completing |
 
-    * Claude Sonnet 4.5 _(default — best for most tasks)_
-    * Claude Haiku 4.5 _(faster, lighter)_
-    * Claude 3.5 Sonnet
-    * Gemini 2.5 Pro
-    * GPT 5.2
+The evidence includes the steps, screenshots, reasoning, summary and recording. Inspect what actually happened before deciding whether the issue is the app, the test or the environment.
 
-    For the majority of tasks, leave this on Claude Sonnet 4.5. Switch to a different model only if you have a specific reason to — for example, testing how your app behaves with a different AI agent, or running a quick lightweight check with Haiku.
-4. **Thinking Mode**: Click the brain like icon to enable thinking mode which will dive deep into the task and then generate results. You can toggle it on/off depending on your task.&#x20;
-5. **Adjust task settings (optional).** Click the **gear icon** to the right of the model dropdown. A popup appears with two settings:
-   * **Maximum steps** — the maximum number of actions Mahoraga will take before stopping. Default is 50. Increase for long flows with many steps; decrease for quick sanity checks.
-   * **Timeout (minutes)** — how long the task can run before timing out. Default is 20 minutes.
-6.  **Upload your app or select an existing one.** Click the **upload icon** to open the Upload App modal. Choose:
+Your team retains the release decision. If a flow needs a fix, review the proposed change before use and rerun the check against its intended outcome.
 
-    * **Android APK** — click to upload your `.apk` file
-    * **iOS IPA** — upload your `.ipa` or `.zip` file (Mac only)
+## Reuse the work
 
-    If you have already uploaded a build in [Apps → Builds](/apps/apps-manager/builds), select it from the app picker instead of uploading again.
-7. **Select a device.** Click the **Devices** picker and choose the device to run on. If no devices are listed, connect one first — see [Devices](/devices/overview).
-8. Click **Run**.
+The task's result is retained in run history, subject to the workspace's retention rules. To preserve a reusable definition, ask Quash to save the case. For recurring regression, organize the checks into a [Runbook](/runbooks/overview).
 
-Mahoraga launches immediately. The device view panel on the right streams the run in real time — you can watch every action as it happens.
+Use [Test Data](/test-management/test-data-overview) to repeat a check with several input rows and [Backend Validations](/running-tests/backend-validations) for API checks inside the journey.
 
-\
-💡 **First run or rerun?** The first time you run a task, Mahoraga reasons through the entire flow. From the second run onwards, it uses a stored path and executes significantly faster. See[ **Rerun** ](/running-tests/task-overview/rerun)for how this works.
-
-## During a run
-
-While a task is running you can:
-
-* **Watch the live device view** — the screen recording streams in real time
-* **See the step log** — each action Mahoraga takes appears as it happens
-* **Stop the run** — click **Stop** to terminate early if something has clearly gone wrong
-
-Do not close the browser tab while a run is in progress. The run itself continues server-side, but you will lose the live stream and need to find the report in Reports afterwards.
-
-## After a run
-
-Every completed task generates an [Execution Report ](/execution-reports/report-dashboard)automatically. The report is available immediately in the **Reports** section.
-
-The report includes:
-
-* **Executive Summary** — what the agent did and where it stopped, in plain English
-* **Observations** — specific findings, unexpected behaviours, and recommendations
-* **Step-by-step breakdown** — every action with screenshots
-* **Device recording** — full video replay of the run
-
-## Understanding the outcome
-
-The agent decides the verdict by checking the run against the expected outcome in your instruction.
-
-| Outcome   | Meaning                                                                                                                                                        |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Pass**  | The agent determined that the expected outcome was met                                                                                                         |
-| **Fail**  | The agent determined that the expected outcome was not met — a failed product check. Check Observations and the step where it failed                           |
-| **Error** | The run hit an execution problem — for example, a CAPTCHA, an unexpected dialog, or a timeout — rather than a failed product check. Check Observations first |
-
-Some older reports show **Partial Success**, a legacy label. For any result that looks wrong, review the steps, screenshots and reasoning in the report, refine the instruction or context, and rerun.
-
-## Using test data in tasks
-
-If the same task needs to run with different inputs — different users, different products, different search terms — use [Test Data ](/test-management/test-data-overview)instead of writing separate tasks.
-
-Type `/` in the task prompt to open a dropdown of available datasets. Select one and the slug is inserted at the cursor. When the task runs, Mahoraga executes it once per row in the dataset automatically.
-
-```
-Open the app and log in using /login-credentials.
-Navigate to the checkout flow and complete a purchase.
-Verify the confirmation screen shows the correct order details.
-```
-
-## Tasks vs. Runbooks
-
-|                      | Task                    | Runbook                                          |
-| -------------------- | ----------------------- | ------------------------------------------------ |
-| **Best for**         | Ad-hoc, one-off testing | Checks you repeat every release                  |
-| **Starts**           | When you run it         | On a schedule, on an event, or on demand         |
-| **Saved**            | No                      | Yes                                              |
-| **Runs in CI/CD**    | No                      | Yes                                              |
-| **Report generated** | Yes                     | Yes                                              |
-
-Use tasks for quick checks. Use runbooks for anything you plan to run more than once.
+For terminal or headless work, see [Chat with Mahoraga from the CLI](/cli/chat-with-mahoraga). For recurring CI checks, see [Run in CI](/ci/run-in-ci).

@@ -1,24 +1,26 @@
 ---
 title: "Rerun"
-description: "After a successful first run, Mahoraga replays a stored path for speed—unless the UI drifts; then it reasons again and updates what it learned."
+description: "Repeat a check, inspect its evidence and review proposed fixes when an app flow changes."
 tag: "NEW"
 ---
 
-From the second run onwards, Mahoraga follows that stored path directly. For each step, it checks the current screen against what it expects. If the screen matches, it executes immediately — no inference, no reasoning pause. A test that took around 5 minutes on the first run typically completes in around 1 minute on reruns.
+Rerunning a task repeats the check against the selected build and device. Quash can reuse what it learned from a successful execution to avoid working out every action from scratch. The time saved depends on the flow and what has changed.
 
-**No configuration is needed.** If you have already run a task successfully, the next run will automatically use the stored path.
+## When the app changes
 
-## **How Mahoraga handles UI changes**
+Tests describe what a user is trying to do. For a small UI change, such as a moved button, Quash fixes the step itself while preserving the expected outcome. For a larger flow change, Quash flags it and your team decides what to do. Review any proposed change to the saved test before using it.
 
-When Mahoraga encounters something unexpected during a rerun, it switches back into reasoning mode for that specific step. It adapts the step while preserving the test's intended objective:
+Review the proposed steps against the original intent. A faster path is useful only if it still proves the same result. Keep pass/fail criteria explicit and include backend validation where the screen alone is insufficient.
 
-* A button has been renamed — Mahoraga identifies it by role and context, not just its label.
-* A permission dialog appears mid-flow — Mahoraga handles it and returns to the main flow.
-* A promotional modal blocks the screen — Mahoraga dismisses it and continues.
-* The layout has shifted on a different device — Mahoraga finds the correct element and continues.
+## Inspect a rerun
 
-Once it resolves the change, Mahoraga updates the stored path. The next rerun already knows what to expect.
+Open the run evidence to review:
 
-Adapting a step is not a guarantee. A rerun can still fail or end in Error, especially after a larger change to the app. If a result looks wrong, review the steps, screenshots and reasoning in the report, refine the context, criteria or test, and rerun.
+- The build, device and inputs used.
+- What the agent did at each step.
+- Screenshots, reasoning and the final verdict.
+- Any proposed change that needs review.
 
-> ⚠️ **Note:** Rerun speed gains apply after the first _successful_ run. If the first run did not complete, no path is stored and the next run starts fresh.
+A rerun can still fail or hit an execution Error. If the result looks wrong, investigate the evidence, refine the context or criteria, review any fix and run the check again.
+
+For checks you repeat every release, use a [Runbook](/runbooks/overview). Your team retains the decision on whether the release is ready to ship.

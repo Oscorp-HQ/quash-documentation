@@ -3,7 +3,7 @@ title: "Quash MCP"
 description: "Drive your device fleet from Claude Code, Claude Desktop, Cursor, VS Code Copilot or any MCP client."
 ---
 
-Quash ships an **MCP server**, so an AI coding agent — Claude Code, Claude Desktop, Cursor, VS Code Copilot, or anything else that speaks the Model Context Protocol — can drive your fleet directly. Your agent launches runs, reads verdicts, and fires runbooks without leaving the editor.
+Quash ships an **MCP server**, so an AI coding agent — Claude Code, Claude Desktop, Cursor, VS Code Copilot, or anything else that speaks the Model Context Protocol — can drive your fleet directly. Your agent launches app-test runs, reads verdicts and fires Runbooks without leaving the editor. Standalone API testing also supports MCP: connect with OAuth to generate and run API tests, subject to the permissions granted.
 
 The **MCP** page in the console is the whole setup surface. Your server URL sits at the top of it, with a status band, whichever view you are in; under that are four tabs — **Overview**, **Activity**, **Tools** and **Access**.
 
@@ -58,7 +58,13 @@ Two auth modes:
 
 The Overview tab gives you the exact config for each client, because **the key names differ between them** and getting one wrong produces a config that looks correct and silently never connects. Copy the snippet for your client rather than adapting someone else's.
 
-Scope the credential to what the agent actually needs. The **observe + operate** pair — what the **CI key** preset mints — lets an agent run and read tests without letting it author or delete anything, and it is the right default for a coding assistant.
+Scope the credential to what the agent actually needs. The **observe + operate** pair — what the **CI key** preset mints — lets an agent run and read tests without letting it author or delete anything, when the coding assistant only needs to run and read existing app tests. Authoring needs additional permissions.
+
+## API testing permissions
+
+API testing over OAuth starts with read-only access. Generating tests or proposing fixes requires a higher permission level. Review the tools and granted access in your workspace; connection alone does not grant authoring. Generated API tests remain drafts until a person approves them, and proposed fixes take effect only after acceptance.
+
+See [API testing](/api-testing/overview) for the spec-to-suite workflow and CI execution.
 
 ## Where to next
 

@@ -13,7 +13,7 @@ A finished run is read as one of three things.
 - **Failed.** The app did not do what was asked. This is a finding about the app.
 - **Could not run.** Something other than the app stopped it: the device, the setup, a limit, a service or Quash. It says nothing about the app.
 
-The **pass rate** is passed runs out of the runs that tested the app (passed and failed). A run that could not run is in neither number; it has a figure of its own. A cancelled run is not counted at all.
+The **pass rate** is passed runs out of the runs that tested the app (passed and failed). A run that could not run is in neither number; it has a figure of its own. A cancelled run is excluded from this reliability rate. This is separate from [usage accounting](/platform/usage): an app-test execution cancelled after it starts still counts toward usage.
 
 ## The landing
 
@@ -52,7 +52,7 @@ A step that passed opens as fully as one that failed.
 - **PDF** — the report as it reads now, with the summary on the first page and the detail after it. It says which days it read, when it was made and by whom.
 - **CSV** — on a report across runs: the runs behind it, one row a run.
 
-A file holds only what the page shows you. Secret inputs and credentials are never in a report, on screen or in a file.
+A file contains the evidence shown in the report. Credential values are removed from shared run links, but screenshots and recordings are not masked. Review screen-visible information before sharing a report or export. See [Data and privacy](/enterprise/data-and-privacy).
 
 ## Where to next
 

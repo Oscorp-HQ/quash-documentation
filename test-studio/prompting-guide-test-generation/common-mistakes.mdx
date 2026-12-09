@@ -12,7 +12,7 @@ description: "Avoid the usual prompt pitfalls that yield shallow or unexecutable
 Test login
 ```
 
-**The problem:** Mahoraga generates a single generic happy-path test — open the app, enter email and password, tap login, verify success. No edge cases, no error scenarios, no specific UI elements named.
+**The problem:** Quash generates a single generic happy-path test — open the app, enter email and password, tap login, verify success. No edge cases, no error scenarios, no specific UI elements named.
 
 **The fix:** describe the scenarios, the expected outcomes, and the edge cases.
 
@@ -37,21 +37,21 @@ button label "Sign In".
 Test the entire app
 ```
 
-**The problem:** Mahoraga tries to cover everything and produces shallow, generic tests that skim the surface of every feature without covering any of them thoroughly.
+**The problem:** Quash tries to cover everything and produces shallow, generic tests that skim the surface of every feature without covering any of them thoroughly.
 
-**The fix:** break it into focused prompts per feature or flow. One recipe per feature area is the right default.
+**The fix:** break it into focused prompts per feature or flow. One conversation per feature area is the right default.
 
 ```
 Generate tests for the checkout flow from cart to order confirmation.
 ```
 
-Then in a follow-up or new recipe:
+Then in a follow-up or new conversation:
 
 ```
 Generate tests for the user profile and settings screens.
 ```
 
-Mahoraga produces better output when the scope is clear. If you need full app coverage, create separate recipes for each major feature and run them independently.
+Quash produces better output when the scope is clear. If you need full app coverage, create separate conversations for each major feature and run them independently.
 
 ## No expected outcomes
 
@@ -61,7 +61,7 @@ Mahoraga produces better output when the scope is clear. If you need full app co
 Test the payment flow
 ```
 
-**The problem:** Mahoraga generates steps that navigate through the payment flow but does not include assertions about what should happen. The test confirms that steps ran — not that payment actually worked.
+**The problem:** Quash generates steps that navigate through the payment flow but does not include assertions about what should happen. The test confirms that steps ran — not that payment actually worked.
 
 **The fix:** always say what should be true at the end.
 
@@ -90,7 +90,7 @@ Test the payment flow with an expired credit card and verify:
 Test the usual checkout
 ```
 
-**The problem:** Mahoraga does not know what "usual" means for your app. It does not know whether your checkout has a guest option, how many steps it involves, or which payment methods are supported — even if you have context attached.
+**The problem:** Quash does not know what "usual" means for your app. It does not know whether your checkout has a guest option, how many steps it involves, or which payment methods are supported — even if you have context attached.
 
 **The fix:** be explicit about the flow. Attached documents provide background knowledge, but your prompt should still describe the key scenarios.
 
@@ -104,7 +104,7 @@ Test the standard checkout flow for a logged-in user with items in cart:
 6. Verify order confirmation screen with correct total after discount
 ```
 
-Do not assume the PRD or Figma file is self-explanatory. Mahoraga reads them, but your prompt directs how it uses that information.
+Do not assume the PRD or Figma file is self-explanatory. Quash reads them, but your prompt directs how it uses that information.
 
 ## Not specifying error messages
 
@@ -114,7 +114,7 @@ Do not assume the PRD or Figma file is self-explanatory. Mahoraga reads them, bu
 Test validation on the signup form
 ```
 
-**The problem:** Mahoraga generates tests that check for "an error message" without specifying which one. During execution, Mahoraga cannot verify a vague assertion — it does not know what text to look for.
+**The problem:** Quash generates tests that check for "an error message" without specifying which one. During execution, Quash cannot verify a vague assertion — it does not know what text to look for.
 
 **The fix:** include the exact error message text when you know it.
 
@@ -125,7 +125,7 @@ Test validation on the signup form:
 - Short password → verify "Password must be at least 8 characters" appears
 ```
 
-If you do not know the exact messages, say so and ask Mahoraga to infer from context:
+If you do not know the exact messages, say so and ask Quash to infer from context:
 
 ```
 Test validation on the signup form. Use the error messages shown in the
@@ -141,9 +141,9 @@ use a reasonable placeholder and flag it for review.
 Generate tests for checkout and run them on my Pixel 6
 ```
 
-**The problem:** Generating tests and running them are two different requests. Mixing both in one prompt confuses the intent.
+**The problem:** Running newly generated cases before reviewing them can execute checks with incorrect assumptions or missing expected outcomes.
 
-**The fix:** generate first, then save and run separately.
+**The fix:** ask Quash to draft the cases for review before execution. A single request can describe the whole workflow while making that review point explicit.
 
 ```
 Generate comprehensive tests for the checkout flow including happy path,
@@ -154,9 +154,9 @@ After generation, save the tests, turn them into a runbook, and run it on your P
 
 ## Not using follow-up prompts
 
-**The problem:** a user generates tests, finds them too generic, discards everything, and starts a new recipe with a more detailed prompt.
+**The problem:** a user generates tests, finds them too generic, discards everything, and starts a new conversation with a more detailed prompt.
 
-**The fix:** stay in the session and refine. Mahoraga remembers the full conversation — you do not need to start over.
+**The fix:** stay in the session and refine. Quash remembers the full conversation — you do not need to start over.
 
 ```
 Make test 3 more specific — name the UI elements and include the exact
@@ -172,14 +172,14 @@ Change all tests to Critical priority and add setup steps that assume
 the user is already logged in.
 ```
 
-Iterating in the same session is faster and produces better results than starting over, because Mahoraga has the full conversation context to build on.
+Iterating in the same session is faster and produces better results than starting over, because Quash can build on the relevant conversation context.
 
 ## Checklist before prompting
 
-Before sending your first prompt in a recipe, verify:
+Before sending your first prompt in a conversation, verify:
 
 * \[ ] Context sources are attached (app, GitHub branch, Figma, Jira, PRD)
-* \[ ] CONFIG is set (coverage depth, scope, platform, priority levels)
+* \[ ] Generation preferences are stated (coverage depth, scope, platform, priority levels)
 * \[ ] Your prompt names the specific feature or flow
 * \[ ] Your prompt lists the key scenarios to cover
 * \[ ] Your prompt includes expected outcomes for success and failure states

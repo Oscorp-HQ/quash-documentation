@@ -3,11 +3,11 @@ title: "Slack"
 description: "Once connected, the Quash bot posts a welcome message in the selected channel confirming the integration is live."
 ---
 
-<mark style="background-color:orange;">Connecting Slack sends Quash notifications directly to your team's channels — test failures, runbook completions, device status changes — without anyone having to check the Quash dashboard manually. (Coming Soon)</mark>
+Connect Slack to send testing notifications to your team’s channels. Configure which Runbook results and events should notify the channel; connecting Slack does not enable every notification automatically.
 
 ## Connecting Slack
 
-1. Go to your profile → **Integrations**.
+1. Open **Integrations** in your workspace.
 2. Click **Connect** next to Slack.
 3. Log in to your Slack account if prompted.
 4. Authorise the Quash bot to access your workspace and click **Allow**.
@@ -16,9 +16,9 @@ description: "Once connected, the Quash bot posts a welcome message in the selec
 
 Once connected, the Quash bot posts a welcome message in the selected channel confirming the integration is live.
 
-## What the Quash bot sends
+## Notification content
 
-| Event                     | What gets posted                                |
+| Configured event          | Useful notification content                                |
 | ------------------------- | ----------------------------------------------- |
 | Runbook run completes      | Pass rate, number of failures, link to report   |
 | Runbook run fails         | Which tests failed, device used, link to report |

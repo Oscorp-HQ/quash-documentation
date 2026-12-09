@@ -11,13 +11,17 @@ Quash is an AI-powered testing platform for mobile and web. Describe what you wa
 
 #### **How do I get access to Quash?**
 
-Access starts with a demo. After the demo, Quash sets up your workspace, users, agreed devices and initial Runbooks for a free guided trial, typically 3–7 days. After the trial, your team can subscribe or discuss an optional paid month-long POC.
+Use [Get started](https://quashbugs.com/get-started) to sign in with Google and request access, or book a demo without signing in to Quash. After a demo, Quash sets up your workspace, users, agreed devices and initial Runbooks for a free guided trial, typically 3–7 days. Your team can then subscribe or discuss an optional paid month-long POC. See [Get access to Quash](/getting-started/access).
 
 [→ How Quash Pricing Works](/administration/how-quash-pricing-works)
 
 #### **Do I need coding skills to use Quash?**
 
 Not at all. Quash is built to be no-code and beginner-friendly. You can create, edit, and run tests using a simple UI with no programming knowledge required.
+
+#### **Do prompts have to be in English?**
+
+No. Describe the flow and expected outcome in the language you work in, including Hindi. Clear product context and expected results matter more than polished English. Review the generated cases before saving them.
 
 #### **Does Quash support testing apps written in any programming language?**
 
@@ -35,13 +39,13 @@ Yes. Quash is designed to be lightweight, fast to set up, and accessible without
 
 #### **What is Mahoraga?**
 
-Mahoraga is Quash's QA agent, and the only one you work with. You describe what you want tested in plain language in the central chat. Mahoraga reads your prompts, PRDs, Figma designs and GitHub branches, writes the tests, runs them on your device or in a browser, and reports back with the evidence.
+Mahoraga is the Quash agent you work with in the central chat. It orchestrates work across the platform, runs tests on devices and browsers, organizes Runbooks and exports results. Megumi handles test generation from your requirements and app context. Your team reviews the cases and approves proposed fixes.
 
 → [Mahoraga](/getting-started/core-concepts/mahoraga)
 
 #### **How does Quash know about my app?**
 
-Quash builds understanding of your app from several sources: your app listing (pulled from the store), your GitHub repository (API contracts and business logic), Figma designs (screen layouts and interaction states), PRDs and documents you attach in recipes, and Guidance — the knowledge the Recipe agent accumulates automatically through repeated testing. App context is reused across your test cases, Runbooks and skills.
+Quash builds understanding of your app from several sources: your app listing (pulled from the store), your GitHub repository (API contracts and business logic), Figma designs (screen layouts and interaction states), PRDs and documents you attach in conversations, and Guidance — knowledge Quash builds from repeated testing. App context is reused across your test cases, Runbooks and skills.
 
 The more context you provide, the more specific the generated tests.
 
@@ -49,7 +53,7 @@ The more context you provide, the more specific the generated tests.
 
 #### **What kind of reports does Quash provide?**
 
-Every test run generates an Execution Report with an AI-written Executive Summary, an Observations section with specific findings and recommendations, a step-by-step breakdown with screenshots and the agent's reasoning for every action, and a full Device View screen recording you can replay. Reports can be shared via a public link or exported as a PDF.
+For mobile and web app tests, the run evidence includes an AI-written Executive Summary, an Observations section with specific findings and recommendations, a step-by-step breakdown with screenshots and the agent's reasoning for every action, and a full Device View screen recording you can replay. Reports can be shared via a public link or exported as a PDF.
 
 [→ Execution Reports](/execution-reports/report-dashboard)
 
@@ -63,11 +67,11 @@ If a result looks wrong, review the steps, screenshots and reasoning in the repo
 
 #### **How accurate are the generated test cases?**
 
-Quash does not publish an accuracy measurement. The quality of generated tests depends on the context you provide. Attaching a PRD, a Figma design, and a connected GitHub branch before prompting gives Recipe much more to work from. Review and refine generated tests before saving them.
+Quash does not publish an accuracy measurement. The quality of generated tests depends on the context you provide. Attaching a PRD, a Figma design, and a connected GitHub branch before prompting gives Quash more relevant context. Review and refine generated tests before saving them.
 
 #### **What is the difference between a Task and a Runbook?**
 
-A **Task** is a single ad-hoc instruction you run immediately — no library, no setup. A **Runbook** is a saved check that fires on a schedule, on an event or on demand, runs ordered steps on the devices you attach, and reports back with evidence. Generating, running and managing tests all happen in the central chat with Mahoraga.
+A **Task** is an ad-hoc check with its own execution history and evidence. It can queue when parallel capacity is full. A **Runbook** is a saved check that fires on a schedule, on an event or on demand, runs ordered steps on the devices you attach, and reports back with evidence. Generating, running and managing tests all happen in the central chat with Mahoraga.
 
 → [Tasks](/running-tests/task-overview) · [Runbooks](/runbooks/overview)
 
@@ -77,7 +81,7 @@ No. Direct Maestro and Appium import is not supported. After an agentic Quash ru
 
 #### **Can Quash test APIs without an app?**
 
-Not yet. [Backend Validations](/running-tests/backend-validations) are available today and run API checks alongside your app journeys. Standalone API-only testing, without an app or UAT environment, is upcoming.
+Yes. [API testing](/api-testing/overview) generates tests from an OpenAPI specification or supported request collection. Your team approves the drafts, then runs the suites against an API environment or in CI. API testing is also available through MCP. [Backend Validations](/running-tests/backend-validations) are the separate option for API checks inside mobile or web journeys.
 
 #### **What data does Quash use and how is it handled?**
 
@@ -85,13 +89,13 @@ Quash uses the product data you provide — Figma files, PRDs, app builds, and G
 
 * **Use test environments.** Run Quash against UAT or test builds, with test accounts and suitable test data.
 * **AI processing.** Relevant data is sent to AI models to execute your tests. It is not used for training. This also applies when you test on your own local devices.
-* **Retention.** Quash retains data for 90 days by default. Longer retention is available by arrangement.
+* **Retention.** Testing data is retained for 90 days by default, with longer retention by arrangement. Step logs and captured network traffic are deleted after 30 days. See [Data and privacy](/enterprise/data-and-privacy) for build retention and credential handling.
 
 [→ Help and Support](/reference/help-and-support)
 
 #### **Can multiple team members use the same workspace?**
 
-Yes. Quash workspaces are shared. All team members with appropriate access can see and contribute to the same test cases, runbooks, recipes, reports, and apps. Teams can collaborate on test generation across roles — PM, designer, developer, and QA all working in the same recipe.
+Yes. Quash workspaces are shared. People with appropriate access can use shared test cases, Runbooks, reports and app context. Conversation visibility follows the workspace policy: members may see the whole organization’s chats or only their own. Product, design, development and QA can all contribute context and review testing work.
 
 [→ Collaborating as a team](/test-studio/collaboration-as-a-team)
 

@@ -63,7 +63,7 @@ The rail at the top of the page shows your device allowance: **Devices used**, a
 
 A live device cannot be retired: disconnect it first. Nor can one that is running something.
 
-Do retire dead devices rather than leaving them attached. A runbook cannot be **saved** against a retired device at all, and an existing runbook that still points at one fails its runs and reads **Failing** in the list until you attach a current device.
+Retire dead devices rather than leaving them attached. Retirement removes the device from the Runbooks that use it. Check their remaining devices and attach replacements where needed. A legacy reference to a retired or missing device is shown with a warning; remove it and select a current device before relying on that Runbook.
 
 ## Where to next
 
