@@ -1,70 +1,30 @@
 ---
-title: "Integrations"
-description: "Connect Jira, Linear, Sentry, Notion, Slack, Microsoft Teams, Gmail, Outlook, Figma and PostHog so runbooks can read and act on them."
+title: "Overview"
+description: "Integrations connect Quash to the tools your team already works in. Once set up, Quash can notify your Slack channels when tests fail, automatically create Jira issues from failures, sync with Noti..."
 ---
 
-**Integrations** connects third-party apps so Mahoraga and your runbooks can read from them and act on them — file the bug, read the ticket, post the summary, without you moving the information by hand.
+## Integrations
 
-## Connecting
+Integrations connect Quash to the tools your team already works in. Once set up, Quash can notify your Slack channels when tests fail, automatically create Jira issues from failures, sync with Notion, and read your Figma designs directly during test generation.
 
-**Integrations** lists what your instance offers, each card showing whether it is connected. Connect one and you are taken to that app's own connection page, where you approve the connection: most apps ask you to sign in there, and some ask for a key instead. Either way you enter it on the app's page, never in Quash. The card polls and flips to connected when it completes.
+**To access Integrations:** Click the profile icon in the top right → select **Integrations** from the left panel.
 
-Where an app can be connected in more than one way, Connect first asks which, showing what to prepare and whose name the app will show on what Quash does. Once connected, the card says which account the connection acts as when the app reports it.
+### Available integrations
 
-Filter with **All** / **Connected** / **Disconnected**, or search by name.
+![](/images/image-24.png)
 
-Ten apps are offered today:
+| Integration | What it does                                                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| **Slack**   | Real-time notifications about test failures, suite completions, and device status in your Slack channels |
+| **Jira**    | Automatically create issues for test failures and attach Jira tickets as context in Test Studio recipes  |
+| **Notion**  | Connect your Notion workspace for documentation and reporting workflows                                  |
 
-| | |
-| --- | --- |
-| **Jira**, **Linear** | Create, search, update, assign, comment on and transition issues. |
-| **Sentry** | List and inspect issues and events, and update an issue's status. |
-| **Notion** | Create and update pages, search, and query databases. |
-| **Slack**, **Microsoft Teams** | Post into channels and chats, and list what is there. |
-| **Gmail**, **Outlook** | Read and send mail. |
-| **Figma** | Read designs, frames and images. |
-| **PostHog** | Read session recordings, error tracking issues, feature flags, insights and events; turn a named feature flag on or off; add an annotation. |
+### How connecting works
 
-What each connection can do is a fixed, reviewed list of actions per app — not "everything your account can do". Anything outside that list is unreachable even if the provider offers it, and the list deliberately excludes the destructive and the open-ended: nothing that deletes, archives or purges, and no raw query escape hatch.
+Each integration on the Integrations page has a **Connect** button. Clicking it starts the connection flow for that tool — usually an OAuth redirect or a URL-based setup. Once connected, the button changes to **Settings**, and a green checkmark appears next to the integration name along with the connected account.
 
-Exactly which apps a given instance offers can differ; the page is the answer for your workspace.
+To disconnect any integration, click **Settings** and then the **✕** button.
 
-## Which name appears on Jira issues
-
-Jira shows the account that created an issue or comment, so how you connect decides whose name your team sees:
-
-- **A dedicated account.** Create a Jira account for Quash, give it access to the projects it should work in, and create an API token for it. Enter the token on the connection page. Issues and comments show that account's name, and keep working when people join or leave.
-- **Your own sign-in.** Sign in with your own account on the connection page. Everything Quash creates shows your name as creator and reporter, and stops working if your account loses access.
-
-To switch, disconnect and connect again the other way.
-
-## Using an integration
-
-**In a runbook** — as an integration step. The builder's *Add a step* picker does not offer one yet, so ask Mahoraga to add it or add it through the API; it then reads as a plain **Step** in the builder and runs like any other. You write the request in plain English and drop in references to values earlier steps found — the device the run used, a step's output, the screenshot at the point of failure. A reference is inserted from the picker and reads as a labelled chip in the sentence, not as syntax you have to get right:
-
-> File a bug in the mobile project titled "Checkout fails on *device*", with the failure summary and the screenshot from the checkout step.
-
-The step's answer is available to later steps like any other output, so you can branch on whether the ticket was created. See [Runbooks](/runbooks/overview).
-
-**In chat** — ask directly. *"Is there an open ticket about the OTP timeout?"* Mahoraga reads through the connected integration and answers.
-
-**In a notification** — a [Notify](/runbooks/overview) step posts the verdict with its evidence into a connected channel.
-
-## The pattern worth adopting
-
-The value is not "Quash can post to Slack". It is closing the loop without a human in the middle:
-
-> A nightly runbook fires, checkout fails on iOS, the failure is classified as a real finding rather than an infrastructure blip, and an Integration step files a ticket with the trajectory, the screenshot at the point of failure, and the network evidence already attached.
-
-Nobody triages a red build at 9am to discover it was a flake.
-
-Branch on the failure category first so you only file tickets for findings that implicate your app — an entitlement stop or an automation defect should not become a bug in your backlog.
-
-## Access
-
-An integration acts with the access you gave it on the app's page: the sign-in you approved, or the key you entered there. Quash does not store that key. Grant the narrowest access that does the job, and disconnect it here when it is no longer needed — that removes the connection from Quash at once and asks the provider to drop its side too. If the provider does not answer, our side is gone either way; revoke the authorization in that app's own settings when you need certainty rather than best effort. What Quash may *do* with an access it holds is capped by the per-app action list above, which no prompt can widen.
-
-## Where to next
-
-- [Runbooks](/runbooks/overview) — Integration and Notify steps.
-- [Webhooks](/platform/webhooks) — for pushing verdicts to your own endpoint instead.
+* [Slack](/integrations/slack)
+* [Jira](/integrations/jira)
+* [Notion](/integrations/notion)

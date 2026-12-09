@@ -18,27 +18,19 @@
             "icon": "rocket",
             "pages": [
               "index",
-              "getting-started/install",
               "getting-started/quickstart-guide",
-              "getting-started/the-console",
+              "getting-started/platform-overview",
+              {
+                "group": "Core concepts",
+                "root": "getting-started/core-concepts/index",
+                "pages": [
+                  "getting-started/core-concepts/memory",
+                  "getting-started/core-concepts/guidance",
+                  "getting-started/core-concepts/megumi-and-mahoraga",
+                  "getting-started/core-concepts/tokens-and-compact"
+                ]
+              },
               "getting-started/faqs"
-            ]
-          },
-          {
-            "group": "Runbooks",
-            "icon": "clipboard-check",
-            "pages": [
-              "runbooks/overview",
-              "runbooks/plans",
-              "runbooks/results",
-              "runbooks/reliability"
-            ]
-          },
-          {
-            "group": "Tasks",
-            "icon": "circle-play",
-            "pages": [
-              "tasks/overview"
             ]
           },
           {
@@ -46,32 +38,34 @@
             "icon": "smartphone",
             "pages": [
               "devices/overview",
-              "devices/connect-a-device"
+              "devices/physical-android-devices",
+              "devices/physical-ios-devices",
+              "devices/local-emulators",
+              "devices/ios-simulators-mac-only",
+              "devices/cloud-device",
+              "devices/device-configuration"
             ]
           },
           {
-            "group": "Apps and context",
+            "group": "Apps",
             "icon": "app-window",
             "pages": [
-              "apps/overview",
-              "configuration/skills",
-              "configuration/checklists",
-              "configuration/files",
-              "configuration/credentials"
+              "apps/adding-an-app",
+              {
+                "group": "Apps manager",
+                "root": "apps/apps-manager/index",
+                "pages": [
+                  "apps/apps-manager/overview",
+                  "apps/apps-manager/builds",
+                  "apps/apps-manager/knowledge"
+                ]
+              },
+              "apps/credentials",
+              "apps/test-data-in-app"
             ]
           },
           {
-            "group": "Backend validation",
-            "icon": "server",
-            "pages": [
-              "running-tests/backend-validations/index",
-              "running-tests/backend-validations/connections",
-              "running-tests/backend-validations/creating-a-validation",
-              "running-tests/backend-validations/using-slug-in-prompts"
-            ]
-          },
-          {
-            "group": "Test generation",
+            "group": "Test Studio",
             "icon": "flask-conical",
             "pages": [
               "test-studio/overview",
@@ -89,7 +83,7 @@
             ]
           },
           {
-            "group": "Test management",
+            "group": "Test Management",
             "icon": "clipboard-list",
             "pages": [
               {
@@ -113,7 +107,7 @@
             ]
           },
           {
-            "group": "Prompting",
+            "group": "Prompting Fundamentals",
             "icon": "message-square-text",
             "pages": [
               "prompting/index",
@@ -127,54 +121,82 @@
             ]
           },
           {
+            "group": "Running Tests",
+            "icon": "circle-play",
+            "pages": [
+              {
+                "group": "Tasks",
+                "root": "running-tests/task-overview/index",
+                "pages": [
+                  "running-tests/task-overview/creating-and-running-a-task",
+                  "running-tests/task-overview/rerun"
+                ]
+              },
+              {
+                "group": "Suites",
+                "root": "running-tests/suites-overview/index",
+                "pages": [
+                  "running-tests/suites-overview/creating-a-suite",
+                  "running-tests/suites-overview/sequential-vs.-isolated"
+                ]
+              },
+              {
+                "group": "Backend Validations",
+                "root": "running-tests/backend-validations/index",
+                "pages": [
+                  "running-tests/backend-validations/connections",
+                  "running-tests/backend-validations/creating-a-validation"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Execution Reports",
+            "icon": "chart-bar",
+            "pages": [
+              "execution-reports/report-dashboard",
+              "execution-reports/reading-an-execution-report",
+              "execution-reports/sharing-and-downloading-reports"
+            ]
+          },
+          {
             "group": "Integrations",
             "icon": "plug",
             "pages": [
-              "integrations/overview"
+              "integrations/overview",
+              "integrations/slack",
+              "integrations/jira",
+              "integrations/notion"
             ]
           },
           {
-            "group": "CLI",
-            "icon": "square-terminal",
+            "group": "Quash MCP",
+            "icon": "terminal",
             "pages": [
-              "cli/chat-with-mahoraga",
-              "cli/command-reference",
-              "cli/authentication"
+              "quash-mcp/overview"
             ]
           },
           {
-            "group": "Continuous integration",
-            "icon": "git-branch",
+            "group": "Account & Organization",
+            "icon": "users",
             "pages": [
-              "ci/run-in-ci",
-              "ci/exit-codes",
-              "ci/fire-url"
-            ]
-          },
-          {
-            "group": "Platform",
-            "icon": "layers",
-            "pages": [
-              "quash-mcp/overview",
-              "platform/api-keys",
-              "platform/webhooks",
-              "platform/usage",
-              "platform/team-and-settings"
-            ]
-          },
-          {
-            "group": "Plans and security",
-            "icon": "shield-check",
-            "pages": [
-              "administration/how-quash-pricing-works",
-              "enterprise/self-hosting-and-security"
+              "reference/organization-and-members",
+              "administration/how-quash-pricing-works"
             ]
           },
           {
             "group": "Reference",
             "icon": "book-open",
             "pages": [
-              "reference/troubleshooting/index",
+              {
+                "group": "Troubleshooting",
+                "root": "reference/troubleshooting/index",
+                "pages": [
+                  "reference/troubleshooting/device-and-connection-issues",
+                  "reference/troubleshooting/test-execution-failures",
+                  "reference/troubleshooting/test-studio-issues"
+                ]
+              },
               "reference/glossary",
               "reference/help-and-support"
             ]
@@ -234,147 +256,5 @@
       "apiKey": "phc_m7XePD1UdhbMtShD7HAbnPdkwKxS7cJ9lrkG9Aw68b8",
       "sessionRecording": true
     }
-  },
-  "redirects": [
-    {
-      "source": "/apps/adding-an-app",
-      "destination": "/apps/overview"
-    },
-    {
-      "source": "/apps/apps-manager/builds",
-      "destination": "/apps/overview"
-    },
-    {
-      "source": "/apps/apps-manager/index",
-      "destination": "/apps/overview"
-    },
-    {
-      "source": "/apps/apps-manager/knowledge",
-      "destination": "/configuration/skills"
-    },
-    {
-      "source": "/apps/apps-manager/overview",
-      "destination": "/apps/overview"
-    },
-    {
-      "source": "/apps/credentials",
-      "destination": "/configuration/credentials"
-    },
-    {
-      "source": "/apps/test-data-in-app",
-      "destination": "/configuration/files"
-    },
-    {
-      "source": "/devices/cloud-device",
-      "destination": "/devices/overview"
-    },
-    {
-      "source": "/devices/device-configuration",
-      "destination": "/devices/overview"
-    },
-    {
-      "source": "/devices/ios-simulators-mac-only",
-      "destination": "/devices/connect-a-device"
-    },
-    {
-      "source": "/devices/local-emulators",
-      "destination": "/devices/connect-a-device"
-    },
-    {
-      "source": "/devices/physical-android-devices",
-      "destination": "/devices/connect-a-device"
-    },
-    {
-      "source": "/devices/physical-ios-devices",
-      "destination": "/devices/connect-a-device"
-    },
-    {
-      "source": "/execution-reports/reading-an-execution-report",
-      "destination": "/runbooks/results"
-    },
-    {
-      "source": "/execution-reports/report-dashboard",
-      "destination": "/runbooks/reliability"
-    },
-    {
-      "source": "/execution-reports/sharing-and-downloading-reports",
-      "destination": "/runbooks/results"
-    },
-    {
-      "source": "/getting-started/core-concepts/guidance",
-      "destination": "/configuration/skills"
-    },
-    {
-      "source": "/getting-started/core-concepts/index",
-      "destination": "/configuration/skills"
-    },
-    {
-      "source": "/getting-started/core-concepts/megumi-and-mahoraga",
-      "destination": "/index"
-    },
-    {
-      "source": "/getting-started/core-concepts/memory",
-      "destination": "/configuration/skills"
-    },
-    {
-      "source": "/getting-started/core-concepts/tokens-and-compact",
-      "destination": "/platform/usage"
-    },
-    {
-      "source": "/getting-started/platform-overview",
-      "destination": "/getting-started/the-console"
-    },
-    {
-      "source": "/integrations/jira",
-      "destination": "/integrations/overview"
-    },
-    {
-      "source": "/integrations/notion",
-      "destination": "/integrations/overview"
-    },
-    {
-      "source": "/integrations/slack",
-      "destination": "/integrations/overview"
-    },
-    {
-      "source": "/reference/organization-and-members",
-      "destination": "/platform/team-and-settings"
-    },
-    {
-      "source": "/reference/troubleshooting/device-and-connection-issues",
-      "destination": "/reference/troubleshooting/index"
-    },
-    {
-      "source": "/reference/troubleshooting/test-execution-failures",
-      "destination": "/reference/troubleshooting/index"
-    },
-    {
-      "source": "/reference/troubleshooting/test-studio-issues",
-      "destination": "/reference/troubleshooting/index"
-    },
-    {
-      "source": "/running-tests/suites-overview/creating-a-suite",
-      "destination": "/runbooks/plans"
-    },
-    {
-      "source": "/running-tests/suites-overview/index",
-      "destination": "/runbooks/plans"
-    },
-    {
-      "source": "/running-tests/suites-overview/sequential-vs.-isolated",
-      "destination": "/runbooks/plans"
-    },
-    {
-      "source": "/running-tests/task-overview/creating-and-running-a-task",
-      "destination": "/tasks/overview"
-    },
-    {
-      "source": "/running-tests/task-overview/index",
-      "destination": "/tasks/overview"
-    },
-    {
-      "source": "/running-tests/task-overview/rerun",
-      "destination": "/tasks/overview"
-    }
-  ]
+  }
 }

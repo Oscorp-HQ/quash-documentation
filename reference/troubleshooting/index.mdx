@@ -1,50 +1,46 @@
 ---
 title: "Troubleshooting"
-description: "Fixes for the errors you are most likely to see, keyed to the message and exit code."
+description: "Quick index of setup, run, and Test Studio issues—jump to the page that matches your symptom."
 ---
 
-The failure modes people actually hit, with the real messages and the fix.
+## Device & Setup Issues
 
-## `No credential` (exit 3)
+[**→ Connecting Devices & Setup**](/reference/troubleshooting/device-and-connection-issues)
 
-```text
-quash: No credential. Run `quash login` … or set the QUASH_API_KEY environment variable …
-```
+Start here if you cannot get a device to appear in Quash, or if Mahoraga is not configuring correctly on a physical device. Covers:
 
-Nothing is authenticated. On a laptop, run `quash login`. In CI, make sure the secret is exported into the job's environment as `QUASH_API_KEY` (defining a secret isn't enough — many CIs require you to map it into `env`).
+* Device not appearing after "Scan for devices"
+* Mahoraga accessibility service won't enable
+* Bounding boxes misaligned on physical devices
+* Cloud devices showing as busy or auto-disconnecting
+* Android emulator or iOS simulator not detected
+* WDA Install Error
+* Command line Error
 
-## `The platform refused the credential` (exit 3)
+## Test Run Issues
 
-The key is set but invalid, revoked, or lacks the scope. Mint a fresh key, confirm you copied it whole (it starts `qsh_`), and check it isn't a read-only key being asked to fire a run.
+[**→ Test Runs & Results**](/reference/troubleshooting/test-execution-failures)
 
-## `requires the '<scope>' scope` (exit 3)
+Start here if a test starts but does not complete as expected, returns inconsistent results, or produces no report. Covers:
 
-Your key is scope-restricted and this command needs more. A **Pipeline** key can run tests but not author or delete; if you truly need those, mint a key without those restrictions. The message names the exact scope.
+* Understanding Error, Fail, and inconsistent outcomes
+* Tests passing locally but failing in CI
+* Flaky tests (inconsistent pass/fail without code changes)
+* Agent tapping in the wrong location
+* Credentials not working during runs
+* Run completing but report is empty or missing
 
-## Inputs rejected (exit 5)
+## Test Studio & Recipe Issues
 
-```text
-missing required field: build
-```
+[**→ Test Studio & Megumi Agent**](/reference/troubleshooting/test-studio-issues)
 
-The runbook declares inputs you didn't supply, or a type doesn't match. Run `quash runbooks list` and open the runbook in the dashboard to see its contract, then pass each with `--input key=value`.
+Start here if the Recipe agent is generating poor-quality tests, losing context between prompts, or not updating the Tests panel as expected. Covers:
 
-## Nothing fired (exit 6)
+* Recipe generating generic tests with no app-specific detail
+* Recipe not remembering previous session context
+* `/compact` not working as expected
+* Tests panel not updating after a prompt
+* Figma attachments not providing context
+* Recipe producing duplicate test cases
 
-The runbook is disabled or blocked, has no devices attached, is in cooldown, or an idempotency key collided. The message says which. Check the runbook is enabled and has an online device of the right platform.
-
-## It timed out (exit 14)
-
-`--timeout` elapsed before every run finished. The runs are still going on the platform (the dashboard links were printed). Wait and check the dashboard, raise `--timeout`, or add `--cancel-on-timeout` to stop them.
-
-## `command not found: quash`
-
-The binary isn't on your `PATH`. Re-open your terminal after installing, or check where the [installer](/getting-started/install) put it (`which quash`) — it installs to `/usr/local/bin` or `~/.local/bin`; make sure that directory is on your `PATH`.
-
-## Behind a proxy / TLS errors
-
-Set `HTTPS_PROXY` (see [Self-hosting & security](#corporate-proxies)). TLS is verified against the system trust store — a corporate MITM proxy must have its root CA installed in that store.
-
-## Still stuck
-
-Re-run with `QUASH_DEBUG=1` for a full traceback (exit `1` is a CLI defect, not a verdict — please report it), and reach us through your account contact.
+If you have worked through the relevant page and the issue is not resolved, contact support with your run ID or a description of the problem.

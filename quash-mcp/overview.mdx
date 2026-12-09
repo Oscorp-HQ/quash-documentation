@@ -1,66 +1,198 @@
 ---
 title: "Quash MCP"
-description: "Drive your device fleet from Claude Code, Claude Desktop, Cursor, VS Code Copilot or any MCP client."
+description: "Connect Quash mobile-app automation to your AI agent and run tests without leaving your editor."
 ---
 
-Quash ships an **MCP server**, so an AI coding agent — Claude Code, Claude Desktop, Cursor, VS Code Copilot, or anything else that speaks the Model Context Protocol — can drive your fleet directly. Your agent launches runs, reads verdicts, and fires runbooks without leaving the editor.
+The Quash MCP server lets a compatible AI client, such as Claude Code, Claude Desktop, or Cursor, drive Quash. Compatible MCP clients have the same Quash features and device coverage as the web interface. You talk to your agent. Your agent talks to Quash.
 
-The **MCP** page in the console is the whole setup surface. Your server URL sits at the top of it, with a status band, whichever view you are in; under that are four tabs — **Overview**, **Activity**, **Tools** and **Access**.
+## What you can do
 
-## Overview
+Once the server is connected, the agent can reach the full Quash workflow:
 
-Your connections and the setup instructions.
+* **Run tests.** Describe a test task in plain language. The agent runs it and streams the result back live.
+* **Generate test cases.** Build test cases from a prompt, from files, or straight from a git repo.
+* **Manage apps and builds.** List your org's apps, browse builds, and install a build on a device.
+* **Review results.** Browse recent runs, pull a run's report and share link, and check your usage.
 
-The page changes with your state rather than showing the same wall to everyone. Before anything has connected, connecting *is* the page. Once something has, the **Connections** list leads: who is connected, on what scopes, when they last called, and a revoke control on the row. Setup collapses into "add another client".
+You do not memorize tool names or syntax. You ask in plain language and the agent picks the right tool. Under the hood, the server exposes tools like `connect`, `execute`, `generate_test_cases`, `setup_portal`, `setup_simulator`, `setup_device`, `runs`, `builds`, `install_build`, and others for auth, configuration, and usage tracking.
 
-If a credential exists but has never been used, the page says so and suggests a first call, naming a read-only tool to try — a client that is set up but silent is almost always a config problem, not a broken server.
+## Device coverage
 
-**Connections lists every credential that has reached your MCP server** — OAuth clients *and* API keys, so a workspace whose CI connects with a `qsh_` key sees it listed like anything else. A key that has never called is not a connection, so it is not in the list; it is counted in a footnote underneath instead, which is the honest answer to "is anything set up that has not started working".
+MCP has the same device coverage as the web interface: Android physical devices and emulators, physical iPhones and iOS simulators, Quash cloud Android and iOS devices, and browsers. MCP is not limited to devices connected to your own computer.
 
-**Revoking.** An OAuth client can be revoked from its row here, or from **Settings → Connected applications** — the same set of applications, and the same confirmation either way. An API key is revoked on [API keys](/platform/api-keys), because revoking a key kills its whole API access and not just its MCP access, so the page sends you to where that decision belongs rather than hiding it behind a row action here.
+What you set up depends on where the device runs:
 
-## Activity
+* **Quash cloud devices** are hosted by Quash. Your subscription sets device allocation and parallel capacity.
+* **Devices connected to your computer** need local device tooling. Android devices and emulators need `adb`. Physical iPhones and iOS simulators need a Mac with Xcode. A physical iPhone also needs Developer Mode, trust over USB, and an Apple Developer Program membership.
 
-What your connected clients have actually been doing over the **last 7 days**: how many calls, how many succeeded, and what they created — tasks and runs. Under that, the busiest **clients** and the busiest **tools**, and a list of **calls that didn't run**. A connected workspace whose activity is empty says so plainly rather than telling you to go connect something you already connected.
+> **Connection details.** The steps below cover the published installer. For any other connection method, get the supported connection details from the Quash team. Do not use an endpoint that is not documented here or given to you by Quash.
 
-## Tools
+## Before you install
 
-The full catalog of what a connected agent can do, straight from the server — search it by name or description, and filter by what a tool can change:
+You need:
 
-- **read-only** — observes, changes nothing.
-- **acts** — does something.
-- **destructive** — destroys data or capability irreversibly.
+* macOS 13 or later (Apple Silicon), or Windows 10/11 (x64)
+* A Quash account. See [How Quash Pricing Works](/administration/how-quash-pricing-works) for how access starts.
+* For Android devices or emulators connected to your computer: `adb` on your PATH (comes with Android platform-tools). On Windows, the installer also checks `%LOCALAPPDATA%\Android\Sdk`. Turn on USB debugging for physical Android devices.
+* For iPhones or iOS simulators connected to your computer: a Mac with Xcode installed to build WebDriverAgent. For a physical iPhone, turn on Developer Mode and trust the Mac over USB.
 
-Each filter carries a live count, and so does the tab, so the size of the surface you are granting is on screen rather than in a doc that would go stale. That read-versus-write split is the first question a security review asks, so it is a filter rather than a footnote. Deep-link straight to it with `/mcp?view=tools`.
+## Install
 
-## Access
+One command. It installs the server and auto-registers Quash in every supported agent config it finds.
 
-The scope inventory: each scope, what it means, and how many tools it unlocks — plus the two sentences that matter before you paste a key anywhere.
+**macOS:**
 
-| Scope | What it covers |
-| --- | --- |
-| `observe` | Read everything the workspace can see; never mutates. |
-| `operate` | Execute and steer existing workloads. |
-| `author` | Create and modify workload definitions. |
-| `manage` | Irreversible lifecycle: destructive operations, and issuing credentials that outlive this one. |
-| `device` | Raw device actuation and device filesystem access. |
+```shell
+curl -fsSL https://raw.githubusercontent.com/Oscorp-HQ/quash-mcp-releases/main/install.sh | sh
+```
 
-**Blast radius.** A connected client acts with the access its credential carries. It can reach the same workspace data and devices you can, limited only by the scopes granted to it.
+**Windows (PowerShell):**
 
-**Revocation.** As above: OAuth applications in Settings → Connected applications, or from their row on Overview; API keys on [API keys](/platform/api-keys).
+```powershell
+irm https://raw.githubusercontent.com/Oscorp-HQ/quash-mcp-releases/main/install.ps1 | iex
+```
 
-## Connecting a client
+Environment variables go on the piped `sh` (macOS) or as `$env:` before `irm` (Windows). A prefix on `curl` is ignored.
 
-Two auth modes:
+**With options (macOS):**
 
-- **OAuth** — paste the URL and nothing else. Leave the client id and secret blank: your client discovers the authorization server and registers itself. Nothing to copy, nothing to rotate.
-- **API key** — send a `qsh_` key as a bearer token. The right choice for CI and headless use.
+```shell
+curl -fsSL .../install.sh | QUASH_API_TOKEN=qsh_xxxxxxxx sh
+curl -fsSL .../install.sh | QUASH_VERSION=v1.1.0 sh
+```
 
-The Overview tab gives you the exact config for each client, because **the key names differ between them** and getting one wrong produces a config that looks correct and silently never connects. Copy the snippet for your client rather than adapting someone else's.
+**With options (Windows):**
 
-Scope the credential to what the agent actually needs. The **observe + operate** pair — what the **CI key** preset mints — lets an agent run and read tests without letting it author or delete anything, and it is the right default for a coding assistant.
+```powershell
+$env:QUASH_API_TOKEN = "qsh_xxxxxxxx"
+irm https://raw.githubusercontent.com/Oscorp-HQ/quash-mcp-releases/main/install.ps1 | iex
+```
 
-## Where to next
+| Variable            | Default    | What it does                                                            |
+| ------------------- | ---------- | ---------------------------------------------------------------------- |
+| `QUASH_API_TOKEN`   | (unset)    | API token. If set, the server signs in automatically on startup        |
+| `QUASH_VERSION`     | latest     | Release tag to install                                                  |
+| `QUASH_BACKEND_URL` | production | Override the backend (staging or local dev)                            |
+| `QUASH_FORCE`       | 0          | Set to 1 to force a full reinstall even if the version matches          |
 
-- [API keys](/platform/api-keys) — minting a scoped key.
-- [Runbooks](/runbooks/overview) — what an agent will mostly be firing.
+## Generate an API token
+
+The token lets the server authenticate without opening a browser. If you prefer not to manage one, skip this and use Google sign-in during the auth step instead.
+
+1. Open the Quash desktop app and sign in.
+2. Go to Settings → Integrations.
+3. Click Generate token (or Regenerate to replace an existing one).
+4. Copy the token. It starts with `qsh_` and is shown only once.
+
+### Via web console
+
+1. Open [console.quashbugs.com](https://console.quashbugs.com) and sign in.
+2. Go to the API Keys section.
+3. Click Generate token (or Regenerate to replace an existing one).
+4. Copy the token. It starts with `qsh_` and is shown only once.
+
+Generating a new token invalidates the previous one. Update it everywhere you use it.
+
+## Add the server to your agent
+
+The installer handles this automatically. If you need to verify or add it manually, here is what the config looks like.
+
+**macOS.** Replace `<you>` with your macOS username. The paths point to the MCP binary, the sidecar binary, and the test-generation component that the installer placed in `~/.quash`.
+
+```json
+{
+  "mcpServers": {
+    "quash": {
+      "type": "stdio",
+      "command": "/Users/<you>/.quash/bin/quash-mcp",
+      "env": {
+        "QUASH_SIDECAR_CMD": "/Users/<you>/.quash/sidecar/quash-sidecar/quash-sidecar",
+        "QUASH_TEST_GEN_AGENT_CMD": "/Users/<you>/.quash/test-gen-venv/bin/python -m test_gen_agent",
+        "QUASH_API_TOKEN": "qsh_xxxxxxxx"
+      }
+    }
+  }
+}
+```
+
+**Windows.** Same idea. Replace `<you>` with your Windows username. Windows also needs `ANDROID_HOME` pointing to your SDK.
+
+```json
+{
+  "mcpServers": {
+    "quash": {
+      "type": "stdio",
+      "command": "C:\\Users\\<you>\\.quash\\bin\\quash-mcp\\quash-mcp.exe",
+      "env": {
+        "QUASH_SIDECAR_CMD": "C:\\Users\\<you>\\.quash\\sidecar\\quash-sidecar\\quash-sidecar.exe",
+        "QUASH_API_TOKEN": "qsh_xxxxxxxx",
+        "ANDROID_HOME": "C:\\Users\\<you>\\AppData\\Local\\Android\\Sdk"
+      }
+    }
+  }
+}
+```
+
+Where these configs live depends on your agent:
+
+* **Claude Code:** `~/.claude.json` (macOS) / `%USERPROFILE%\.claude.json` (Windows)
+* **Claude Desktop:** `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) / `%APPDATA%\Claude\claude_desktop_config.json` (Windows)
+* **Cursor:** `~/.cursor/mcp.json` (macOS) / `%USERPROFILE%\.cursor\mcp.json` (Windows)
+
+Restart the agent after editing the config.
+
+## Authenticate
+
+Three ways to sign in. Pick whichever fits your workflow.
+
+**API token.** If you set `QUASH_API_TOKEN` in the config, the server signs in automatically on startup. Nothing else needed.
+
+**Google.** Tell your agent: "Use Quash, run auth with mode google." A browser window opens for Google sign-in.
+
+**Token (manual).** Tell your agent: "Use Quash, run auth with my token qsh_…."
+
+Check your status anytime with the `about` or `configure` tools.
+
+## Connect and prepare your device
+
+Tell your agent: "Use Quash, connect." It detects the device, warms the engine, and runs a health check.
+
+For a device connected to your computer, finish setup for your device type:
+
+* **Android.** If connect reports "Portal not ready", run `setup_portal`. This installs the Portal app and enables accessibility. It is safe to run again on an already-configured device.
+* **iOS simulator (macOS).** Run `setup_simulator`. Builds and launches WebDriverAgent. No code signing needed.
+* **Physical iPhone (macOS).** Run `setup_device`. This resolves your Apple signing team (set it with `configure signing_team=<TEAMID>` or let it auto-detect), signs WebDriverAgent, and launches it over USB. You need Xcode, Developer Mode on the phone, and the device trusted.
+
+For full device setup details, see [Devices](/devices/overview).
+
+## Try it
+
+Once connected, talk to your agent:
+
+```
+"Use Quash: connect, then run setup_portal if needed."        (Android)
+"Use Quash: connect, then setup_simulator."                   (iOS simulator on macOS)
+"Run this on the device: open Settings and turn on Airplane mode."
+"Show me the report for that run."
+"Generate test cases for https://github.com/acme/my-app."
+```
+
+## Updating
+
+Re-run the installer. macOS: run the `curl` command again. Windows: run the `irm` command again. Restart the agent after updating.
+
+The `about` tool reports the running version and tells you if a newer release exists.
+
+## Troubleshooting
+
+**"Portal not ready" (Android).** Run `setup_portal`. If it returns `manual_required`, go to Settings → Accessibility on the device and enable Mahoraga Portal manually.
+
+**adb or device not found.** Make sure `adb` is on your PATH and the device shows up in `adb devices`. On Windows, also set `ANDROID_HOME`.
+
+**iOS setup_device signing fails (macOS).** Set your team ID with `configure signing_team=<TEAMID>`. Your Apple ID needs to be signed into Xcode under Settings → Accounts with an Apple Development certificate. The iPhone needs Developer Mode on and must be trusted.
+
+**Session expired or not authenticated.** Re-run `auth`, or update `QUASH_API_TOKEN` in your agent config and restart.
+
+**macOS Gatekeeper blocks the binary.** Allow the ad-hoc-signed binaries under System Settings → Privacy & Security.
+
+**Windows SmartScreen or Defender warning.** Click More info → Run anyway, or add a Defender exclusion for `%USERPROFILE%\.quash`.
